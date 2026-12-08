@@ -123,35 +123,47 @@
         <li><a href="#moments" data-de="Momente">Moments</a></li>
         <li><a href="#contact" data-de="Kontakt">Contact</a></li>
       </ul>
-      <button class="menu-toggle" onclick="toggleMenu()" aria-label="Menu">
+      <button
+        class="menu-toggle"
+        type="button"
+        aria-label="Open menu"
+        aria-controls="mobileMenu"
+        aria-expanded="false"
+      >
         <span></span><span></span><span></span>
       </button>
     </nav>
 
     <div class="mobile-menu" id="mobileMenu">
-      <a href="#about" onclick="closeMenu()" data-de="Über mich">About</a>
-      <a href="#education" onclick="closeMenu()" data-de="Grad">Education</a>
-      <a href="#experience" onclick="closeMenu()" data-de="Werdegang">Work</a>
-      <a href="#community" onclick="closeMenu()" data-de="Gemeinschaft"
+      <a href="#about" data-de="Über mich">About</a>
+      <a href="#education" data-de="Grad">Education</a>
+      <a href="#experience" data-de="Werdegang">Work</a>
+      <a href="#community" data-de="Gemeinschaft"
         >Community</a
       >
-      <a href="#awards" onclick="closeMenu()" data-de="Auszeichnungen"
+      <a href="#awards" data-de="Auszeichnungen"
         >Awards</a
       >
-      <a href="#skills" onclick="closeMenu()" data-de="Fähigkeiten">Skills</a>
-      <a href="#projects" onclick="closeMenu()" data-de="Projekte">Projects</a>
-      <a href="#hobbies" onclick="closeMenu()" data-de="Hobbys">Hobbies</a>
-      <a href="#moments" onclick="closeMenu()" data-de="Momente">Moments</a>
-      <a href="#contact" onclick="closeMenu()" data-de="Kontakt">Contact</a>
+      <a href="#skills" data-de="Fähigkeiten">Skills</a>
+      <a href="#projects" data-de="Projekte">Projects</a>
+      <a href="#hobbies" data-de="Hobbys">Hobbies</a>
+      <a href="#moments" data-de="Momente">Moments</a>
+      <a href="#contact" data-de="Kontakt">Contact</a>
     </div>
 
     <section class="hero" id="hero">
       <div class="hero-content">
-        <div class="lang-switch" id="langToggle">
+        <button
+          class="lang-switch"
+          id="langToggle"
+          type="button"
+          aria-label="Switch to German"
+          aria-pressed="false"
+        >
           <span class="lang-opt en active">EN</span>
           <span class="lang-divider">/</span>
           <span class="lang-opt de">DE</span>
-        </div>
+        </button>
         <p class="hero-greeting" data-en="hello, i'm" data-de="hallo, ich bin">
           hello, i'm
         </p>
@@ -195,11 +207,7 @@
         <div class="scroll-hint">
           <button
             class="scroll-btn"
-            onclick="
-              document
-                .getElementById('about')
-                .scrollIntoView({ behavior: 'smooth' })
-            "
+            aria-label="Scroll to About section"
           >
             <i class="fas fa-chevron-down"></i>
           </button>
@@ -215,8 +223,7 @@
             alt="Mahima Dhakal"
             class="about-image"
             loading="lazy"
-            decoding="async"
-          />
+            decoding="async" />
         </div>
         <div class="about-text">
           <p class="section-label" data-de="Über mich">About Me</p>
@@ -291,8 +298,7 @@
               src="./v2/img/uni/dortmund_photo.jpg"
               alt="Mahima at TU Dortmund University"
               loading="lazy"
-              decoding="async"
-            />
+              decoding="async" />
           </div>
         </div>
         <div class="edu-item reveal">
@@ -315,8 +321,7 @@
               src="./v2/img/uni/pulchowk_campus.webp"
               alt="Pulchowk Campus"
               loading="lazy"
-              decoding="async"
-            />
+              decoding="async" />
           </div>
         </div>
         <div class="edu-item reveal">
@@ -337,8 +342,7 @@
               src="./v2/img/uni/tilottama.JPG"
               alt="Tilottama Secondary School"
               loading="lazy"
-              decoding="async"
-            />
+              decoding="async" />
           </div>
         </div>
         <!-- <div class="edu-item reveal">
@@ -908,6 +912,7 @@
               target="_blank"
               rel="noopener noreferrer"
               title="GitHub"
+              aria-label="View project source on GitHub"
               ><i class="fab fa-github"></i
             ></a>
             <a
@@ -915,6 +920,7 @@
               target="_blank"
               rel="noopener noreferrer"
               title="Live"
+              aria-label="View live project"
               ><i class="fas fa-eye"></i
             ></a>
           </div>
@@ -945,6 +951,7 @@
               target="_blank"
               rel="noopener noreferrer"
               title="GitHub"
+              aria-label="View project source on GitHub"
               ><i class="fab fa-github"></i
             ></a>
             <a
@@ -952,6 +959,7 @@
               target="_blank"
               rel="noopener noreferrer"
               title="View"
+              aria-label="View project presentation"
               ><i class="fas fa-eye"></i
             ></a>
           </div>
@@ -974,6 +982,7 @@
               target="_blank"
               rel="noopener noreferrer"
               title="GitHub"
+              aria-label="View project source on GitHub"
               ><i class="fab fa-github"></i
             ></a>
             <a
@@ -981,6 +990,7 @@
               target="_blank"
               rel="noopener noreferrer"
               title="View"
+              aria-label="View project presentation"
               ><i class="fas fa-eye"></i
             ></a>
           </div>
@@ -1003,6 +1013,7 @@
               target="_blank"
               rel="noopener noreferrer"
               title="GitHub"
+              aria-label="View project source on GitHub"
               ><i class="fab fa-github"></i
             ></a>
             <a
@@ -1010,6 +1021,7 @@
               target="_blank"
               rel="noopener noreferrer"
               title="Live"
+              aria-label="View live project"
               ><i class="fas fa-eye"></i
             ></a>
           </div>
@@ -1032,6 +1044,7 @@
               target="_blank"
               rel="noopener noreferrer"
               title="GitHub"
+              aria-label="View project source on GitHub"
               ><i class="fab fa-github"></i
             ></a>
           </div>
@@ -1052,6 +1065,7 @@
               target="_blank"
               rel="noopener noreferrer"
               title="GitHub"
+              aria-label="View project source on GitHub"
               ><i class="fab fa-github"></i
             ></a>
           </div>
@@ -1076,8 +1090,7 @@
               src="./v2/img/hobbies/poetry.webp"
               alt="Poetry"
               loading="lazy"
-              decoding="async"
-            />
+              decoding="async" />
             <div class="poetry-visual-overlay">
               <h4 data-de="Gedichte schreiben">Writing Poetry</h4>
               <p>शब्दहरूमा बुनिएका भावनाहरू</p>
@@ -1213,11 +1226,11 @@
               </div>
             </div>
             <div class="poem-nav">
-              <button class="poem-nav-btn" onclick="prevPoem()">
+              <button class="poem-nav-btn" type="button" aria-label="Previous poem">
                 <i class="fas fa-arrow-left"></i>
               </button>
               <span class="poem-counter" id="poemCounter">1 / 3</span>
-              <button class="poem-nav-btn" onclick="nextPoem()">
+              <button class="poem-nav-btn" type="button" aria-label="Next poem">
                 <i class="fas fa-arrow-right"></i>
               </button>
             </div>
@@ -1233,8 +1246,7 @@
                 src="./v2/img/treks/langtang/langtang-0.webp"
                 alt="Langtang Valley Trek"
                 loading="lazy"
-                decoding="async"
-              />
+                decoding="async" />
               <div class="trek-hero-overlay">
                 <div class="trek-badge">
                   <i class="fas fa-mountain"></i> Jan 2026
@@ -1295,62 +1307,56 @@
               <div class="trek-gallery">
                 <div
                   class="trek-gallery-item featured"
-                  onclick="openLightbox(0)"
+                  role="button"
+                  tabindex="0"
                 >
                   <img
                     src="./v2/img/treks/langtang/langtang-11.webp"
                     alt="Langtang Trek"
                     loading="lazy"
-                    decoding="async"
-                  />
+                    decoding="async" />
                 </div>
-                <div class="trek-gallery-item" onclick="openLightbox(1)">
+                <div class="trek-gallery-item" role="button" tabindex="0">
                   <img
                     src="./v2/img/treks/langtang/langtang-2.webp"
                     alt="Langtang Trek"
                     loading="lazy"
-                    decoding="async"
-                  />
+                    decoding="async" />
                 </div>
-                <div class="trek-gallery-item" onclick="openLightbox(2)">
+                <div class="trek-gallery-item" role="button" tabindex="0">
                   <img
                     src="./v2/img/treks/langtang/langtang-3.webp"
                     alt="Langtang Trek"
                     loading="lazy"
-                    decoding="async"
-                  />
+                    decoding="async" />
                 </div>
-                <div class="trek-gallery-item" onclick="openLightbox(3)">
+                <div class="trek-gallery-item" role="button" tabindex="0">
                   <img
                     src="./v2/img/treks/langtang/langtang-4.webp"
                     alt="Langtang Trek"
                     loading="lazy"
-                    decoding="async"
-                  />
+                    decoding="async" />
                 </div>
-                <div class="trek-gallery-item" onclick="openLightbox(4)">
+                <div class="trek-gallery-item" role="button" tabindex="0">
                   <img
                     src="./v2/img/treks/langtang/langtang-10.webp"
                     alt="Langtang Trek"
                     loading="lazy"
-                    decoding="async"
-                  />
+                    decoding="async" />
                 </div>
-                <div class="trek-gallery-item" onclick="openLightbox(5)">
+                <div class="trek-gallery-item" role="button" tabindex="0">
                   <img
                     src="./v2/img/treks/langtang/langtang-6.webp"
                     alt="Langtang Trek"
                     loading="lazy"
-                    decoding="async"
-                  />
+                    decoding="async" />
                 </div>
-                <div class="trek-gallery-item" onclick="openLightbox(6)">
+                <div class="trek-gallery-item" role="button" tabindex="0">
                   <img
                     src="./v2/img/treks/langtang/langtang-7.webp"
                     alt="Langtang Trek"
                     loading="lazy"
-                    decoding="async"
-                  />
+                    decoding="async" />
                 </div>
               </div>
             </div>
@@ -1361,10 +1367,8 @@
               <img
                 src="./v2/img/treks/germany/1.webp"
                 alt="Germany I explored"
-                onerror="this.style.display = 'none'"
                 loading="lazy"
-                decoding="async"
-              />
+                decoding="async" />
               <div class="trek-hero-overlay">
                 <div class="trek-badge">
                   <i class="fas fa-location-dot"></i> Germany
@@ -1433,62 +1437,56 @@
               <div class="trek-gallery germany-gallery">
                 <div
                   class="trek-gallery-item featured travel-image-placeholder"
-                  onclick="openLightbox(7)"
+                  role="button"
+                  tabindex="0"
                 >
                   <img
                     src="./v2/img/treks/germany/8.webp"
                     alt="Kassel"
                     loading="lazy"
-                    decoding="async"
-                  />
+                    decoding="async" />
                 </div>
-                <div class="trek-gallery-item travel-image-placeholder" onclick="openLightbox(8)">
+                <div class="trek-gallery-item travel-image-placeholder" role="button" tabindex="0">
                   <img
                     src="./v2/img/treks/germany/5.webp"
                     alt="germany"
                     loading="lazy"
-                    decoding="async"
-                  />
+                    decoding="async" />
                 </div>
-                <div class="trek-gallery-item travel-image-placeholder" onclick="openLightbox(9)">
+                <div class="trek-gallery-item travel-image-placeholder" role="button" tabindex="0">
                   <img
                     src="./v2/img/treks/germany/2.webp"
                     alt="germany"
                     loading="lazy"
-                    decoding="async"
-                  />
+                    decoding="async" />
                 </div>
-                <div class="trek-gallery-item travel-image-placeholder" onclick="openLightbox(10)">
+                <div class="trek-gallery-item travel-image-placeholder" role="button" tabindex="0">
                   <img
                     src="./v2/img/treks/germany/0.webp"
                     alt="germany"
                     loading="lazy"
-                    decoding="async"
-                  />
+                    decoding="async" />
                 </div>
-                <div class="trek-gallery-item travel-image-placeholder" onclick="openLightbox(11)">
+                <div class="trek-gallery-item travel-image-placeholder" role="button" tabindex="0">
                   <img
                     src="./v2/img/treks/germany/4.webp"
                     alt="germany"
                     loading="lazy"
-                    decoding="async"
-                  />
+                    decoding="async" />
                 </div>
-                <div class="trek-gallery-item travel-image-placeholder" onclick="openLightbox(12)">
+                <div class="trek-gallery-item travel-image-placeholder" role="button" tabindex="0">
                   <img
                     src="./v2/img/treks/germany/5.webp"
                     alt="germany"
                     loading="lazy"
-                    decoding="async"
-                  />
+                    decoding="async" />
                 </div>
-                <div class="trek-gallery-item travel-image-placeholder" onclick="openLightbox(13)">
+                <div class="trek-gallery-item travel-image-placeholder" role="button" tabindex="0">
                   <img
                     src="./v2/img/treks/germany/6.webp"
                     alt="germany"
                     loading="lazy"
-                    decoding="async"
-                  />
+                    decoding="async" />
                 </div>
               </div>
             </div>
@@ -1497,7 +1495,7 @@
         <div class="trek-carousel-nav">
           <button
             class="trek-carousel-btn"
-            onclick="prevTrek()"
+            type="button"
             aria-label="Previous travel story"
           >
             <i class="fas fa-arrow-left"></i>
@@ -1505,7 +1503,7 @@
           <span class="trek-carousel-counter" id="trekCounter">1 / 2</span>
           <button
             class="trek-carousel-btn"
-            onclick="nextTrek()"
+            type="button"
             aria-label="Next travel story"
           >
             <i class="fas fa-arrow-right"></i>
@@ -1514,14 +1512,20 @@
       </div>
     </section>
 
-    <div class="lightbox-overlay" id="lightbox">
-      <button class="lightbox-close" onclick="closeLightbox()">
+    <div
+      class="lightbox-overlay"
+      id="lightbox"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Image viewer"
+    >
+      <button class="lightbox-close" type="button" aria-label="Close image viewer">
         <i class="fas fa-times"></i>
       </button>
-      <button class="lightbox-nav lightbox-prev" onclick="lightboxNav(-1)">
+      <button class="lightbox-nav lightbox-prev" type="button" aria-label="Previous image">
         <i class="fas fa-arrow-left"></i>
       </button>
-      <button class="lightbox-nav lightbox-next" onclick="lightboxNav(1)">
+      <button class="lightbox-nav lightbox-next" type="button" aria-label="Next image">
         <i class="fas fa-arrow-right"></i>
       </button>
       <img class="lightbox-img" id="lightboxImg" src="" alt="" />
@@ -1543,8 +1547,7 @@
               alt="Mentoring WLiT Cohort 2025 in Pokhara"
               class="moment-img"
               loading="lazy"
-              decoding="async"
-            />
+              decoding="async" />
             <div class="moment-overlay">
               <h4 data-de="Mentorin für WLiT Jahrgang 2025">
                 Mentoring WLiT Cohort 2025
@@ -1558,8 +1561,7 @@
               alt="Hack a Week 2023 Digital Health category"
               class="moment-img"
               loading="lazy"
-              decoding="async"
-            />
+              decoding="async" />
             <div class="moment-overlay">
               <h4 data-de="Hack a Week, Gewinnerin 🏆">
                 Hack a Week, Winner 🏆
@@ -1575,8 +1577,7 @@
               alt="Girls to Code event at LOCUS 2023"
               class="moment-img"
               loading="lazy"
-              decoding="async"
-            />
+              decoding="async" />
             <div class="moment-overlay">
               <h4 data-de="Organisation von Girls to Code">
                 Organizing Girls to Code
@@ -1590,8 +1591,7 @@
               alt="Software Fellowship mentoring at LOCUS 2024"
               class="moment-img"
               loading="lazy"
-              decoding="async"
-            />
+              decoding="async" />
             <div class="moment-overlay">
               <h4 data-de="Mentorin für die Software Fellowship">
                 Mentoring Software Fellowship
@@ -1605,8 +1605,7 @@
               alt="UXCAM CodeCamp at LOCUS 2023"
               class="moment-img"
               loading="lazy"
-              decoding="async"
-            />
+              decoding="async" />
             <div class="moment-overlay">
               <h4>UXCAM CodeCamp, <span data-de="Gewinnerin">Winner</span></h4>
               <p>LOCUS 2023</p>
@@ -1618,8 +1617,7 @@
               alt="Mahima Dhakal visiting the Himalayas in Nepal"
               class="moment-img"
               loading="lazy"
-              decoding="async"
-            />
+              decoding="async" />
             <div class="moment-overlay">
               <h4 data-de="Besuch in NEPAL">Visit NEPAL</h4>
               <p
@@ -1635,8 +1633,7 @@
               alt="Team Trinamic Trio at the first hackathon"
               class="moment-img"
               loading="lazy"
-              decoding="async"
-            />
+              decoding="async" />
             <div class="moment-overlay">
               <h4 data-de="Erster Hackathon ✨">First Hackathon ✨</h4>
               <p>Team Trinamic Trio</p>
@@ -1648,8 +1645,7 @@
               alt="LOCUS 2024 National Technological Festival"
               class="moment-img"
               loading="lazy"
-              decoding="async"
-            />
+              decoding="async" />
             <div class="moment-overlay">
               <h4 data-de="Kreativdirektorin bei LOCUS 2024">
                 Creative Director @ LOCUS 2024
@@ -1663,8 +1659,7 @@
               alt="Mahima Dhakal giving back to her community"
               class="moment-img"
               loading="lazy"
-              decoding="async"
-            />
+              decoding="async" />
             <div class="moment-overlay">
               <h4 data-de="Genießen und teilen">Enjoying && sharing</h4>
               <p
@@ -1680,8 +1675,7 @@
               alt="Children in Technology event in Janakpur"
               class="moment-img"
               loading="lazy"
-              decoding="async"
-            />
+              decoding="async" />
             <div class="moment-overlay">
               <h4 data-de="Children in Technology">Children in Technology</h4>
               <p>Janakpur</p>
@@ -1693,8 +1687,7 @@
               alt="4th Annual AI School by NAAMII and ANAIS"
               class="moment-img"
               loading="lazy"
-              decoding="async"
-            />
+              decoding="async" />
             <div class="moment-overlay">
               <h4 data-de="4. Jährliche KI Schule">4th Annual AI School</h4>
               <p>NAAMII · ANAIS</p>
@@ -1703,11 +1696,11 @@
         </div>
       </div>
       <div class="carousel-nav">
-        <button class="carousel-btn" onclick="prevSlide()">
+        <button class="carousel-btn" type="button" aria-label="Previous moment">
           <i class="fas fa-arrow-left"></i>
         </button>
         <div class="carousel-dots" id="carouselDots"></div>
-        <button class="carousel-btn" onclick="nextSlide()">
+        <button class="carousel-btn" type="button" aria-label="Next moment">
           <i class="fas fa-arrow-right"></i>
         </button>
       </div>
@@ -1717,9 +1710,9 @@
       <h2 class="contact-title" data-de="Lass uns verbinden">Let's Connect</h2>
       <p
         class="contact-subtitle"
-        data-de="Ich baue meinen Teil der Techrevolution von Nepal aus.<br />Ob Hilferuf, Idee oder einfach ein Hallo, mein Postfach steht immer offen."
+        data-de="Ich gestalte die technische Zukunft von Deutschland aus, mit Wurzeln in Nepal.<br />Ob Hilferuf, Idee oder einfach ein Hallo, mein Postfach steht immer offen."
       >
-        Building my piece of the tech revolution from Nepal.<br />
+        Building my piece of the tech revolution from Germany, with roots in Nepal.<br />
         Whether it's a help call, idea or just a hello, my inbox is always open.
       </p>
       <a
@@ -1739,6 +1732,7 @@
           href="https://github.com/dhakalmahima188"
           target="_blank"
           rel="noopener noreferrer"
+          aria-label="GitHub"
           ><i class="fab fa-github"></i
         ></a>
         <!-- <a href="https://twitter.com/mahiiii188" target="_blank"
@@ -1748,12 +1742,14 @@
           href="https://www.facebook.com/mahima.dhakal.18"
           target="_blank"
           rel="noopener noreferrer"
+          aria-label="Facebook"
           ><i class="fab fa-facebook-f"></i
         ></a>
         <a
           href="https://www.linkedin.com/in/mahima-dhakal18/"
           target="_blank"
           rel="noopener noreferrer"
+          aria-label="LinkedIn"
           ><i class="fab fa-linkedin-in"></i
         ></a>
         <!-- <a href="https://www.mahimadhakal18.com.np/" target="_blank"
@@ -1770,41 +1766,14 @@
     </section>
 
     <button
-      class="back-to-top"
-      id="backToTop"
-      onclick="window.scrollTo({ top: 0, behavior: 'smooth' })"
+    class="back-to-top"
+    id="backToTop"
+    type="button"
+    aria-label="Back to top"
     >
       <i class="fas fa-arrow-up"></i>
     </button>
 
     <script src="v2/js/index.js"></script>
-    <script>
-      (function () {
-        const toggle = document.getElementById("langToggle");
-        const nodes = document.querySelectorAll("[data-de]");
-
-        nodes.forEach((el) => {
-          if (!el.dataset.en) {
-            el.dataset.en = el.innerHTML;
-          }
-        });
-
-        let isGerman = false;
-
-        toggle.addEventListener("click", () => {
-          isGerman = !isGerman;
-          toggle
-            .querySelector(".lang-opt.en")
-            .classList.toggle("active", !isGerman);
-          toggle
-            .querySelector(".lang-opt.de")
-            .classList.toggle("active", isGerman);
-
-          nodes.forEach((el) => {
-            el.innerHTML = isGerman ? el.dataset.de : el.dataset.en;
-          });
-        });
-      })();
-    </script>
   </body>
 </html>
