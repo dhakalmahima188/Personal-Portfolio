@@ -1361,6 +1361,16 @@ section {
   color: var(--text-muted);
   margin-bottom: 1.2rem;
 }
+.project-supervisor {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  margin: -0.8rem 0 1rem;
+}
+.project-supervisor a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
 
 .project-links {
   margin-top: auto;
