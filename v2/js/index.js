@@ -7,6 +7,17 @@ const languageToggle = document.getElementById("langToggle");
 const translatableNodes = document.querySelectorAll("[data-de]");
 const germanyHeroImage = document.querySelector(".germany-hero img");
 
+function setAccessibleLabel(element, label) {
+  element.setAttribute("aria-label", label);
+  element.title = label;
+}
+
+document
+  .querySelectorAll("a[aria-label], button[aria-label]")
+  .forEach((element) => {
+    element.title = element.getAttribute("aria-label") || "";
+  });
+
 germanyHeroImage.addEventListener("error", () => {
   germanyHeroImage.style.display = "none";
 });
@@ -21,8 +32,8 @@ function setLanguage(language) {
   const isGerman = language === "de";
   document.documentElement.lang = language;
   languageToggle.setAttribute("aria-pressed", String(isGerman));
-  languageToggle.setAttribute(
-    "aria-label",
+  setAccessibleLabel(
+    languageToggle,
     isGerman ? "Auf Englisch wechseln" : "Switch to German",
   );
   languageToggle
@@ -67,12 +78,12 @@ updateNav();
 function toggleMenu() {
   const isOpen = mobileMenu.classList.toggle("active");
   menuToggle.setAttribute("aria-expanded", String(isOpen));
-  menuToggle.setAttribute("aria-label", isOpen ? "Close menu" : "Open menu");
+  setAccessibleLabel(menuToggle, isOpen ? "Close menu" : "Open menu");
 }
 function closeMenu() {
   mobileMenu.classList.remove("active");
   menuToggle.setAttribute("aria-expanded", "false");
-  menuToggle.setAttribute("aria-label", "Open menu");
+  setAccessibleLabel(menuToggle, "Open menu");
 }
 menuToggle.addEventListener("click", toggleMenu);
 mobileMenu.querySelectorAll("a").forEach((link) => {
@@ -108,7 +119,7 @@ for (let i = 0; i < totalSlides; i++) {
   const dot = document.createElement("button");
   dot.className = "carousel-dot" + (i === 0 ? " active" : "");
   dot.type = "button";
-  dot.setAttribute("aria-label", `Go to moment ${i + 1}`);
+  setAccessibleLabel(dot, `Go to moment ${i + 1}`);
   if (i === 0) dot.setAttribute("aria-current", "true");
   dot.addEventListener("click", () => goToSlide(i));
   dotsContainer.appendChild(dot);
@@ -157,7 +168,7 @@ let lightboxTrigger = null;
 
 galleryItems.forEach((item, index) => {
   const image = item.querySelector("img");
-  item.setAttribute("aria-label", `Open image: ${image.alt}`);
+  setAccessibleLabel(item, `Open image: ${image.alt}`);
   item.addEventListener("click", () => openLightbox(index));
   item.addEventListener("keydown", (event) => {
     if (event.key === "Enter" || event.key === " ") {
