@@ -673,7 +673,7 @@ section {
   background: var(--blush-light);
 }
 
-.about-text h3 {
+.about-text h2 {
   font-family: var(--display);
   font-size: 1.6rem;
   font-weight: 500;
