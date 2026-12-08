@@ -1,6 +1,58 @@
 const navbar = document.getElementById("navbar");
 const backToTop = document.getElementById("backToTop");
 const heroSection = document.getElementById("hero");
+const mobileMenu = document.getElementById("mobileMenu");
+const menuToggle = document.querySelector(".menu-toggle");
+const languageToggle = document.getElementById("langToggle");
+const translatableNodes = document.querySelectorAll("[data-de]");
+const germanyHeroImage = document.querySelector(".germany-hero img");
+
+germanyHeroImage.addEventListener("error", () => {
+  germanyHeroImage.style.display = "none";
+});
+
+translatableNodes.forEach((el) => {
+  if (!el.dataset.en) {
+    el.dataset.en = el.innerHTML;
+  }
+});
+
+function setLanguage(language) {
+  const isGerman = language === "de";
+  document.documentElement.lang = language;
+  languageToggle.setAttribute("aria-pressed", String(isGerman));
+  languageToggle.setAttribute(
+    "aria-label",
+    isGerman ? "Auf Englisch wechseln" : "Switch to German",
+  );
+  languageToggle
+    .querySelector(".lang-opt.en")
+    .classList.toggle("active", !isGerman);
+  languageToggle
+    .querySelector(".lang-opt.de")
+    .classList.toggle("active", isGerman);
+
+  translatableNodes.forEach((el) => {
+    el.innerHTML = isGerman ? el.dataset.de : el.dataset.en;
+  });
+
+  try {
+    localStorage.setItem("site-language", language);
+  } catch (error) {
+    console.error("Could not save the selected language preference.", error);
+  }
+}
+
+let savedLanguage = "en";
+try {
+  savedLanguage = localStorage.getItem("site-language") || "en";
+} catch (error) {
+  console.error("Could not read the saved language preference.", error);
+}
+setLanguage(savedLanguage === "de" ? "de" : "en");
+languageToggle.addEventListener("click", () => {
+  setLanguage(document.documentElement.lang === "de" ? "en" : "de");
+});
 
 function updateNav() {
   const heroBottom = heroSection.getBoundingClientRect().bottom;
@@ -13,11 +65,25 @@ window.addEventListener("scroll", updateNav);
 updateNav();
 
 function toggleMenu() {
-  document.getElementById("mobileMenu").classList.toggle("active");
+  const isOpen = mobileMenu.classList.toggle("active");
+  menuToggle.setAttribute("aria-expanded", String(isOpen));
+  menuToggle.setAttribute("aria-label", isOpen ? "Close menu" : "Open menu");
 }
 function closeMenu() {
-  document.getElementById("mobileMenu").classList.remove("active");
+  mobileMenu.classList.remove("active");
+  menuToggle.setAttribute("aria-expanded", "false");
+  menuToggle.setAttribute("aria-label", "Open menu");
 }
+menuToggle.addEventListener("click", toggleMenu);
+mobileMenu.querySelectorAll("a").forEach((link) => {
+  link.addEventListener("click", closeMenu);
+});
+document.querySelector(".scroll-btn").addEventListener("click", () => {
+  document.getElementById("about").scrollIntoView({ behavior: "smooth" });
+});
+backToTop.addEventListener("click", () => {
+  window.scrollTo({ top: 0, behavior: "smooth" });
+});
 
 const observer = new IntersectionObserver(
   (entries) => {
@@ -41,7 +107,10 @@ const dotsContainer = document.getElementById("carouselDots");
 for (let i = 0; i < totalSlides; i++) {
   const dot = document.createElement("button");
   dot.className = "carousel-dot" + (i === 0 ? " active" : "");
-  dot.onclick = () => goToSlide(i);
+  dot.type = "button";
+  dot.setAttribute("aria-label", `Go to moment ${i + 1}`);
+  if (i === 0) dot.setAttribute("aria-current", "true");
+  dot.addEventListener("click", () => goToSlide(i));
   dotsContainer.appendChild(dot);
 }
 
@@ -50,6 +119,8 @@ function goToSlide(n) {
   track.style.transform = `translateX(-${n * 100}%)`;
   document.querySelectorAll(".carousel-dot").forEach((d, i) => {
     d.classList.toggle("active", i === n);
+    if (i === n) d.setAttribute("aria-current", "true");
+    else d.removeAttribute("aria-current");
   });
 }
 function nextSlide() {
@@ -58,6 +129,12 @@ function nextSlide() {
 function prevSlide() {
   goToSlide((currentSlide - 1 + totalSlides) % totalSlides);
 }
+document
+  .querySelector(".carousel-btn[aria-label='Previous moment']")
+  .addEventListener("click", prevSlide);
+document
+  .querySelector(".carousel-btn[aria-label='Next moment']")
+  .addEventListener("click", nextSlide);
 
 let autoplay = setInterval(nextSlide, 2500);
 document
@@ -70,29 +147,57 @@ document
   });
 
 const galleryImages = document.querySelectorAll(".trek-gallery-item img");
+const galleryItems = document.querySelectorAll(".trek-gallery-item");
 const lightbox = document.getElementById("lightbox");
 const lightboxImg = document.getElementById("lightboxImg");
 const lightboxCaption = document.getElementById("lightboxCaption");
+const lightboxCloseButton = document.querySelector(".lightbox-close");
 let lightboxIndex = 0;
+let lightboxTrigger = null;
 
+galleryItems.forEach((item, index) => {
+  const image = item.querySelector("img");
+  item.setAttribute("aria-label", `Open image: ${image.alt}`);
+  item.addEventListener("click", () => openLightbox(index));
+  item.addEventListener("keydown", (event) => {
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      openLightbox(index);
+    }
+  });
+});
 
 function openLightbox(i) {
+  lightboxTrigger = document.activeElement;
   lightboxIndex = i;
   lightboxImg.src = galleryImages[i].src;
+  lightboxImg.alt = galleryImages[i].alt;
   lightboxCaption.textContent = `${i + 1} / ${galleryImages.length}`;
   lightbox.classList.add("active");
   document.body.style.overflow = "hidden";
+  lightboxCloseButton.focus();
 }
 function closeLightbox() {
   lightbox.classList.remove("active");
   document.body.style.overflow = "";
+  if (lightboxTrigger instanceof HTMLElement) lightboxTrigger.focus();
 }
 function lightboxNav(dir) {
   lightboxIndex =
     (lightboxIndex + dir + galleryImages.length) % galleryImages.length;
   lightboxImg.src = galleryImages[lightboxIndex].src;
+  lightboxImg.alt = galleryImages[lightboxIndex].alt;
   lightboxCaption.textContent = `${lightboxIndex + 1} / ${galleryImages.length}`;
 }
+document
+  .querySelector(".lightbox-close")
+  .addEventListener("click", closeLightbox);
+document
+  .querySelector(".lightbox-prev")
+  .addEventListener("click", () => lightboxNav(-1));
+document
+  .querySelector(".lightbox-next")
+  .addEventListener("click", () => lightboxNav(1));
 lightbox.addEventListener("click", (e) => {
   if (e.target === lightbox) closeLightbox();
 });
@@ -101,6 +206,18 @@ document.addEventListener("keydown", (e) => {
   if (e.key === "Escape") closeLightbox();
   if (e.key === "ArrowRight") lightboxNav(1);
   if (e.key === "ArrowLeft") lightboxNav(-1);
+  if (e.key === "Tab") {
+    const controls = [...lightbox.querySelectorAll("button")];
+    const firstControl = controls[0];
+    const lastControl = controls[controls.length - 1];
+    if (e.shiftKey && document.activeElement === firstControl) {
+      e.preventDefault();
+      lastControl.focus();
+    } else if (!e.shiftKey && document.activeElement === lastControl) {
+      e.preventDefault();
+      firstControl.focus();
+    }
+  }
 });
 
 const counterObserver = new IntersectionObserver(
@@ -147,6 +264,12 @@ function nextPoem() {
 function prevPoem() {
   goToPoem((currentPoem - 1 + totalPoems) % totalPoems);
 }
+document
+  .querySelector(".poem-nav-btn[aria-label='Previous poem']")
+  .addEventListener("click", prevPoem);
+document
+  .querySelector(".poem-nav-btn[aria-label='Next poem']")
+  .addEventListener("click", nextPoem);
 
 let currentTrek = 0;
 const trekTrack = document.getElementById("trekTrack");
@@ -196,6 +319,12 @@ if (trekCarousel) {
   trekCarousel.addEventListener("mouseenter", stopTrekAutoplay);
   trekCarousel.addEventListener("mouseleave", startTrekAutoplay);
 }
+document
+  .querySelector(".trek-carousel-btn[aria-label='Previous travel story']")
+  .addEventListener("click", prevTrek);
+document
+  .querySelector(".trek-carousel-btn[aria-label='Next travel story']")
+  .addEventListener("click", nextTrek);
 
 let sparkleCount = 0;
 document.addEventListener("mousemove", (e) => {

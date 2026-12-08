@@ -387,6 +387,10 @@ nav.scrolled {
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
   font-family: var(--serif, serif);
   font-size: 0.75rem;
   font-style: italic;
@@ -396,6 +400,11 @@ nav.scrolled {
   margin: 0 auto 2rem;
   opacity: 0;
   animation: rise-in 1s ease 0.9s forwards;
+}
+.lang-switch:focus-visible,
+.trek-gallery-item:focus-visible {
+  outline: 2px solid var(--plum);
+  outline-offset: 4px;
 }
 
 .lang-divider {
@@ -2462,7 +2471,7 @@ section {
   font-weight: 300;
   color: rgba(255, 255, 255, 0.7);
   margin-bottom: 2.5rem;
-  max-width: 500px;
+  max-width: 900px;
   margin-left: auto;
   margin-right: auto;
 }
