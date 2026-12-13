@@ -216,7 +216,8 @@ nav.scrolled {
 .hero-content {
   text-align: center;
   z-index: 2;
-  padding: clamp(1.5rem, 4vh, 3rem) 1rem;
+  margin-bottom: clamp(1.5rem, 5vh, 3rem);
+  padding: clamp(1rem, 3vh, 2rem) 1rem;
   width: 100%;
   max-width: 1200px;
   animation: none;
