@@ -882,13 +882,14 @@ section {
   margin-bottom: 0.4rem;
 }
 .edu-grade {
-  font-size: 0.82rem;
-  color: var(--rose-gold);
-  font-weight: 500;
-  background: var(--blush-light);
   display: inline-block;
-  padding: 0.2rem 0.8rem;
-  border-radius: 20px;
+  margin-top: 0.35rem;
+  padding-top: 0.45rem;
+  border-top: 1px solid var(--line);
+  color: var(--text-secondary);
+  font-size: 0.78rem;
+  font-weight: 400;
+  line-height: 1.5;
 }
 
 .experience-section {
@@ -1407,7 +1408,7 @@ section {
 }
 
 .award-hero {
-  background: linear-gradient(160deg, white 0%, var(--blush-light) 100%);
+  background: linear-gradient(145deg, #fffaf7 0%, #fdf0f3 58%, #f3e7f7 100%);
   border: 1px solid rgba(232, 213, 245, 0.5);
   border-radius: 20px;
   padding: 2.2rem;
