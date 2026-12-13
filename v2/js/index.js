@@ -336,19 +336,3 @@ document
 document
   .querySelector(".trek-carousel-btn[aria-label='Next travel story']")
   .addEventListener("click", nextTrek);
-
-let sparkleCount = 0;
-document.addEventListener("mousemove", (e) => {
-  sparkleCount++;
-  if (sparkleCount % 4 !== 0) return;
-  const s = document.createElement("div");
-  s.className = "sparkle";
-  s.style.left = e.clientX + (Math.random() * 10 - 5) + "px";
-  s.style.top = e.clientY + (Math.random() * 10 - 5) + "px";
-  s.style.width = s.style.height = Math.random() * 4 + 3 + "px";
-  s.style.background = ["#c9a0dc", "#f2d1d9", "#d4788c", "#e8d5f5"][
-    Math.floor(Math.random() * 4)
-  ];
-  document.body.appendChild(s);
-  setTimeout(() => s.remove(), 600);
-});

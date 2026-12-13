@@ -16,6 +16,8 @@
   --serif: "Cormorant Garamond", Georgia, serif;
   --sans: "DM Sans", -apple-system, sans-serif;
   --display: "Playfair Display", Georgia, serif;
+  --section-space: clamp(4.5rem, 8vw, 7rem);
+  --line: rgba(74, 25, 66, 0.14);
 }
 
 * {
@@ -51,27 +53,6 @@ body {
 ::-webkit-scrollbar-thumb {
   background: var(--lavender-deep);
   border-radius: 10px;
-}
-
-.sparkle {
-  position: fixed;
-  pointer-events: none;
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--lavender-deep);
-  z-index: 9999;
-  animation: sparkle-fade 0.6s ease-out forwards;
-}
-@keyframes sparkle-fade {
-  0% {
-    opacity: 1;
-    transform: scale(1);
-  }
-  100% {
-    opacity: 0;
-    transform: scale(0) translateY(-20px);
-  }
 }
 
 nav {
@@ -198,12 +179,7 @@ nav.scrolled {
   justify-content: center;
   position: relative;
   overflow: hidden;
-  background: linear-gradient(
-    160deg,
-    var(--warm-white) 0%,
-    var(--blush-light) 40%,
-    var(--lavender) 100%
-  );
+  background: var(--warm-white);
 }
 
 .hero::before {
@@ -216,10 +192,10 @@ nav.scrolled {
   border-radius: 50%;
   background: radial-gradient(
     circle,
-    rgba(212, 120, 140, 0.12) 0%,
+    rgba(212, 120, 140, 0.08) 0%,
     transparent 70%
   );
-  animation: float-blob 12s ease-in-out infinite;
+  animation: none;
 }
 .hero::after {
   content: "";
@@ -231,23 +207,10 @@ nav.scrolled {
   border-radius: 50%;
   background: radial-gradient(
     circle,
-    rgba(201, 160, 220, 0.15) 0%,
+    rgba(201, 160, 220, 0.1) 0%,
     transparent 70%
   );
-  animation: float-blob 10s ease-in-out infinite reverse;
-}
-
-@keyframes float-blob {
-  0%,
-  100% {
-    transform: translate(0, 0) scale(1);
-  }
-  33% {
-    transform: translate(30px, -20px) scale(1.05);
-  }
-  66% {
-    transform: translate(-20px, 15px) scale(0.95);
-  }
+  animation: none;
 }
 
 .hero-content {
@@ -256,6 +219,7 @@ nav.scrolled {
   padding: 2rem;
   width: 100%;
   max-width: 1200px;
+  animation: none;
 }
 
 .hero-greeting {
@@ -277,8 +241,6 @@ nav.scrolled {
   color: var(--plum-dark);
   line-height: 1.05;
   margin-bottom: 1.2rem;
-  opacity: 0;
-  animation: rise-in 1s ease 0.4s forwards;
   letter-spacing: -0.03em;
 }
 
@@ -743,17 +705,11 @@ section {
 }
 
 .education-section {
-  background: linear-gradient(
-    180deg,
-    var(--blush-light) 0%,
-    var(--warm-white) 100%
-  );
+  background: var(--blush-light);
 }
-.edu-item:nth-child(odd) .edu-card {
-  background: linear-gradient(160deg, var(--blush-light) 0%, white 100%);
-}
+.edu-item:nth-child(odd) .edu-card,
 .edu-item:nth-child(even) .edu-card {
-  background: linear-gradient(160deg, rgba(242, 209, 217, 0.35) 0%, white 100%);
+  background: var(--warm-white);
 }
 
 .edu-timeline {
@@ -902,11 +858,7 @@ section {
 }
 
 .community-section {
-  background: linear-gradient(
-    180deg,
-    var(--blush-light) 0%,
-    var(--warm-white) 100%
-  );
+  background: var(--blush-light);
 }
 
 .exp-grid {
@@ -1269,12 +1221,7 @@ section {
 }
 
 .skills-section {
-  background: linear-gradient(
-    135deg,
-    var(--plum-dark) 0%,
-    var(--plum) 50%,
-    #9b4dca 100%
-  );
+  background: var(--plum-dark);
   color: white;
   text-align: center;
 }
@@ -1433,7 +1380,7 @@ section {
   width: 52px;
   height: 52px;
   border-radius: 14px;
-  background: linear-gradient(135deg, var(--blush), var(--lavender));
+  background: var(--blush-light);
   color: var(--plum);
   display: flex;
   align-items: center;
@@ -1511,11 +1458,7 @@ section {
 }
 
 .awards-section {
-  background: linear-gradient(
-    180deg,
-    var(--blush-light) 0%,
-    var(--warm-white) 100%
-  );
+  background: var(--blush-light);
 }
 
 .awards-grid {
@@ -1852,11 +1795,7 @@ section {
 }
 
 .blogs-section {
-  background: linear-gradient(
-    180deg,
-    var(--blush-light) 0%,
-    var(--warm-white) 100%
-  );
+  background: var(--blush-light);
 }
 
 .blogs-grid {
@@ -1939,11 +1878,7 @@ section {
 }
 
 .adventures-section {
-  background: linear-gradient(
-    180deg,
-    var(--blush-light) 0%,
-    var(--warm-white) 100%
-  );
+  background: var(--blush-light);
 }
 
 .adventures-intro {
@@ -2448,12 +2383,7 @@ section {
 
 /* ═══ CONTACT / FOOTER ═══ */
 .contact-section {
-  background: linear-gradient(
-    135deg,
-    var(--plum-dark) 0%,
-    var(--plum) 60%,
-    #9b4dca 100%
-  );
+  background: var(--plum-dark);
   color: white;
   text-align: center;
   padding: clamp(4rem, 8vw, 6rem) clamp(1.5rem, 5vw, 4rem);
@@ -2623,5 +2553,202 @@ section {
   }
   .edu-institution-mark {
     font-size: 2rem;
+  }
+}
+
+/* Refine the portfolio into a quieter, editorial visual system. */
+:root {
+  --serif: var(--display);
+}
+
+section {
+  padding-block: var(--section-space);
+}
+
+section:nth-of-type(even) {
+  border-top: 1px solid rgba(74, 25, 66, 0.045);
+  border-bottom: 1px solid rgba(74, 25, 66, 0.045);
+}
+
+.section-header {
+  margin-bottom: clamp(2.5rem, 5vw, 3.5rem);
+}
+
+.section-header.center .section-label::after {
+  content: "";
+  display: block;
+  width: 28px;
+  height: 1px;
+  margin: 0.8rem auto 0;
+  background: var(--lavender-deep);
+}
+
+.hero {
+  min-height: min(860px, 100svh);
+  background:
+    radial-gradient(ellipse at 82% 22%, rgba(201, 160, 220, 0.16), transparent 32%),
+    var(--warm-white);
+}
+
+.hero::before {
+  width: 520px;
+  height: 520px;
+  top: -34%;
+  right: -19%;
+}
+
+.hero::after {
+  width: 340px;
+  height: 340px;
+  bottom: -18%;
+  left: -12%;
+  opacity: 0.6;
+}
+
+.hero-name {
+  font-size: clamp(3.4rem, 8vw, 7rem);
+  letter-spacing: -0.045em;
+}
+
+.hero-tagline {
+  margin-bottom: 2.2rem;
+  letter-spacing: 0;
+}
+
+.btn-primary-custom,
+.btn-ghost {
+  border-radius: 4px;
+  letter-spacing: 0.035em;
+}
+
+.btn-primary-custom {
+  box-shadow: inset 0 0 0 1px rgba(74, 25, 66, 0.08);
+}
+
+.btn-primary-custom:hover,
+.btn-ghost:hover {
+  transform: translateY(-1px);
+  box-shadow: none;
+}
+
+.edu-card,
+.community-chip,
+.community-card,
+.project-card,
+.award-hero,
+.award-card,
+.hobby-card,
+.poetry-card,
+.blog-card,
+.trek-card,
+.trek-card-mini {
+  border-radius: 8px;
+  box-shadow: none;
+}
+
+.edu-card,
+.community-chip,
+.community-card,
+.project-card,
+.award-hero,
+.award-card,
+.hobby-card,
+.poetry-card,
+.blog-card,
+.trek-card,
+.trek-card-mini {
+  border-color: var(--line);
+}
+
+.edu-card:hover,
+.community-chip:hover,
+.community-card:hover,
+.project-card:hover,
+.award-card:hover,
+.hobby-card:hover,
+.blog-card:hover,
+.trek-card:hover,
+.trek-card-mini:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 22px rgba(74, 25, 66, 0.07);
+}
+
+.project-card {
+  border-top: 2px solid var(--lavender-deep);
+  padding: 1.7rem 1.6rem;
+}
+
+.project-number {
+  font-family: var(--sans);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  color: var(--rose-gold);
+  margin-bottom: 1.3rem;
+}
+
+.about-image,
+.edu-university-photo,
+.hobby-card-img,
+.poetry-visual img,
+.trek-gallery,
+.trek-hero img,
+.moment-img {
+  border-radius: 4px;
+}
+
+.about-image-wrap::before {
+  border-radius: 4px;
+  border-color: var(--rose-gold);
+  top: -10px;
+  left: -10px;
+}
+
+.about-image {
+  filter: none;
+}
+
+.skill-pill {
+  border-radius: 4px;
+  backdrop-filter: none;
+}
+
+.skill-pill:hover {
+  transform: translateY(-1px);
+}
+
+.community-chip {
+  border-top: 2px solid var(--lavender-deep);
+}
+
+.moments-section {
+  background: var(--warm-white);
+}
+
+.moments-carousel {
+  border-radius: 8px;
+}
+
+.moment-img {
+  border-radius: 0;
+}
+
+.contact-section {
+  border-top: 3px solid var(--rose-gold);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
   }
 }
