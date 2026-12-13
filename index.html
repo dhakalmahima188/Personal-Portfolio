@@ -113,14 +113,10 @@
       <a href="#hero" class="nav-logo">mahima<span>.</span></a>
       <ul class="nav-links">
         <li><a href="#about" data-de="Über mich">About</a></li>
-        <li><a href="#education" data-de="Grad">Education</a></li>
-        <li><a href="#experience" data-de="Werdegang">Work</a></li>
+        <li><a href="#education" data-de="Weg">Journey</a></li>
         <li><a href="#community" data-de="Gemeinschaft">Community</a></li>
-        <li><a href="#awards" data-de="Auszeichnungen">Awards</a></li>
-        <li><a href="#skills" data-de="Fähigkeiten">Skills</a></li>
         <li><a href="#projects" data-de="Projekte">Projects</a></li>
         <li><a href="#hobbies" data-de="Hobbys">Hobbies</a></li>
-        <li><a href="#moments" data-de="Momente">Moments</a></li>
         <li><a href="#contact" data-de="Kontakt">Contact</a></li>
       </ul>
       <button
@@ -136,18 +132,10 @@
 
     <div class="mobile-menu" id="mobileMenu">
       <a href="#about" data-de="Über mich">About</a>
-      <a href="#education" data-de="Grad">Education</a>
-      <a href="#experience" data-de="Werdegang">Work</a>
-      <a href="#community" data-de="Gemeinschaft"
-        >Community</a
-      >
-      <a href="#awards" data-de="Auszeichnungen"
-        >Awards</a
-      >
-      <a href="#skills" data-de="Fähigkeiten">Skills</a>
+      <a href="#education" data-de="Weg">Journey</a>
+      <a href="#community" data-de="Gemeinschaft">Community</a>
       <a href="#projects" data-de="Projekte">Projects</a>
-      <a href="#hobbies" data-de="Hobbys">Hobbies</a>
-      <a href="#moments" data-de="Momente">Moments</a>
+      <a href="#hobbies" data-de="Notizen">Field Notes</a>
       <a href="#contact" data-de="Kontakt">Contact</a>
     </div>
 
@@ -175,12 +163,20 @@
           <span class="lang-divider">/</span>
           <span class="lang-opt de">DE</span>
         </div> -->
-        <p
+        <!-- <p
           class="hero-tagline"
           data-en="Rendering whatever comes in life ! &lt;3"
           data-de="Ich zeichne alles, was im Leben passiert! &lt;3"
         >
           Rendering whatever comes in life ! &lt;3
+        </p> -->
+        <p
+          class="hero-tagline"
+          data-de="Masterstudentin der Data Science an der TU Dortmund mit mehr als drei Jahren Erfahrung in produktiver Softwareentwicklung, spezialisiert auf Backend-Systeme, Datenpipelines und KI-Integration."
+        >
+          MSc Data Science student at TU Dortmund with production
+          software engineering experience, specializing in backend systems,
+          data pipelines and AI integration.
         </p>
 
         <!-- <p class="hero-status">
@@ -239,35 +235,26 @@
           </p>
 
           <div class="about-details">
-            <div class="about-detail">
-              <i class="fas fa-envelope"></i>
+            <a class="about-detail" href="mailto:dhakalmahima18@gmail.com">
+              <i class="fas fa-envelope" aria-hidden="true"></i>
               <span>dhakalmahima18@gmail.com</span>
-            </div>
-
-            <div class="about-detail">
-              <i class="fas fa-map-marker-alt"></i>
+            </a>
+            <p class="about-detail">
+              <i class="fas fa-map-marker-alt" aria-hidden="true"></i>
               <span data-de="Dortmund, Deutschland">Dortmund, Germany</span>
-            </div>
+            </p>
           </div>
-          <div class="about-badges">
-            <span class="about-badge"
-              ><i class="fab fa-node-js"></i>
-              <span data-de="Softwareentwicklerin"
-                >Software Engineer</span
-              ></span
+          <div class="about-badges" aria-label="Profile details">
+            <span class="about-badge" data-de="Softwareentwicklerin"
+              >Software Engineer</span
             >
-            <span class="about-badge"
-              ><i class="fas fa-female"></i>
-              <span data-de="Fürsprecherin für Frauen in der Technik"
-                >Women in Tech Advocate</span
-              ></span
+            <span class="about-badge" data-de="Fürsprecherin für Frauen in der Technik"
+              >Women in Tech </span
             >
-
-            <span class="about-badge"
-              ><i class="fas fa-language"></i>
-              <span data-de="Nepali · Englisch (C1) · Deutsch (A1)"
-                >Nepali · English (C1) · German (A1)</span
-              ></span
+            <span
+              class="about-badge"
+              data-de="Nepali · Englisch (C1) · Deutsch (A1)"
+              >Nepali · English (C1) · German (A2)</span
             >
           </div>
         </div>
@@ -877,13 +864,13 @@
 
     <section class="projects-section" id="projects">
       <div class="section-header center reveal">
-        <p class="section-label" data-de="Portfolio">Portfolio</p>
+        <p class="section-label" data-de="Ausgewählte Projekte">Selected work</p>
         <h2 class="section-title" data-de="Was ich gebaut habe">
           Things I've Built
         </h2>
       </div>
       <div class="projects-grid">
-        <div class="project-card reveal">
+        <div class="project-card project-card-featured reveal">
           <span class="project-number">01</span>
           <h4 class="project-name">
             Modeling Non Linear Decision Boundaries in DDM
@@ -925,7 +912,7 @@
             ></a>
           </div>
         </div>
-        <div class="project-card reveal">
+        <div class="project-card project-card-featured reveal">
           <span class="project-number">02</span>
           <h4 class="project-name">Grievance Recognition</h4>
           <p class="project-type">Undergraduate Research Thesis · 2023–2024</p>
@@ -964,7 +951,7 @@
             ></a>
           </div>
         </div>
-        <div class="project-card reveal">
+        <div class="project-card project-card-featured reveal">
           <span class="project-number">03</span>
           <h4 class="project-name">YOGGIS</h4>
           <p class="project-type">Academic Minor Project · 2022–2023</p>
@@ -1004,7 +991,8 @@
             ></a>
           </div>
         </div>
-        <div class="project-card reveal">
+        <p class="project-archive-label" data-de="Weitere Projekte">More from the archive</p>
+        <div class="project-card project-card-archive reveal">
           <span class="project-number">04</span>
           <h4 class="project-name">Pulchowk Campus Network</h4>
           <p class="project-type">Network Architecture · 2023</p>
@@ -1036,7 +1024,7 @@
           </div>
         </div>
 
-        <div class="project-card reveal">
+        <div class="project-card project-card-archive reveal">
           <span class="project-number">05</span>
           <h4 class="project-name">AAWAJ</h4>
           <p class="project-type">OOP Project · 2022</p>
@@ -1058,7 +1046,7 @@
             ></a>
           </div>
         </div>
-        <div class="project-card reveal">
+        <div class="project-card project-card-archive reveal">
           <span class="project-number">06</span>
           <h4 class="project-name">23EA Messenger</h4>
           <p class="project-type">Huffman Compression</p>

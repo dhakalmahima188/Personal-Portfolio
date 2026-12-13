@@ -147,16 +147,6 @@ document
   .querySelector(".carousel-btn[aria-label='Next moment']")
   .addEventListener("click", nextSlide);
 
-let autoplay = setInterval(nextSlide, 2500);
-document
-  .querySelector(".moments-carousel")
-  .addEventListener("mouseenter", () => clearInterval(autoplay));
-document
-  .querySelector(".moments-carousel")
-  .addEventListener("mouseleave", () => {
-    autoplay = setInterval(nextSlide, 2500);
-  });
-
 const galleryImages = document.querySelectorAll(".trek-gallery-item img");
 const galleryItems = document.querySelectorAll(".trek-gallery-item");
 const lightbox = document.getElementById("lightbox");
@@ -300,36 +290,6 @@ function prevTrek() {
   goToTrek(currentTrek - 1);
 }
 
-const trekCarousel = document.querySelector(".trek-carousel");
-let trekAutoplay = null;
-
-function startTrekAutoplay() {
-  if (!trekCarousel || trekAutoplay) return;
-  scheduleNextTrek();
-}
-
-function stopTrekAutoplay() {
-  if (!trekAutoplay) return;
-  clearInterval(trekAutoplay);
-  clearTimeout(trekAutoplay);
-  trekAutoplay = null;
-}
-
-function scheduleNextTrek() {
-  if (!trekCarousel || trekAutoplay) return;
-  const delay = currentTrek === 0 ? 6000 : 4500;
-  trekAutoplay = setTimeout(() => {
-    trekAutoplay = null;
-    nextTrek();
-    scheduleNextTrek();
-  }, delay);
-}
-
-if (trekCarousel) {
-  startTrekAutoplay();
-  trekCarousel.addEventListener("mouseenter", stopTrekAutoplay);
-  trekCarousel.addEventListener("mouseleave", startTrekAutoplay);
-}
 document
   .querySelector(".trek-carousel-btn[aria-label='Previous travel story']")
   .addEventListener("click", prevTrek);
