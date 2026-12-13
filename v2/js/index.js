@@ -147,6 +147,58 @@ document
   .querySelector(".carousel-btn[aria-label='Next moment']")
   .addEventListener("click", nextSlide);
 
+const momentsCarousel = document.querySelector(".moments-carousel");
+const autoplayToggle = document.querySelector(".carousel-autoplay-toggle");
+const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+let slideshowEnabled = !reducedMotion.matches;
+let slideshowTimer = null;
+
+function stopSlideshow() {
+  if (slideshowTimer) clearInterval(slideshowTimer);
+  slideshowTimer = null;
+}
+
+function startSlideshow() {
+  if (
+    !slideshowEnabled ||
+    slideshowTimer ||
+    document.hidden ||
+    momentsCarousel.matches(":hover") ||
+    momentsCarousel.matches(":focus-within")
+  ) return;
+  slideshowTimer = setInterval(nextSlide, 5000);
+}
+
+function updateAutoplayToggle() {
+  autoplayToggle.setAttribute("aria-pressed", String(!slideshowEnabled));
+  setAccessibleLabel(
+    autoplayToggle,
+    slideshowEnabled ? "Pause slideshow" : "Play slideshow",
+  );
+  autoplayToggle.innerHTML = slideshowEnabled
+    ? '<i class="fas fa-pause" aria-hidden="true"></i>'
+    : '<i class="fas fa-play" aria-hidden="true"></i>';
+}
+
+autoplayToggle.addEventListener("click", () => {
+  slideshowEnabled = !slideshowEnabled;
+  updateAutoplayToggle();
+  if (slideshowEnabled) startSlideshow();
+  else stopSlideshow();
+});
+momentsCarousel.addEventListener("mouseenter", stopSlideshow);
+momentsCarousel.addEventListener("mouseleave", startSlideshow);
+momentsCarousel.addEventListener("focusin", stopSlideshow);
+momentsCarousel.addEventListener("focusout", (event) => {
+  if (!momentsCarousel.contains(event.relatedTarget)) startSlideshow();
+});
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) stopSlideshow();
+  else startSlideshow();
+});
+updateAutoplayToggle();
+startSlideshow();
+
 const galleryImages = document.querySelectorAll(".trek-gallery-item img");
 const galleryItems = document.querySelectorAll(".trek-gallery-item");
 const lightbox = document.getElementById("lightbox");
