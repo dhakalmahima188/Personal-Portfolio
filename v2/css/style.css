@@ -2646,9 +2646,12 @@ section:nth-of-type(even) {
   display: grid;
   place-items: center;
   padding: clamp(3rem, 7vh, 5rem) clamp(1.25rem, 5vw, 4rem);
-  background:
-    radial-gradient(ellipse at 82% 22%, rgba(201, 160, 220, 0.16), transparent 32%),
-    var(--warm-white);
+  background: linear-gradient(
+    160deg,
+    var(--warm-white) 0%,
+    var(--blush-light) 42%,
+    var(--lavender) 100%
+  );
 }
 
 .hero::before {
