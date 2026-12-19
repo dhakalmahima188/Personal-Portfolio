@@ -18,6 +18,23 @@ document
     element.title = element.getAttribute("aria-label") || "";
   });
 
+let sparkleCount = 0;
+document.addEventListener("mousemove", (event) => {
+  sparkleCount++;
+  if (sparkleCount % 4 !== 0) return;
+
+  const sparkle = document.createElement("div");
+  sparkle.className = "sparkle";
+  sparkle.style.left = `${event.clientX + (Math.random() * 10 - 5)}px`;
+  sparkle.style.top = `${event.clientY + (Math.random() * 10 - 5)}px`;
+  sparkle.style.width = sparkle.style.height = `${Math.random() * 4 + 3}px`;
+  sparkle.style.background = ["#c9a0dc", "#f2d1d9", "#d4788c", "#e8d5f5"][
+    Math.floor(Math.random() * 4)
+  ];
+  document.body.appendChild(sparkle);
+  setTimeout(() => sparkle.remove(), 600);
+});
+
 germanyHeroImage.addEventListener("error", () => {
   germanyHeroImage.style.display = "none";
 });
