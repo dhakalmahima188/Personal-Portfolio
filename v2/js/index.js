@@ -82,6 +82,41 @@ languageToggle.addEventListener("click", () => {
   setLanguage(document.documentElement.lang === "de" ? "en" : "de");
 });
 
+const communityTabs = [...document.querySelectorAll(".community-tab")];
+
+function selectCommunityTab(tab, moveFocus = false) {
+  communityTabs.forEach((item) => {
+    const selected = item === tab;
+    item.classList.toggle("active", selected);
+    item.setAttribute("aria-selected", String(selected));
+    item.tabIndex = selected ? 0 : -1;
+    document.getElementById(item.getAttribute("aria-controls")).hidden = !selected;
+  });
+
+  if (moveFocus) tab.focus();
+}
+
+communityTabs.forEach((tab, index) => {
+  tab.addEventListener("click", () => selectCommunityTab(tab));
+  tab.addEventListener("keydown", (event) => {
+    let nextIndex = index;
+    if (event.key === "ArrowDown" || event.key === "ArrowRight") {
+      nextIndex = (index + 1) % communityTabs.length;
+    } else if (event.key === "ArrowUp" || event.key === "ArrowLeft") {
+      nextIndex = (index - 1 + communityTabs.length) % communityTabs.length;
+    } else if (event.key === "Home") {
+      nextIndex = 0;
+    } else if (event.key === "End") {
+      nextIndex = communityTabs.length - 1;
+    } else {
+      return;
+    }
+
+    event.preventDefault();
+    selectCommunityTab(communityTabs[nextIndex], true);
+  });
+});
+
 function updateNav() {
   const heroBottom = heroSection.getBoundingClientRect().bottom;
   const pastHero = heroBottom <= 80;
