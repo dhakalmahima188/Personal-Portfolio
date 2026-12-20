@@ -942,10 +942,12 @@ section {
 
 .community-tab {
   display: flex;
+  flex: 1 1 0;
   flex-direction: column;
   align-items: flex-start;
   gap: 0.3rem;
   width: 100%;
+  min-height: 0;
   padding: 1.2rem 1.35rem;
   border: 0;
   border-bottom: 1px solid var(--line);
@@ -991,7 +993,7 @@ section {
 
 .community-panels {
   min-width: 0;
-  height: clamp(560px, 72vh, 760px);
+  height: clamp(560px, 68vh, 720px);
 }
 
 .community-panel {
@@ -1182,39 +1184,15 @@ section {
   flex: 1;
   gap: 1rem;
   min-height: 0;
-  overflow: hidden;
+  overflow-x: hidden;
+  overflow-y: auto;
   margin-top: 0.8rem;
   padding-right: 0.5rem;
 }
 
-.hackathon-toggle {
-  align-self: flex-start;
-  margin-top: 0.8rem;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  color: var(--plum);
-  font: inherit;
-  font-size: 0.82rem;
-  text-decoration: underline;
-  text-decoration-color: var(--lavender-deep);
-  text-underline-offset: 3px;
-  cursor: pointer;
-}
-
-.hackathon-toggle:hover {
-  color: var(--rose-gold);
-}
-
-.community-panel-hackathons.is-expanded .hackathon-list {
-  flex: 0 0 auto;
-  overflow: visible;
-  margin-top: 1.4rem;
-}
-
-.community-panel-hackathons:not(.is-expanded) .hackathon-toggle-less,
-.community-panel-hackathons.is-expanded .hackathon-toggle-more {
-  display: none;
+.hackathon-list:focus-visible {
+  outline: 2px solid var(--rose-gold);
+  outline-offset: -2px;
 }
 
 .hackathon-entry {
@@ -1226,6 +1204,10 @@ section {
   padding: 1rem;
   border: 1px solid var(--line);
   background: var(--warm-white);
+}
+
+.hackathon-entry-text {
+  grid-template-columns: minmax(0, 1fr);
 }
 
 .hackathon-image {
@@ -1254,12 +1236,14 @@ section {
 }
 
 .hackathon-project a,
+.hackathon-copy .community-capstone-title a,
 .hackathon-copy .community-capstone-desc a {
   color: var(--plum);
   text-underline-offset: 3px;
 }
 
 .hackathon-project a:hover,
+.hackathon-copy .community-capstone-title a:hover,
 .hackathon-copy .community-capstone-desc a:hover {
   color: var(--rose-gold);
 }
