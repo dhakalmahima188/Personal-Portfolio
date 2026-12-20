@@ -96,6 +96,15 @@ function selectCommunityTab(tab, moveFocus = false) {
   if (moveFocus) tab.focus();
 }
 
+const hackathonPanel = document.getElementById("community-panel-hackathons");
+const hackathonToggle = hackathonPanel?.querySelector(".hackathon-toggle");
+
+hackathonToggle?.addEventListener("click", () => {
+  const expanded = hackathonToggle.getAttribute("aria-expanded") !== "true";
+  hackathonToggle.setAttribute("aria-expanded", String(expanded));
+  hackathonPanel.classList.toggle("is-expanded", expanded);
+});
+
 communityTabs.forEach((tab, index) => {
   tab.addEventListener("click", () => selectCommunityTab(tab));
   tab.addEventListener("keydown", (event) => {
