@@ -1034,6 +1034,26 @@ section {
   line-height: 1.55;
 }
 
+.community-panel-image-link {
+  display: block;
+  width: 100%;
+  margin-top: 1.15rem;
+}
+
+.community-panel-image-link:focus-visible {
+  outline: 2px solid var(--rose-gold);
+  outline-offset: 3px;
+}
+
+.community-panel-image {
+  display: block;
+  width: 100%;
+  height: 125px;
+  object-fit: cover;
+  object-position: center 44%;
+  border: 1px solid var(--line);
+}
+
 .community-panel-label {
   margin: 1.8rem 0 0.6rem;
 }
@@ -1051,6 +1071,84 @@ section {
 
 .community-panel-list li::marker {
   color: var(--rose-gold);
+}
+
+.community-capstone {
+  margin-top: 1.6rem;
+  padding: 1.1rem 1.2rem;
+  border-left: 2px solid var(--rose-gold);
+  background: var(--blush-light);
+}
+
+.community-capstone .community-panel-label {
+  margin: 0 0 0.25rem;
+}
+
+.community-capstone-title {
+  color: var(--plum-dark);
+  font-family: var(--display);
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+
+.community-capstone-desc {
+  margin: 0.25rem 0 0.65rem;
+  color: var(--text-secondary);
+  font-size: 0.86rem;
+  line-height: 1.65;
+}
+
+.community-capstone-link {
+  color: var(--plum);
+  font-size: 0.8rem;
+  font-weight: 500;
+  text-decoration-color: var(--lavender-deep);
+  text-underline-offset: 3px;
+}
+
+.community-capstone-link:hover {
+  color: var(--rose-gold);
+}
+
+.community-more-link {
+  display: inline-block;
+  margin-top: 1.35rem;
+}
+
+.community-video {
+  width: 100%;
+  margin: 1.5rem auto 0;
+}
+
+.community-video-frame {
+  position: relative;
+  overflow: hidden;
+  height: clamp(150px, 20vw, 230px);
+  background: var(--blush-light);
+}
+
+.community-video-frame iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.community-video-credit {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.35rem 1rem;
+  margin-top: 0.55rem;
+  color: var(--text-muted);
+  font-size: 0.72rem;
+  line-height: 1.5;
+}
+
+.community-video-credit a {
+  color: var(--plum);
+  text-underline-offset: 3px;
 }
 
 .exp-grid {
