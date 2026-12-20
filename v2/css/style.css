@@ -1065,8 +1065,7 @@ section {
 }
 
 .community-panel-has-image .community-panel-image-link {
-  margin-top: auto;
-  padding-top: 1.15rem;
+  margin-top: 1.15rem;
 }
 
 .community-panel-has-image .community-panel-image {
@@ -1180,8 +1179,9 @@ section {
 
 .hackathon-list {
   display: grid;
+  flex: 1;
   gap: 1rem;
-  max-height: 280px;
+  min-height: 0;
   overflow: hidden;
   margin-top: 0.8rem;
   padding-right: 0.5rem;
@@ -1207,7 +1207,7 @@ section {
 }
 
 .community-panel-hackathons.is-expanded .hackathon-list {
-  max-height: none;
+  flex: 0 0 auto;
   overflow: visible;
   margin-top: 1.4rem;
 }

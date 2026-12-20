@@ -92,12 +92,21 @@ function selectCommunityTab(tab, moveFocus = false) {
     item.tabIndex = selected ? 0 : -1;
     document.getElementById(item.getAttribute("aria-controls")).hidden = !selected;
   });
+  updateHackathonToggleVisibility();
 
   if (moveFocus) tab.focus();
 }
 
 const hackathonPanel = document.getElementById("community-panel-hackathons");
 const hackathonToggle = hackathonPanel?.querySelector(".hackathon-toggle");
+const hackathonList = document.getElementById("hackathon-list");
+
+function updateHackathonToggleVisibility() {
+  if (!hackathonToggle || !hackathonList || hackathonPanel.hidden) return;
+  hackathonToggle.hidden = hackathonList.scrollHeight <= hackathonList.clientHeight;
+}
+
+window.addEventListener("resize", updateHackathonToggleVisibility);
 
 hackathonToggle?.addEventListener("click", () => {
   const expanded = hackathonToggle.getAttribute("aria-expanded") !== "true";
