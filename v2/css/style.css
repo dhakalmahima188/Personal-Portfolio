@@ -2931,3 +2931,109 @@ section:nth-of-type(even) {
     transform: none;
   }
 }
+
+.hero {
+  background: var(--warm-white);
+}
+
+.hero::before,
+.hero::after {
+  display: none;
+}
+
+.hero-content {
+  max-width: 900px;
+  text-align: left;
+  margin: 0 auto;
+  padding-inline: 0;
+}
+
+.hero-signature {
+  margin-bottom: clamp(2.5rem, 8vh, 5rem);
+  color: var(--rose-gold);
+  font-family: "Noto Serif Devanagari", var(--serif);
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+}
+
+.hero-content > .lang-switch {
+  margin-left: 0;
+}
+
+.hero-signature {
+  opacity: 0;
+  animation: rise-in 1s ease 0.1s forwards;
+}
+
+.hero-greeting {
+  color: var(--text-secondary);
+}
+
+.hero-name {
+  max-width: 800px;
+  font-size: clamp(3.6rem, 9vw, 7.5rem);
+  letter-spacing: -0.055em;
+}
+
+.hero-tagline {
+  max-width: 590px;
+  margin-left: 0;
+}
+
+.hero-cta {
+  justify-content: flex-start;
+}
+
+.scroll-hint {
+  left: auto;
+  right: clamp(1.5rem, 5vw, 4rem);
+  transform: none;
+}
+
+.community-strip {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  overflow: visible;
+  width: 100%;
+  padding: 0;
+  gap: 1.5rem 3rem;
+  max-width: 1000px;
+}
+
+.community-chip {
+  width: auto;
+  padding: 1.25rem 0 1.5rem;
+  background: transparent;
+  border: 0;
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+}
+
+.community-chip:hover {
+  transform: none;
+  box-shadow: none;
+  border-color: var(--rose-gold);
+}
+
+.chip-icon {
+  width: auto;
+  height: auto;
+  margin-bottom: 0.75rem;
+  background: transparent;
+  color: var(--rose-gold);
+}
+
+.exp-desc li::before,
+.chip-desc li::before {
+  content: "—";
+  color: var(--rose-gold);
+  font-size: 0.65rem;
+  top: 0;
+}
+
+@media (max-width: 700px) {
+  .community-strip {
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+  }
+}
