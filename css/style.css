@@ -2361,9 +2361,9 @@ section.hobbies-section {
   place-items: center;
   padding: clamp(3rem, 7vh, 5rem) clamp(1.25rem, 5vw, 4rem);
   background: linear-gradient(
-    160deg,
-    var(--warm-white) 0%,
-    var(--blush-light) 42%,
+    135deg,
+    var(--blush-light) 0%,
+    var(--blush) 55%,
     var(--lavender) 100%
   );
 }
@@ -2636,7 +2636,7 @@ section.hobbies-section {
 }
 
 .hero-tagline {
-  max-width: 590px;
+  max-width: 900px;
   margin-left: 0;
 }
 
