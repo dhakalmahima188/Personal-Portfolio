@@ -2325,8 +2325,20 @@ section {
 }
 
 section:nth-of-type(even) {
+  background: linear-gradient(
+    135deg,
+    var(--warm-white) 0%,
+    var(--blush-light) 58%,
+    rgba(232, 213, 245, 0.4) 100%
+  );
   border-top: 1px solid rgba(74, 25, 66, 0.045);
   border-bottom: 1px solid rgba(74, 25, 66, 0.045);
+}
+
+section.education-section,
+section.community-section,
+section.hobbies-section {
+  background: var(--warm-white);
 }
 
 .section-header {
