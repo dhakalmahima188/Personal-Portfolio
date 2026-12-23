@@ -3354,7 +3354,7 @@ section.experience-section {
 .exp-row.current {
   margin-inline: 0;
   padding: 1.5rem;
-  background: color-mix(in srgb, var(--warm-white) 28%, var(--journey-color));
+  background: color-mix(in srgb, var(--warm-white) 50%, var(--palette-peach));
 }
 
 .exp-row-year,
@@ -3550,46 +3550,82 @@ section.moments-section {
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1.25rem;
   max-width: 1280px;
+  overflow-x: visible;
+  padding-top: 2rem;
 }
 
-.edu-timeline::before,
-.edu-dot {
-  display: none;
+.edu-timeline::before {
+  top: 60px;
+  right: calc((100% - 2.5rem) / 6);
+  left: calc((100% - 2.5rem) / 6);
+}
+
+.edu-timeline::before {
+  display: block;
+  top: 20px;
+  right: calc((100% - 2.5rem) / 6);
+  bottom: auto;
+  left: calc((100% - 2.5rem) / 6);
+  width: auto;
+  height: 1px;
 }
 
 .edu-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
   margin: 0;
   min-width: 0;
 }
 
+.edu-dot {
+  display: flex;
+  flex: 0 0 40px;
+  box-sizing: border-box;
+  width: 40px;
+  min-width: 40px;
+  height: 40px;
+  aspect-ratio: 1;
+  margin-bottom: 0.15rem;
+  border-width: 1.5px;
+}
+
 .edu-card {
+  box-sizing: border-box;
+  width: 100%;
   min-height: 100%;
   padding: 1.5rem;
 }
 
 .edu-card-university,
 .edu-card-school {
-  padding: 1.5rem 150px 1.5rem 1.5rem;
+  padding: 1.5rem 126px 1.5rem 1.5rem;
 }
 
 .edu-card-university:has(.edu-university-photo),
 .edu-card-school:has(.edu-university-photo) {
-  padding-right: 150px;
+  padding-right: 126px;
 }
 
 .edu-university-photo {
   top: 50%;
-  right: 1.35rem;
+  right: 1rem;
   bottom: auto;
   left: auto;
-  width: 108px;
-  height: 118px;
-  border-radius: 12px;
+  width: 88px;
+  height: 100px;
+  border: 1px solid var(--warm-white);
+  border-radius: 10px;
   transform: translateY(-50%);
 }
 
 .edu-card:hover .edu-university-photo {
   transform: translateY(-50%) scale(1.05);
+}
+
+.edu-card {
+  border-width: 0.75px;
 }
 
 @media (max-width: 900px) {
@@ -3598,6 +3634,12 @@ section.moments-section {
     overflow-x: auto;
     padding-bottom: 1rem;
     scroll-snap-type: x mandatory;
+  }
+
+  .edu-timeline::before {
+    top: 60px;
+    right: 1.25rem;
+    left: 1.25rem;
   }
 
   .edu-item {
@@ -3621,6 +3663,12 @@ section.moments-section {
     width: 76px;
     height: 86px;
     transform: translateY(-50%);
+  }
+
+  .edu-timeline::before {
+    top: 60px;
+    right: 1.25rem;
+    left: 1.25rem;
   }
 
   .edu-card:hover .edu-university-photo {
