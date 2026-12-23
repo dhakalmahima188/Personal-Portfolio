@@ -190,8 +190,10 @@ communityTabs.forEach((tab, index) => {
 function updateNav() {
   const heroBottom = heroSection.getBoundingClientRect().bottom;
   const pastHero = heroBottom <= 80;
-  navbar.classList.toggle("hidden", !pastHero);
-  navbar.classList.toggle("scrolled", pastHero);
+  const inFooter = document.getElementById("contact").getBoundingClientRect().top < window.innerHeight;
+  const showNav = pastHero && !inFooter;
+  navbar.classList.toggle("hidden", !showNav);
+  navbar.classList.toggle("scrolled", showNav);
   backToTop.classList.toggle("visible", window.scrollY > 400);
 }
 window.addEventListener("scroll", updateNav);
