@@ -107,6 +107,16 @@
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
       rel="stylesheet"
     />
+    <script>
+      try {
+        const savedTheme = localStorage.getItem("site-theme");
+        const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+        document.documentElement.dataset.theme =
+          savedTheme === "dark" || (!savedTheme && prefersDark) ? "dark" : "light";
+      } catch (error) {
+        document.documentElement.dataset.theme = "light";
+      }
+    </script>
     <link rel="stylesheet" href="./css/style.css" />
   </head>
   <body>
@@ -142,17 +152,44 @@
 
     <section class="hero" id="hero">
       <div class="hero-content">
-        <button
-          class="lang-switch"
-          id="langToggle"
-          type="button"
-          aria-label="Switch to German"
-          aria-pressed="false"
-        >
-          <span class="lang-opt en active">EN</span>
-          <span class="lang-divider">/</span>
-          <span class="lang-opt de">DE</span>
-        </button>
+        <div class="hero-controls">
+          <button
+            class="lang-switch"
+            id="langToggle"
+            type="button"
+            aria-label="Switch to German"
+            aria-pressed="false"
+          >
+            <span class="lang-opt en active">EN</span>
+            <span class="lang-divider">/</span>
+            <span class="lang-opt de">DE</span>
+          </button>
+          <div class="hero-control-actions" aria-label="Theme and social links">
+          <button
+            class="theme-toggle"
+            id="themeToggle"
+            type="button"
+            aria-label="Switch to dark mode"
+            aria-pressed="false"
+          >
+            <i class="fas fa-moon" aria-hidden="true"></i>
+          </button>
+          <a
+            class="hero-social-link"
+            href="https://github.com/dhakalmahima188"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="GitHub"
+          ><i class="fab fa-github" aria-hidden="true"></i></a>
+          <a
+            class="hero-social-link"
+            href="https://www.linkedin.com/in/mahima-dhakal18/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="LinkedIn"
+          ><i class="fab fa-linkedin-in" aria-hidden="true"></i></a>
+          </div>
+        </div>
         <p class="hero-greeting" data-en="hello, i'm" data-de="Hallo, ich bin">
           hello, i'm
         </p>
@@ -179,7 +216,7 @@
             <span data-de="Lebenslauf ansehen">View CV</span></a
           >
 
-          <a href="mailto:dhakalmahima18@gmail.com" class="btn-ghost">
+          <a href="#contact" class="btn-ghost">
             <i class="far fa-paper-plane"></i>
             <span data-de="Sag Hallo">Say Hello</span>
           </a>

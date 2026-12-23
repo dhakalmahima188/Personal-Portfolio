@@ -4,6 +4,7 @@ const heroSection = document.getElementById("hero");
 const mobileMenu = document.getElementById("mobileMenu");
 const menuToggle = document.querySelector(".menu-toggle");
 const languageToggle = document.getElementById("langToggle");
+const themeToggle = document.getElementById("themeToggle");
 const translatableNodes = document.querySelectorAll("[data-de]");
 const germanyHeroImage = document.querySelector(".germany-hero img");
 
@@ -11,6 +12,29 @@ function setAccessibleLabel(element, label) {
   element.setAttribute("aria-label", label);
   element.title = label;
 }
+
+function setTheme(theme, savePreference = true) {
+  const isDark = theme === "dark";
+  document.documentElement.dataset.theme = isDark ? "dark" : "light";
+  themeToggle.setAttribute("aria-pressed", String(isDark));
+  setAccessibleLabel(themeToggle, isDark ? "Switch to light mode" : "Switch to dark mode");
+  themeToggle.innerHTML = isDark
+    ? '<i class="fas fa-sun" aria-hidden="true"></i>'
+    : '<i class="fas fa-moon" aria-hidden="true"></i>';
+
+  if (savePreference) {
+    try {
+      localStorage.setItem("site-theme", isDark ? "dark" : "light");
+    } catch (error) {
+      console.error("Could not save the selected theme preference.", error);
+    }
+  }
+}
+
+setTheme(document.documentElement.dataset.theme === "dark" ? "dark" : "light", false);
+themeToggle.addEventListener("click", () => {
+  setTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark");
+});
 
 document
   .querySelectorAll("a[aria-label], button[aria-label]")
