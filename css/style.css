@@ -3879,6 +3879,59 @@ footer.contact-section {
   transition: opacity 0.2s ease, transform 0.2s ease;
 }
 
+:root[data-theme="dark"] {
+  --palette-sand: #554e49;
+  --palette-peach: #594743;
+  --palette-blue: #46515b;
+  --palette-lavender: #514b5c;
+  --palette-mint: #46564f;
+  --palette-pink: #59474a;
+  --blush: #57474b;
+  --blush-light: #312d31;
+  --lavender: #47424f;
+  --lavender-deep: #c0b3c7;
+  --plum: #ead9df;
+  --plum-dark: #f3e9ec;
+  --cream: #302c2f;
+  --warm-white: #292629;
+  --rose: #e5a08e;
+  --rose-gold: #e2aaa0;
+  --text-primary: #f3ecee;
+  --text-secondary: #d2c8cd;
+  --text-muted: #b6aab1;
+  --accent-glow: rgba(211, 154, 145, 0.16);
+  --gradient-wash: rgba(211, 154, 145, 0.07);
+  --border-soft: rgba(239, 222, 229, 0.07);
+  --line: rgba(239, 222, 229, 0.1);
+  color-scheme: dark;
+  scrollbar-color: #b3a6b4 #292629;
+}
+
+:root[data-theme="dark"] section {
+  border-color: transparent;
+}
+
+:root[data-theme="dark"] .exp-row,
+:root[data-theme="dark"] .community-panel,
+:root[data-theme="dark"] .project-card,
+:root[data-theme="dark"] .edu-card,
+:root[data-theme="dark"] .poetry-card,
+:root[data-theme="dark"] .poetry-reader,
+:root[data-theme="dark"] .trek-card,
+:root[data-theme="dark"] .award-hero,
+:root[data-theme="dark"] .experience-uxcam {
+  border-color: transparent;
+  box-shadow: 0 12px 34px rgba(14, 12, 15, 0.1);
+}
+
+:root[data-theme="dark"] .project-card {
+  border-radius: 18px;
+}
+
+:root[data-theme="dark"] .footer-contact {
+  border-color: transparent;
+}
+
 .footer-icon-link:hover {
   opacity: 0.65;
   transform: translateY(-2px);
