@@ -418,6 +418,17 @@ nav.scrolled {
   animation: caret-blink 0.85s step-end infinite;
 }
 
+.hero-name {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: baseline;
+  white-space: nowrap;
+}
+
+.hero-name::after {
+  flex: 0 0 auto;
+}
+
 @keyframes caret-blink {
   50% { opacity: 0; }
 }
@@ -3304,9 +3315,51 @@ section.contact-section {
 }
 
 section.about-section,
-section.experience-section,
 section.projects-section {
   background: color-mix(in srgb, var(--warm-white) 68%, var(--palette-sand));
+}
+
+section.experience-section {
+  background: color-mix(in srgb, var(--warm-white) 52%, var(--palette-lavender));
+}
+
+.exp-row:nth-child(4n + 1) {
+  --journey-color: var(--palette-peach);
+}
+
+.exp-row:nth-child(4n + 2) {
+  --journey-color: var(--palette-blue);
+}
+
+.exp-row:nth-child(4n + 3) {
+  --journey-color: var(--palette-mint);
+}
+
+.exp-row:nth-child(4n) {
+  --journey-color: var(--palette-pink);
+}
+
+.exp-row {
+  position: relative;
+  padding: 1.5rem;
+  border: 0;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--warm-white) 38%, var(--journey-color));
+}
+
+.exp-row + .exp-row {
+  margin-top: 0.85rem;
+}
+
+.exp-row.current {
+  margin-inline: 0;
+  padding: 1.5rem;
+  background: color-mix(in srgb, var(--warm-white) 28%, var(--journey-color));
+}
+
+.exp-row-year,
+.exp-row.current .exp-row-year {
+  color: var(--rose-gold);
 }
 
 section.education-section {
@@ -3319,7 +3372,32 @@ section.contact-section {
 }
 
 section.awards-section {
-  background: color-mix(in srgb, var(--warm-white) 48%, var(--palette-peach));
+  background: color-mix(in srgb, var(--warm-white) 48%, var(--palette-pink));
+}
+
+.award-hero {
+  background: color-mix(in srgb, var(--warm-white) 42%, var(--palette-lavender));
+}
+
+.award-hero-icon {
+  background: var(--palette-peach);
+  color: var(--rose-gold);
+}
+
+.award-row:nth-child(4n + 1) .award-row-icon {
+  background: var(--palette-blue);
+}
+
+.award-row:nth-child(4n + 2) .award-row-icon {
+  background: var(--palette-mint);
+}
+
+.award-row:nth-child(4n + 3) .award-row-icon {
+  background: var(--palette-peach);
+}
+
+.award-row:nth-child(4n) .award-row-icon {
+  background: var(--palette-lavender);
 }
 
 section.skills-section {
@@ -3405,7 +3483,22 @@ section.moments-section {
 
 .contact-section .social-links a:first-child { background: var(--palette-blue); }
 .contact-section .social-links a:last-child { background: var(--palette-lavender); }
-.contact-section .social-links a { border: 0; color: var(--text-primary); }
+.contact-section .social-links a {
+  border: 1px solid color-mix(in srgb, var(--rose-gold) 35%, transparent);
+  color: var(--rose-gold);
+  box-shadow: 0 4px 12px rgba(85, 70, 83, 0.08);
+}
+
+.contact-section .social-links a:hover {
+  color: var(--rose-gold);
+  filter: brightness(1.04);
+  transform: translateY(-3px);
+}
+
+.contact-section .contact-email i {
+  color: var(--rose-gold);
+}
+
 .contact-section .flower-divider { color: var(--rose-gold); }
 .contact-section .flower-divider::before,
 .contact-section .flower-divider::after { background: var(--rose-gold); opacity: 0.45; }
@@ -3476,28 +3569,27 @@ section.moments-section {
 
 .edu-card-university,
 .edu-card-school {
-  padding-right: 1.5rem;
-  padding-bottom: 7rem;
+  padding: 1.5rem 150px 1.5rem 1.5rem;
 }
 
 .edu-card-university:has(.edu-university-photo),
 .edu-card-school:has(.edu-university-photo) {
-  padding-right: 1.5rem;
+  padding-right: 150px;
 }
 
 .edu-university-photo {
-  top: auto;
-  right: auto;
-  bottom: 1.25rem;
-  left: 1.5rem;
-  width: 76px;
-  height: 76px;
-  border-radius: 50%;
-  transform: none;
+  top: 50%;
+  right: 1.35rem;
+  bottom: auto;
+  left: auto;
+  width: 108px;
+  height: 118px;
+  border-radius: 12px;
+  transform: translateY(-50%);
 }
 
 .edu-card:hover .edu-university-photo {
-  transform: scale(1.05);
+  transform: translateY(-50%) scale(1.05);
 }
 
 @media (max-width: 900px) {
@@ -3515,17 +3607,27 @@ section.moments-section {
 
 @media (max-width: 600px) {
   .edu-card-university,
-  .edu-card-school {
-    padding: 1.35rem 1.25rem 6.5rem;
-  }
-
+  .edu-card-school,
   .edu-card-university:has(.edu-university-photo),
   .edu-card-school:has(.edu-university-photo) {
-    padding-right: 1.25rem;
+    padding: 1.35rem 104px 1.35rem 1.25rem;
   }
 
   .edu-university-photo {
-    bottom: 1rem;
-    left: 1.25rem;
+    top: 50%;
+    right: 0.75rem;
+    bottom: auto;
+    left: auto;
+    width: 76px;
+    height: 86px;
+    transform: translateY(-50%);
+  }
+
+  .edu-card:hover .edu-university-photo {
+    transform: translateY(-50%) scale(1.05);
+  }
+
+  .hero-name {
+    font-size: clamp(2.65rem, 11vw, 4rem);
   }
 }
