@@ -3451,3 +3451,81 @@ section.moments-section {
     transform: none;
   }
 }
+
+.edu-timeline {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+  max-width: 1280px;
+}
+
+.edu-timeline::before,
+.edu-dot {
+  display: none;
+}
+
+.edu-item {
+  margin: 0;
+  min-width: 0;
+}
+
+.edu-card {
+  min-height: 100%;
+  padding: 1.5rem;
+}
+
+.edu-card-university,
+.edu-card-school {
+  padding-right: 1.5rem;
+  padding-bottom: 7rem;
+}
+
+.edu-card-university:has(.edu-university-photo),
+.edu-card-school:has(.edu-university-photo) {
+  padding-right: 1.5rem;
+}
+
+.edu-university-photo {
+  top: auto;
+  right: auto;
+  bottom: 1.25rem;
+  left: 1.5rem;
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  transform: none;
+}
+
+.edu-card:hover .edu-university-photo {
+  transform: scale(1.05);
+}
+
+@media (max-width: 900px) {
+  .edu-timeline {
+    grid-template-columns: repeat(3, minmax(16rem, 1fr));
+    overflow-x: auto;
+    padding-bottom: 1rem;
+    scroll-snap-type: x mandatory;
+  }
+
+  .edu-item {
+    scroll-snap-align: start;
+  }
+}
+
+@media (max-width: 600px) {
+  .edu-card-university,
+  .edu-card-school {
+    padding: 1.35rem 1.25rem 6.5rem;
+  }
+
+  .edu-card-university:has(.edu-university-photo),
+  .edu-card-school:has(.edu-university-photo) {
+    padding-right: 1.25rem;
+  }
+
+  .edu-university-photo {
+    bottom: 1rem;
+    left: 1.25rem;
+  }
+}
