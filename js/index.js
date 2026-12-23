@@ -7,6 +7,31 @@ const languageToggle = document.getElementById("langToggle");
 const themeToggle = document.getElementById("themeToggle");
 const translatableNodes = document.querySelectorAll("[data-de]");
 const germanyHeroImage = document.querySelector(".germany-hero img");
+const heroName = document.querySelector(".hero-name");
+const reducedMotionPreference = window.matchMedia(
+  "(prefers-reduced-motion: reduce)",
+);
+
+function typeHeroName() {
+  const name = heroName.textContent.trim();
+  if (reducedMotionPreference.matches) return;
+
+  heroName.setAttribute("aria-label", name);
+  heroName.classList.add("is-typing");
+  heroName.textContent = name[0];
+
+  let characterIndex = 1;
+  const typeNextCharacter = () => {
+    if (characterIndex >= name.length) return;
+    heroName.textContent += name[characterIndex];
+    characterIndex++;
+    window.setTimeout(typeNextCharacter, 90);
+  };
+
+  window.setTimeout(typeNextCharacter, 90);
+}
+
+typeHeroName();
 
 function setAccessibleLabel(element, label) {
   element.setAttribute("aria-label", label);
@@ -52,7 +77,7 @@ document.addEventListener("mousemove", (event) => {
   sparkle.style.left = `${event.clientX + (Math.random() * 10 - 5)}px`;
   sparkle.style.top = `${event.clientY + (Math.random() * 10 - 5)}px`;
   sparkle.style.width = sparkle.style.height = `${Math.random() * 4 + 3}px`;
-  sparkle.style.background = ["#c9a0dc", "#f2d1d9", "#d4788c", "#e8d5f5"][
+  sparkle.style.background = ["#9eae8e", "#e5eadb", "#ba7655", "#e8ecdf"][
     Math.floor(Math.random() * 4)
   ];
   document.body.appendChild(sparkle);
