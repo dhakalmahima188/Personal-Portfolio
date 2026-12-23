@@ -13,22 +13,38 @@ const reducedMotionPreference = window.matchMedia(
 );
 
 function typeHeroName() {
-  const name = heroName.textContent.trim();
+  const nameParts = [...heroName.children].map((element) => ({
+    element,
+    text: element.textContent,
+  }));
+  const name = nameParts.map((part) => part.text).join(" ");
   if (reducedMotionPreference.matches) return;
 
   heroName.setAttribute("aria-label", name);
   heroName.classList.add("is-typing");
-  heroName.textContent = name[0];
+  nameParts.forEach((part) => {
+    part.element.textContent = "";
+  });
 
-  let characterIndex = 1;
+  let partIndex = 0;
+  let characterIndex = 0;
   const typeNextCharacter = () => {
-    if (characterIndex >= name.length) return;
-    heroName.textContent += name[characterIndex];
+    while (
+      partIndex < nameParts.length &&
+      characterIndex >= nameParts[partIndex].text.length
+    ) {
+      partIndex++;
+      characterIndex = 0;
+    }
+
+    if (partIndex >= nameParts.length) return;
+    const part = nameParts[partIndex];
+    part.element.textContent += part.text[characterIndex];
     characterIndex++;
     window.setTimeout(typeNextCharacter, 90);
   };
 
-  window.setTimeout(typeNextCharacter, 90);
+  typeNextCharacter();
 }
 
 typeHeroName();
@@ -77,9 +93,14 @@ document.addEventListener("mousemove", (event) => {
   sparkle.style.left = `${event.clientX + (Math.random() * 10 - 5)}px`;
   sparkle.style.top = `${event.clientY + (Math.random() * 10 - 5)}px`;
   sparkle.style.width = sparkle.style.height = `${Math.random() * 4 + 3}px`;
-  sparkle.style.background = ["#9eae8e", "#e5eadb", "#ba7655", "#e8ecdf"][
-    Math.floor(Math.random() * 4)
-  ];
+  sparkle.style.background = [
+    "var(--palette-sand)",
+    "var(--palette-peach)",
+    "var(--palette-blue)",
+    "var(--palette-lavender)",
+    "var(--palette-mint)",
+    "var(--palette-pink)",
+  ][Math.floor(Math.random() * 6)];
   document.body.appendChild(sparkle);
   setTimeout(() => sparkle.remove(), 600);
 });
