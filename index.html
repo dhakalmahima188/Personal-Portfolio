@@ -110,9 +110,7 @@
     <script>
       try {
         const savedTheme = localStorage.getItem("site-theme");
-        const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-        document.documentElement.dataset.theme =
-          savedTheme === "dark" || (!savedTheme && prefersDark) ? "dark" : "light";
+        document.documentElement.dataset.theme = savedTheme === "dark" ? "dark" : "light";
       } catch (error) {
         document.documentElement.dataset.theme = "light";
       }
