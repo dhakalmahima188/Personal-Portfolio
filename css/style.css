@@ -3652,78 +3652,6 @@ section.about-section {
   }
 }
 
-footer.contact-section {
-  display: flex;
-  justify-content: center;
-  min-height: 68px;
-  padding: 0.65rem clamp(1.25rem, 3vw, 2.5rem);
-  border-top: 1px solid var(--line);
-  background: var(--warm-white);
-  text-align: left;
-}
-
-.footer-inner {
-  display: flex;
-  width: min(100%, 1120px);
-  align-items: center;
-  justify-content: space-between;
-  gap: 2rem;
-}
-
-.footer-brand {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.8rem;
-  color: var(--text-primary);
-  font-family: var(--display);
-  font-size: clamp(1.25rem, 2vw, 1.65rem);
-  font-weight: 500;
-  text-decoration: none;
-  white-space: nowrap;
-}
-
-.footer-actions {
-  display: flex;
-  align-items: center;
-  gap: 0.15rem;
-}
-
-.footer-icon-link {
-  display: grid;
-  width: clamp(28px, 3vw, 36px);
-  height: clamp(28px, 3vw, 36px);
-  place-items: center;
-  color: var(--rose-gold);
-  font-size: clamp(0.85rem, 1.4vw, 1.05rem);
-  text-decoration: none;
-  transition: opacity 0.2s ease, transform 0.2s ease;
-}
-
-.footer-icon-link[href*="github.com"] {
-  color: var(--plum);
-}
-
-.footer-icon-link[href*="linkedin.com"] {
-  color: var(--palette-blue);
-}
-
-.footer-icon-link[href*="instagram.com"] {
-  color: var(--rose);
-}
-
-.footer-icon-link[href*="facebook.com"] {
-  color: var(--lavender-deep);
-}
-
-.footer-icon-link[href^="mailto:"] {
-  color: var(--rose-gold);
-}
-
-.footer-icon-link:hover {
-  opacity: 0.65;
-  transform: translateY(-2px);
-}
-
 .hero-coordinates {
   margin-top: 1rem;
   color: var(--text-muted);
@@ -3735,51 +3663,6 @@ footer.contact-section {
 .hero-coordinates span {
   padding-inline: 0.2rem;
   color: var(--rose-gold);
-}
-
-.footer-notes,
-.footer-contact {
-  display: inline-flex;
-  min-height: 48px;
-  align-items: center;
-  justify-content: center;
-  padding: 0.65rem 1.2rem;
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  color: var(--text-primary);
-  font-weight: 600;
-  text-decoration: none;
-  transition: background-color 0.2s ease, color 0.2s ease;
-  white-space: nowrap;
-}
-
-.footer-notes:hover {
-  background: color-mix(in srgb, var(--warm-white) 65%, var(--palette-sand));
-}
-
-.footer-contact {
-  border-color: var(--text-primary);
-  background: var(--text-primary);
-  color: var(--warm-white);
-}
-
-.footer-contact:hover {
-  opacity: 0.82;
-}
-
-@media (max-width: 600px) {
-  footer.contact-section {
-    min-height: 60px;
-    padding-block: 0.5rem;
-  }
-
-  .footer-inner {
-    gap: 0.75rem;
-  }
-
-  .footer-actions {
-    gap: 0.1rem;
-  }
 }
 
 /* ==========================================================================
@@ -3941,18 +3824,6 @@ footer.contact-section {
   color: var(--plum-dark);
 }
 
-:root[data-theme="dark"] footer.contact-section {
-  border-top-color: transparent;
-}
-
-:root[data-theme="dark"] .footer-contact {
-  border-color: transparent;
-}
-
-:root[data-theme="dark"] .footer-icon-link[href*="linkedin.com"] {
-  color: #afc4dd;
-}
-
 /* ==========================================================================
    Editorial layout: plain left-aligned titles, and unboxed lists for
    experience, projects and skills. Used by both themes.
@@ -4090,30 +3961,274 @@ footer.contact-section {
 }
 
 .skill-line + .skill-line {
-  margin-top: 1.75rem;
+  margin-top: 1.6rem;
 }
 
 .skill-line dt {
-  padding-top: 0.35rem;
-  color: var(--text-secondary);
-  font-size: 0.85rem;
+  display: flex;
+  gap: 0.7rem;
+  align-items: baseline;
+  padding-top: 0.45rem;
+  color: var(--text-primary);
+  font-size: 0.9rem;
 }
 
-.skill-line dd {
-  max-width: 42rem;
-  color: var(--plum-dark);
-  font-family: var(--display);
-  font-size: 1.3rem;
-  line-height: 1.6;
+.skill-line dt i {
+  width: 1.2rem;
+  color: var(--entry-accent);
+  font-size: 0.85rem;
+  text-align: center;
 }
+
+.skill-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  list-style: none;
+}
+
+.skill-tags li {
+  padding: 0.4rem 0.85rem;
+  border-radius: 4px;
+  background: var(--skill-color);
+  color: var(--text-primary);
+  font-size: 0.88rem;
+}
+
+/* One colour per category */
+.skill-line-sand { --skill-color: var(--palette-sand); }
+.skill-line-lavender { --skill-color: var(--palette-lavender); }
+.skill-line-mint { --skill-color: var(--palette-mint); }
+.skill-line-peach { --skill-color: var(--palette-peach); }
+.skill-line-pink { --skill-color: var(--palette-pink); }
 
 @media (max-width: 700px) {
   .entry,
   .skill-line {
     grid-template-columns: minmax(0, 1fr);
   }
+}
 
-  .skill-line dd {
-    font-size: 1.15rem;
+/* Hobbies: poems on an open page, trips as photo stories */
+.poetry,
+.story {
+  max-width: 1100px;
+  margin: 0 auto;
+  text-align: left;
+}
+
+.poetry {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: clamp(2rem, 6vw, 5rem);
+  align-items: start;
+}
+
+.poetry-photo {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
+
+.poetry .entry-org,
+.story .entry-org {
+  color: color-mix(in srgb, var(--rose-gold) 78%, var(--plum-dark));
+}
+
+.poem-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.6rem;
+  margin: 2.2rem 0 1.6rem;
+}
+
+.poem-tab,
+.poem-more {
+  padding: 0.2rem 0;
+  border: 0;
+  border-bottom: 1px solid transparent;
+  background: none;
+  color: var(--text-secondary);
+  font: inherit;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+.poem-tab[aria-selected="true"] {
+  border-color: currentColor;
+  color: var(--plum-dark);
+}
+
+.poem-tab:hover,
+.poem-more:hover {
+  color: var(--plum-dark);
+}
+
+.poem-verse {
+  color: var(--text-primary);
+  font-family: "Noto Serif Devanagari", var(--display);
+  font-size: 1.12rem;
+  line-height: 2;
+}
+
+.poem-rest {
+  margin-top: 2rem;
+}
+
+.poem-more {
+  margin-top: 1.4rem;
+  border-color: currentColor;
+  font-size: 0.88rem;
+}
+
+.poem-more[aria-expanded="false"] .poem-more-close,
+.poem-more[aria-expanded="true"] .poem-more-open {
+  display: none;
+}
+
+.story {
+  margin-top: clamp(5rem, 10vw, 8rem);
+}
+
+.story-cover {
+  display: block;
+  width: 100%;
+  aspect-ratio: 5 / 2;
+  margin-bottom: 2.5rem;
+  object-fit: cover;
+}
+
+.story-cover-langtang {
+  object-position: center 68%;
+}
+
+.photo-strip {
+  display: flex;
+  gap: 1rem;
+  margin-top: 2.5rem;
+  padding-bottom: 0.75rem;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+}
+
+.story-figure {
+  flex: 0 0 clamp(13rem, 24vw, 17rem);
+  scroll-snap-align: start;
+}
+
+.story-figure figcaption {
+  margin-top: 0.6rem;
+  color: var(--text-secondary);
+  font-size: 0.82rem;
+}
+
+.photo {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: zoom-in;
+}
+
+.photo img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
+
+/* These photos have a caption printed along the bottom; the strip crops it and
+   shows it as text instead. The lightbox still opens the full picture. */
+.photo-captioned {
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
+}
+
+.photo-captioned img {
+  height: 116%;
+  aspect-ratio: auto;
+  object-position: center top;
+}
+
+.poem-tab:focus-visible,
+.poem-more:focus-visible,
+.photo:focus-visible {
+  outline: 2px solid var(--rose-gold);
+  outline-offset: 3px;
+}
+
+/* Footer */
+footer.contact-section {
+  padding: clamp(4rem, 9vw, 7rem) clamp(1.25rem, 5vw, 4rem) 2rem;
+  border-top: 0;
+  background: var(--warm-white);
+  text-align: left;
+}
+
+.footer-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.footer-title {
+  color: var(--plum-dark);
+  font-family: var(--display);
+  font-size: clamp(3rem, 8vw, 6rem);
+  font-weight: 400;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+}
+
+.footer-email {
+  display: inline-block;
+  margin-top: 1.5rem;
+  color: var(--rose-gold);
+  font-size: clamp(1.05rem, 2.4vw, 1.5rem);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 6px;
+}
+
+.footer-base {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  margin-top: clamp(4rem, 9vw, 7rem);
+  color: var(--text-secondary);
+  font-size: 0.88rem;
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  list-style: none;
+}
+
+.footer-links a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.footer-links a:hover,
+.footer-email:hover {
+  color: var(--plum-dark);
+}
+
+.footer-links a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+@media (max-width: 700px) {
+  .poetry {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .story-cover {
+    aspect-ratio: 4 / 3;
   }
 }

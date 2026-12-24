@@ -882,21 +882,93 @@
         </p>
       </div>
       <dl class="skill-lines reveal">
-        <div class="skill-line">
-          <dt data-de="Sprachen">Languages</dt>
-          <dd>Python, TypeScript, JavaScript, C / C++</dd>
+        <div class="skill-line skill-line-sand">
+          <dt>
+            <i class="fas fa-code" aria-hidden="true"></i>
+            <span data-de="Sprachen">Languages</span>
+          </dt>
+          <dd>
+            <ul class="skill-tags">
+              <li>Python</li>
+              <li>JavaScript</li>
+              <li>TypeScript</li>
+              <li>C</li>
+              <li>C++</li>
+              <li>PHP</li>
+            </ul>
+          </dd>
         </div>
-        <div class="skill-line">
-          <dt data-de="Web">Web</dt>
-          <dd>React, Node.js, Express, FastAPI, Django, Laravel</dd>
+        <div class="skill-line skill-line-lavender">
+          <dt>
+            <i class="fas fa-cubes" aria-hidden="true"></i>
+            <span data-de="Frameworks &amp; Bibliotheken">Frameworks &amp; libraries</span>
+          </dt>
+          <dd>
+            <ul class="skill-tags">
+              <li>React</li>
+              <li>Express</li>
+              <li>Django</li>
+              <li>FastAPI</li>
+              <li>Laravel</li>
+              <li>NumPy</li>
+              <li>Pandas</li>
+              <li>Scikit-Learn</li>
+              <li>PyTorch</li>
+            </ul>
+          </dd>
         </div>
-        <div class="skill-line">
-          <dt data-de="Daten &amp; Infrastruktur">Data &amp; infrastructure</dt>
-          <dd>PostgreSQL, MySQL, MongoDB, Redis, Snowflake, dbt, Data Warehousing, Docker, AWS, Linux, Git</dd>
+        <div class="skill-line skill-line-mint">
+          <dt>
+            <i class="fas fa-screwdriver-wrench" aria-hidden="true"></i>
+            <span data-de="Tools &amp; Plattformen">Tools &amp; platforms</span>
+          </dt>
+          <dd>
+            <ul class="skill-tags">
+              <li>Node.js</li>
+              <li>Git</li>
+              <li>Docker</li>
+              <li>Linux</li>
+              <li>AWS</li>
+              <li>CI/CD</li>
+              <li>dbt</li>
+              <li>Snowflake</li>
+              <li>Redis</li>
+              <li>Power BI</li>
+            </ul>
+          </dd>
         </div>
-        <div class="skill-line">
-          <dt data-de="Modellierung">Modelling</dt>
-          <dd>Machine Learning, Deep Learning, NLP, Bayesian Inference, Simulation-Based Inference, BayesFlow</dd>
+        <div class="skill-line skill-line-peach">
+          <dt>
+            <i class="fas fa-database" aria-hidden="true"></i>
+            <span data-de="Datenbanken">Databases</span>
+          </dt>
+          <dd>
+            <ul class="skill-tags">
+              <li>MySQL</li>
+              <li>PostgreSQL</li>
+              <li>MongoDB</li>
+              <li>SQLite</li>
+            </ul>
+          </dd>
+        </div>
+        <div class="skill-line skill-line-pink">
+          <dt>
+            <i class="fas fa-brain" aria-hidden="true"></i>
+            <span data-de="Daten &amp; KI">Data &amp; AI</span>
+          </dt>
+          <dd>
+            <ul class="skill-tags">
+              <li>Machine Learning</li>
+              <li>Deep Learning</li>
+              <li>NLP</li>
+              <li>LLM Integration</li>
+              <li>Data Visualization</li>
+              <li>Data Warehousing</li>
+              <li>Bayesian Inference</li>
+              <li>Simulation-Based Inference</li>
+              <li>BayesFlow</li>
+            </ul>
+          </dd>
         </div>
       </dl>
     </section>
@@ -943,7 +1015,7 @@
                 target="_blank"
                 rel="noopener noreferrer"
                 title="Live"
-                aria-label="View live project"><span>Live</span></a>
+                aria-label="View live project"><span>View</span></a>
             </div>
           </div>
         </div>
@@ -1100,7 +1172,7 @@
                 target="_blank"
                 rel="noopener noreferrer"
                 title="Live"
-                aria-label="View live project"><span>Live</span></a>
+                aria-label="View live project"><span>View</span></a>
             </div>
           </div>
         </div>
@@ -1150,401 +1222,269 @@
     </section>
 
     <section class="hobbies-section" id="hobbies">
-      <div class="section-header section-header-plain center reveal">
+      <div class="section-header section-header-plain reveal">
         <h2 class="section-title" data-de="Dinge, die ich liebe">
           Things I Love
         </h2>
       </div>
 
-      <div class="hobbies-grid">
-        <div class="poetry-card reveal">
-          <div class="poetry-visual">
-            <img
-              src="./img/hobbies/poetry.webp"
-              alt="Poetry"
-              loading="lazy"
-              decoding="async" />
-            <div class="poetry-visual-overlay">
-              <h4 data-de="Gedichte schreiben">Writing Poetry</h4>
-              <p>शब्दहरूमा बुनिएका भावनाहरू</p>
-            </div>
+      <div class="poetry reveal">
+        <img class="poetry-photo" src="./img/hobbies/poetry.webp" alt="Looking out at a stupa from a window at dusk" loading="lazy" decoding="async" />
+        <div class="poetry-page">
+          <h3 class="entry-title" data-de="Gedichte schreiben">Writing Poetry</h3>
+          <p class="entry-org" lang="ne">शब्दहरूमा बुनिएका भावनाहरू</p>
+          <div class="poem-tabs" role="tablist" aria-label="Poems" lang="ne">
+            <button class="poem-tab" type="button" role="tab" id="poem-tab-1" aria-controls="poem-1" aria-selected="true">म पनि हुँ गुलाफ</button>
+            <button class="poem-tab" type="button" role="tab" id="poem-tab-2" aria-controls="poem-2" aria-selected="false" tabindex="-1">चिया</button>
+            <button class="poem-tab" type="button" role="tab" id="poem-tab-3" aria-controls="poem-3" aria-selected="false" tabindex="-1">कठै बुडि औलो</button>
           </div>
-          <div class="poetry-reader">
-            <p class="poetry-reader-label" data-de="Mit Liebe geschrieben &lt;3">
-              Written with love &lt;3
+          <div class="poem" role="tabpanel" id="poem-1" aria-labelledby="poem-tab-1" lang="ne">
+            <p class="poem-verse">
+              म पनि हुँ गुलाफ<br />
+              तर<br />
+              तिमी जस्तो म बगैंचामा फुलेकी छैन<br />
+              नबुझ तिमी मेरो हक हैन<br />
+              तर पनि छु म जबर्जस्ती फकृन खोज्दै<br />
+              घरका भर्र्याङ् हरुमा<br />
+              सिमेन्टका गमलाहरुमा<br />
+              सायद यही मात्र म सुरक्षित छु।
             </p>
-            <div class="poem-carousel">
-              <div class="poem-track" id="poemTrack">
-                <div class="poem-slide">
-                  <h5 class="poem-title">"म पनि हुँ गुलाफ"</h5>
-                  <div class="poem-text">
-                    म पनि हुँ गुलाफ<br />
-                    तर<br />
-                    तिमी जस्तो म बगैंचामा फुलेकी छैन<br />
-                    नबुझ तिमी मेरो हक हैन<br />
-                    तर पनि छु म जबर्जस्ती फकृन खोज्दै<br />
-                    घरका भर्र्याङ् हरुमा<br />
-                    सिमेन्टका गमलाहरुमा<br />
-                    सायद यही मात्र म सुरक्षित छु।<br /><br />
-
-                    किन रचिएको हो मेरो अस्तित्व?<br />
-                    सुगन्ध छर्कन तिम्रो आगन<br />
-                    तर सुन्दरतामा अडकियो तिम्रो नयन<br />
-                    त्यसैले त चुडालिदियौ<br />
-                    मुन्टै बाट<br />
-                    थाहा थियो तिमिलाइ<br />
-                    च्यातिदिएपछि मेरो कुसुम<br />
-                    स्विकार्ने छैन मलाइ यो मौसम<br />
-                    बन्द हुनेछ्न बगैंचाका बार हरु<br />
-                    जहाँ म फुल्नुपर्ने थियो।<br /><br />
-
-                    म त फक्रेकी थिए<br />
-                    तर<br />
-                    यहाँ कोपिलामा पनि नजर लग्छ कठै<br />
-                    बुझ्न नपाउदै वाटिकाको रुप<br />
-                    चुडिन्छ उ ससँगै<br />
-                    उस्को फकृने सपना पनि<br />
-                    के नै गर्न सक्छु म<br />
-                    न सक्छौ तिमी<br />
-                    जुन दिन तिम्रो बगैंचाको पुष्प तोडिनेछ<br />
-                    त्यहिदिन उठ्नेछन तिम्रा औजार<br />
-                    यहाँ मेरो तरबारको त धार मेटाइयो<br />
-                    तिमि छुरी लिएर न्याय खोज्न बेस्त हुनु।<br /><br />
-
-                    यी कमजोर काडा हरुले<br />
-                    जोगाउन सकिन म<br />
-                    मलाई जस्तै च्यातिदिन सक्छन<br />
-                    भाचिदिन सक्छन<br />
-                    फ्याकिदिन सक्छन।<br />
-                    बटुवाहरु यसै बदनाम छन,<br />
-                    मालिहरु नै उखेल्न खोज्छन<br />
-                    आफैले हुर्काएको बोट ।<br />
-                    त्यसैले भन्दैछु<br />
-                    नफुलाउ बगैंचामा तिम्रो गुलाफ<br />
-                    थुनिदिनु अध्यारो कुनामा<br />
-                    बिहानिको मधुर पवन र स्वर्ण किरण<br />
-                    उस्को नसिब बाटै हटाइदेउ<br />
-                    नत्र उखेलिदिनु जरैदेखि ।<br />
-                    अनि फ्यकिदिनु<br />
-                    त्यहि सक्किनेछ एक गुलाफको अस्तित्व<br />
-                    ससँगै तिम्रो पनि।
-                  </div>
-                </div>
-
-                <div class="poem-slide">
-                  <h5 class="poem-title">"चिया"</h5>
-                  <div class="poem-text">
-                    एक कप<br />
-                    मायाको चिया भित्र<br />
-                    हलिदेउ न थोरै मिठास तिम्रो गुलियो प्रेमको!<br />
-                    आनि गाढा चियापत्ती जस्तो रङ्ग<br />
-                    चढ्ला कि कतै।।<br /><br />
-                    छुट्टाउने छु म<br />
-                    प्रत्येक बधा,<br />
-                    प्रत्येक पिडा,<br />
-                    त्यो चियाछान्ने बनेर,<br />
-                    खुसियाली मात्र झर्नेछ कपमा!!<br /><br />
-                    सुरुप्प पारेर मन्दमुस्कानले,<br />
-                    त्यो एक सुर्की प्रेमको<br />
-                    सङै लगाउला नि हुन्न?
-                  </div>
-                </div>
-                <div class="poem-slide">
-                  <h5 class="poem-title">"कठै बुडि औलो"</h5>
-                  <div class="poem-text">
-                    जसरी मौन छन आज, निलो किताबका ती चिल्ला पान्नाहरु,<br />
-                    विवश रहयो त्यो बुडि औलो!<br />
-                    निलो मसिमा लत्पताएर कठै, कत्ती लोभिला आँखाले थिचिक्क थिचेको
-                    हो<br />
-                    फेस्बुकका पृष्ठहरुमा, क्रोधले थिच्दै होला किबोर्ड अहिले<br />
-                    "ए सरकार: किन चुप छौ: किन भ्रष्टाचार?"<br />
-                    प्रत्यक पटक खबर आउदा, पल्टाइ पल्टाइ हेर्नु बुडि औलो!!<br />
-                    हैन हैन:<br />
-                    कतै होला पनि त्यहि बुडि औलो, खट्खटि चौध खरब नोट गन्दै<br />
-                    कतै आज हो कि भोलि भन्दै।<br /><br />
-                    किन अब गुरु द्रोण नै चाहिएको हो कि?<br />
-                    काटीदिन त्यो बुडि औलो<br />
-                    अनि कलियुगका एक्लब्ब्यहरु पनि चुप लागेर हेर्छन<br />
-                    महा-रमिता!!!!<br />
-                    येहिबिच कतै बिध्रोहको कलम समात्दै गरेको बेला <br />
-                    तपाइको बुडि औलाको एक थम्ब्स-अप<br />
-                    फेरि मतपत्रमा होइन,<br />
-                    यो कबितालाइ!!
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div class="poem-nav">
-              <button class="poem-nav-btn" type="button" aria-label="Previous poem">
-                <i class="fas fa-arrow-left"></i>
-              </button>
-              <span class="poem-counter" id="poemCounter">1 / 3</span>
-              <button class="poem-nav-btn" type="button" aria-label="Next poem">
-                <i class="fas fa-arrow-right"></i>
-              </button>
-            </div>
+            <p class="poem-verse poem-rest" hidden>
+किन रचिएको हो मेरो अस्तित्व?<br />
+              सुगन्ध छर्कन तिम्रो आगन<br />
+              तर सुन्दरतामा अडकियो तिम्रो नयन<br />
+              त्यसैले त चुडालिदियौ<br />
+              मुन्टै बाट<br />
+              थाहा थियो तिमिलाइ<br />
+              च्यातिदिएपछि मेरो कुसुम<br />
+              स्विकार्ने छैन मलाइ यो मौसम<br />
+              बन्द हुनेछ्न बगैंचाका बार हरु<br />
+              जहाँ म फुल्नुपर्ने थियो।<br /><br />
+              म त फक्रेकी थिए<br />
+              तर<br />
+              यहाँ कोपिलामा पनि नजर लग्छ कठै<br />
+              बुझ्न नपाउदै वाटिकाको रुप<br />
+              चुडिन्छ उ ससँगै<br />
+              उस्को फकृने सपना पनि<br />
+              के नै गर्न सक्छु म<br />
+              न सक्छौ तिमी<br />
+              जुन दिन तिम्रो बगैंचाको पुष्प तोडिनेछ<br />
+              त्यहिदिन उठ्नेछन तिम्रा औजार<br />
+              यहाँ मेरो तरबारको त धार मेटाइयो<br />
+              तिमि छुरी लिएर न्याय खोज्न बेस्त हुनु।<br /><br />
+              यी कमजोर काडा हरुले<br />
+              जोगाउन सकिन म<br />
+              मलाई जस्तै च्यातिदिन सक्छन<br />
+              भाचिदिन सक्छन<br />
+              फ्याकिदिन सक्छन।<br />
+              बटुवाहरु यसै बदनाम छन,<br />
+              मालिहरु नै उखेल्न खोज्छन<br />
+              आफैले हुर्काएको बोट ।<br />
+              त्यसैले भन्दैछु<br />
+              नफुलाउ बगैंचामा तिम्रो गुलाफ<br />
+              थुनिदिनु अध्यारो कुनामा<br />
+              बिहानिको मधुर पवन र स्वर्ण किरण<br />
+              उस्को नसिब बाटै हटाइदेउ<br />
+              नत्र उखेलिदिनु जरैदेखि ।<br />
+              अनि फ्यकिदिनु<br />
+              त्यहि सक्किनेछ एक गुलाफको अस्तित्व<br />
+              ससँगै तिम्रो पनि।
+            </p>
           </div>
-        </div>
-      </div>
-
-      <div class="trek-carousel reveal" style="margin-top: 2rem">
-        <div class="trek-carousel-track" id="trekTrack">
-          <div class="trek-card trek-slide trek-card-langtang">
-            <div class="trek-hero">
-              <img
-                src="./img/treks/langtang/langtang-0.webp"
-                alt="Langtang Valley Trek"
-                loading="lazy"
-                decoding="async" />
-              <div class="trek-hero-overlay">
-                <!-- <div class="trek-badge">
-                  <i class="fas fa-mountain"></i> Jan 2026
-                </div> -->
-                <h2 class="trek-hero-title">Langtang Valley Trek</h2>
-                <p class="trek-hero-subtitle">Langtang Region, Nepal</p>
-              </div>
-            </div>
-            <div class="trek-body">
-              <div class="trek-stats">
-                <div class="trek-stat">
-                  <i class="fas fa-mountain"></i
-                  ><span>4,400m · Kyanjin Ri</span>
-                </div>
-                <div class="trek-stat">
-                  <i class="fas fa-route"></i
-                  ><span>~65 km <span data-de="Strecke">Trail</span></span>
-                </div>
-                <div class="trek-stat">
-                  <i class="fas fa-calendar-alt"></i><span>22–25 Jan 2026</span>
-                </div>
-                <div class="trek-stat">
-                  <i class="fas fa-map-marker-alt"></i
-                  ><span>Langtang, Nepal</span>
-                </div>
-              </div>
-              <p
-                style="
-                  font-size: 0.78rem;
-                  color: var(--rose-gold);
-                  font-weight: 500;
-                  letter-spacing: 0.04em;
-                  margin-bottom: 1rem;
-                "
-              >
-                Kathmandu → Syafru → Bamboo → Langtang Valley → Gompa → Kyanjin
-                Ri
-              </p>
-              <p
-                class="trek-experience"
-                data-de="Riskante Wege, doch jeder Schritt war auf seine Weise schön. Mit der besten Crew über die Jhalunge-Hängebrücken am Langtang Khola, während der Gipfel des Lirung in jedem Zeitraffer ein Stück näher rückte – jedes Mal auf magische Weise. Das alte Langtang Valley zu Fuß zu erkunden, war besonders bewegend: Die gesamte Siedlung wurde beim Erdbeben 2015 von einer gewaltigen Fels- und Eislawine zerstört. Heute ist sie wiederaufgebaut und schöner und stärker denn je. Langtang, du bist jede Mühe wert."
-              >
-                Risky roads, yet each step carrying a different kind of beauty.
-                Crossing the Jhalunge suspension bridges over Langtang Khola
-                with the best crew, watching Lirung peak get closer with a
-                different kind of magic in every timelapse. Walking through Old
-                Langtang Valley ; the whole settlement destroyed by the massive
-                rock-ice avalanche during the 2015 earthquake, and seeing it
-                today, fully transitioned from "recovery mode," back, beautiful,
-                and better than ever. Langtang, you're worth the struggle.
-              </p>
-              <p
-                class="trek-gallery-label"
-                data-de="Galerie: Langtang-Tagebuch"
-              >
-                Gallery Langtang Diaries
-              </p>
-              <div class="trek-gallery">
-                <div
-                  class="trek-gallery-item featured"
-                  role="button"
-                  tabindex="0"
-                >
-                  <img
-                    src="./img/treks/langtang/langtang-11.webp"
-                    alt="Langtang Trek"
-                    loading="lazy"
-                    decoding="async" />
-                </div>
-                <div class="trek-gallery-item" role="button" tabindex="0">
-                  <img
-                    src="./img/treks/langtang/langtang-2.webp"
-                    alt="Langtang Trek"
-                    loading="lazy"
-                    decoding="async" />
-                </div>
-                <div class="trek-gallery-item" role="button" tabindex="0">
-                  <img
-                    src="./img/treks/langtang/langtang-3.webp"
-                    alt="Langtang Trek"
-                    loading="lazy"
-                    decoding="async" />
-                </div>
-                <div class="trek-gallery-item" role="button" tabindex="0">
-                  <img
-                    src="./img/treks/langtang/langtang-4.webp"
-                    alt="Langtang Trek"
-                    loading="lazy"
-                    decoding="async" />
-                </div>
-                <div class="trek-gallery-item" role="button" tabindex="0">
-                  <img
-                    src="./img/treks/langtang/langtang-10.webp"
-                    alt="Langtang Trek"
-                    loading="lazy"
-                    decoding="async" />
-                </div>
-                <div class="trek-gallery-item" role="button" tabindex="0">
-                  <img
-                    src="./img/treks/langtang/langtang-6.webp"
-                    alt="Langtang Trek"
-                    loading="lazy"
-                    decoding="async" />
-                </div>
-                <div class="trek-gallery-item" role="button" tabindex="0">
-                  <img
-                    src="./img/treks/langtang/langtang-7.webp"
-                    alt="Langtang Trek"
-                    loading="lazy"
-                    decoding="async" />
-                </div>
-              </div>
-            </div>
+          <div class="poem" role="tabpanel" id="poem-2" aria-labelledby="poem-tab-2" lang="ne" hidden>
+            <p class="poem-verse">
+              एक कप<br />
+              मायाको चिया भित्र<br />
+              हलिदेउ न थोरै मिठास तिम्रो गुलियो प्रेमको!<br />
+              आनि गाढा चियापत्ती जस्तो रङ्ग<br />
+              चढ्ला कि कतै।।
+            </p>
+            <p class="poem-verse poem-rest" hidden>
+छुट्टाउने छु म<br />
+              प्रत्येक बधा,<br />
+              प्रत्येक पिडा,<br />
+              त्यो चियाछान्ने बनेर,<br />
+              खुसियाली मात्र झर्नेछ कपमा!!<br /><br />
+              सुरुप्प पारेर मन्दमुस्कानले,<br />
+              त्यो एक सुर्की प्रेमको<br />
+              सङै लगाउला नि हुन्न?
+            </p>
           </div>
-
-          <div class="trek-card trek-slide">
-            <div class="trek-hero germany-hero">
-              <img
-                src="./img/treks/germany/1.webp"
-                alt="Germany I explored"
-                loading="lazy"
-                decoding="async" />
-              <div class="trek-hero-overlay">
-                <!-- <div class="trek-badge">
-                  <i class="fas fa-location-dot"></i> Germany
-                </div> -->
-                <h2 class="trek-hero-title">Germany I explored</h2>
-
-                <p
-                  class="trek-hero-subtitle"
-                  data-de="Deutschland hat mich mit offenen Armen empfangen – und zeigt mir Ort für Ort seine Schönheit."
-                >
-                  Germany welcomed me with open arms, unfolding its beauty one
-                  place at a time.
-                </p>
-              </div>
-            </div>
-            <div class="trek-body">
-              <p
-                style="
-                  font-size: 0.78rem;
-                  color: var(--rose-gold);
-                  font-weight: 500;
-                  letter-spacing: 0.04em;
-                  margin-bottom: 1rem;
-                "
-              >
-                <span
-                  data-de="Deutschland – festgehalten mit meinem Handy und aus meiner Perspektive."
-                  >Germany, through my phone and from my point of view. &lt;3</span
-                >
-              </p>
-
-              <p
-                class="trek-experience"
-                data-de="Deutschland ist für mich wie eine stille, lebendige Geschichte, erzählt durch schlichte Architektur und winzige, klare Flüsse, in denen sich der Himmel zu spiegeln scheint. Jede Jahreszeit hat ihren eigenen Charakter, und jede Stadt klingt vertraut und doch ganz anders. Von Nordrhein-Westfalen über Kassel und Göttingen bis zu meiner Fährfahrt in Hamburg wurde jeder Halt zu einem Lichtblick in meiner Erinnerung. Durch die Hügel zu wandern, die Schönheit zu entdecken und einige Augenblicke mit dem Handy festzuhalten, fühlte sich an, als nähme ich kleine Wunder mit nach Hause."
-              >
-                Germany feels like a quiet, living story, told through simple
-                architecture and tiny rivers so clear they seem to hold the sky
-                within them. Every season carries its own character, and every
-                city sings a familiar yet distinctly different melody. From the
-                NRW region to Kassel and Göttingen, and especially my ferry ride
-                in Hamburg, each stop became a little light in my memory.
-                Walking down the hills, watching the beauty unfold, and
-                capturing a few moments on my phone felt like gathering tiny
-                wonders to take home.
-              </p>
-              <p
-                class="trek-gallery-label"
-                data-de="Galerie: Deutschland-Tagebuch"
-              >
-                Gallery Germany Diaries
-              </p>
-              <div class="trek-gallery germany-gallery">
-                <div
-                  class="trek-gallery-item featured travel-image-placeholder"
-                  role="button"
-                  tabindex="0"
-                >
-                  <img
-                    src="./img/treks/germany/8.webp"
-                    alt="Kassel"
-                    loading="lazy"
-                    decoding="async" />
-                </div>
-                <div class="trek-gallery-item travel-image-placeholder" role="button" tabindex="0">
-                  <img
-                    src="./img/treks/germany/5.webp"
-                    alt="germany"
-                    loading="lazy"
-                    decoding="async" />
-                </div>
-                <div class="trek-gallery-item travel-image-placeholder" role="button" tabindex="0">
-                  <img
-                    src="./img/treks/germany/2.webp"
-                    alt="germany"
-                    loading="lazy"
-                    decoding="async" />
-                </div>
-                <div class="trek-gallery-item travel-image-placeholder" role="button" tabindex="0">
-                  <img
-                    src="./img/treks/germany/0.webp"
-                    alt="germany"
-                    loading="lazy"
-                    decoding="async" />
-                </div>
-                <div class="trek-gallery-item travel-image-placeholder" role="button" tabindex="0">
-                  <img
-                    src="./img/treks/germany/4.webp"
-                    alt="germany"
-                    loading="lazy"
-                    decoding="async" />
-                </div>
-                <div class="trek-gallery-item travel-image-placeholder" role="button" tabindex="0">
-                  <img
-                    src="./img/treks/germany/5.webp"
-                    alt="germany"
-                    loading="lazy"
-                    decoding="async" />
-                </div>
-                <div class="trek-gallery-item travel-image-placeholder" role="button" tabindex="0">
-                  <img
-                    src="./img/treks/germany/6.webp"
-                    alt="germany"
-                    loading="lazy"
-                    decoding="async" />
-                </div>
-              </div>
-            </div>
+          <div class="poem" role="tabpanel" id="poem-3" aria-labelledby="poem-tab-3" lang="ne" hidden>
+            <p class="poem-verse">
+              जसरी मौन छन आज, निलो किताबका ती चिल्ला पान्नाहरु,<br />
+              विवश रहयो त्यो बुडि औलो!<br />
+              निलो मसिमा लत्पताएर कठै, कत्ती लोभिला आँखाले थिचिक्क थिचेको
+              हो<br />
+              फेस्बुकका पृष्ठहरुमा, क्रोधले थिच्दै होला किबोर्ड अहिले<br />
+              "ए सरकार: किन चुप छौ: किन भ्रष्टाचार?"<br />
+              प्रत्यक पटक खबर आउदा, पल्टाइ पल्टाइ हेर्नु बुडि औलो!!<br />
+              हैन हैन:<br />
+              कतै होला पनि त्यहि बुडि औलो, खट्खटि चौध खरब नोट गन्दै<br />
+              कतै आज हो कि भोलि भन्दै।
+            </p>
+            <p class="poem-verse poem-rest" hidden>
+किन अब गुरु द्रोण नै चाहिएको हो कि?<br />
+              काटीदिन त्यो बुडि औलो<br />
+              अनि कलियुगका एक्लब्ब्यहरु पनि चुप लागेर हेर्छन<br />
+              महा-रमिता!!!!<br />
+              येहिबिच कतै बिध्रोहको कलम समात्दै गरेको बेला <br />
+              तपाइको बुडि औलाको एक थम्ब्स-अप<br />
+              फेरि मतपत्रमा होइन,<br />
+              यो कबितालाइ!!
+            </p>
           </div>
-        </div>
-        <div class="trek-carousel-nav">
-          <button
-            class="trek-carousel-btn"
-            type="button"
-            aria-label="Previous travel story"
-          >
-            <i class="fas fa-arrow-left"></i>
-          </button>
-          <span class="trek-carousel-counter" id="trekCounter">1 / 2</span>
-          <button
-            class="trek-carousel-btn"
-            type="button"
-            aria-label="Next travel story"
-          >
-            <i class="fas fa-arrow-right"></i>
+          <button class="poem-more" type="button" aria-expanded="false">
+            <span class="poem-more-open" data-de="Ganzes Gedicht lesen">Read the whole poem</span>
+            <span class="poem-more-close" data-de="Weniger anzeigen">Show less</span>
           </button>
         </div>
       </div>
+
+      <article class="story reveal">
+        <img class="story-cover story-cover-langtang" src="./img/treks/langtang/langtang-0.webp" alt="Snowy ridge above the Langtang valley floor" loading="lazy" decoding="async" />
+        <div class="entry">
+          <div class="entry-when">
+            <p>22–25 Jan 2026</p>
+            <p>~65 km <span data-de="Strecke">Trail</span></p>
+            <p>4,400 m, Kyanjin Ri</p>
+          </div>
+          <div class="entry-body">
+            <h3 class="entry-title">Langtang Valley Trek</h3>
+            <p class="entry-org">
+              Kathmandu → Syafru → Bamboo → Langtang Valley → Gompa → Kyanjin Ri
+            </p>
+            <p
+              class="entry-text"
+              data-de="Riskante Wege, doch jeder Schritt war auf seine Weise schön. Mit der besten Crew über die Jhalunge-Hängebrücken am Langtang Khola, während der Gipfel des Lirung in jedem Zeitraffer ein Stück näher rückte – jedes Mal auf magische Weise. Das alte Langtang Valley zu Fuß zu erkunden, war besonders bewegend: Die gesamte Siedlung wurde beim Erdbeben 2015 von einer gewaltigen Fels- und Eislawine zerstört. Heute ist sie wiederaufgebaut und schöner und stärker denn je. Langtang, du bist jede Mühe wert."
+            >
+Risky roads, yet each step carrying a different kind of beauty.
+              Crossing the Jhalunge suspension bridges over Langtang Khola
+              with the best crew, watching Lirung peak get closer with a
+              different kind of magic in every timelapse. Walking through Old
+              Langtang Valley ; the whole settlement destroyed by the massive
+              rock-ice avalanche during the 2015 earthquake, and seeing it
+              today, fully transitioned from "recovery mode," back, beautiful,
+              and better than ever. Langtang, you're worth the struggle.
+            </p>
+          </div>
+        </div>
+        <div class="photo-strip">
+          <figure class="story-figure">
+            <button class="photo photo-captioned" type="button">
+              <img src="./img/treks/langtang/langtang-11.webp" alt="Langtang Valley beneath the peaks" loading="lazy" decoding="async" />
+            </button>
+            <figcaption>Langtang Valley</figcaption>
+          </figure>
+          <figure class="story-figure">
+            <button class="photo photo-captioned" type="button">
+              <img src="./img/treks/langtang/langtang-3.webp" alt="The Langtang Khola with Lirung in the evening light" loading="lazy" decoding="async" />
+            </button>
+            <figcaption>Lirung &amp; Langtang Khola</figcaption>
+          </figure>
+          <figure class="story-figure">
+            <button class="photo photo-captioned" type="button">
+              <img src="./img/treks/langtang/langtang-10.webp" alt="Suspension bridge below a mountain ridge" loading="lazy" decoding="async" />
+            </button>
+            <figcaption>Kadoori</figcaption>
+          </figure>
+          <figure class="story-figure">
+            <button class="photo photo-captioned" type="button">
+              <img src="./img/treks/langtang/langtang-7.webp" alt="Rocky trail through the old Langtang Valley" loading="lazy" decoding="async" />
+            </button>
+            <figcaption>Old Langtang Valley</figcaption>
+          </figure>
+          <figure class="story-figure">
+            <button class="photo photo-captioned" type="button">
+              <img src="./img/treks/langtang/langtang-6.webp" alt="Colourful roofs of Kyanjin Gompa under snowy mountains" loading="lazy" decoding="async" />
+            </button>
+            <figcaption>Kyanjin Gompa, 3,870 m</figcaption>
+          </figure>
+          <figure class="story-figure">
+            <button class="photo photo-captioned" type="button">
+              <img src="./img/treks/langtang/langtang-2.webp" alt="Glacier lake above Kyanjin" loading="lazy" decoding="async" />
+            </button>
+            <figcaption>Kyanjin Glacier Lake</figcaption>
+          </figure>
+          <figure class="story-figure">
+            <button class="photo photo-captioned" type="button">
+              <img src="./img/treks/langtang/langtang-4.webp" alt="Prayer flags at the Lower Kyanjin Ri viewpoint" loading="lazy" decoding="async" />
+            </button>
+            <figcaption>Lower Kyanjin Ri, 4,400 m</figcaption>
+          </figure>
+        </div>
+      </article>
+
+      <article class="story reveal">
+        <img class="story-cover " src="./img/treks/germany/1.webp" alt="Yellow manor house between autumn trees" loading="lazy" decoding="async" />
+        <div class="entry">
+          <div class="entry-when">
+            <p data-de="Deutschland – festgehalten mit meinem Handy und aus meiner Perspektive.">
+              Germany, through my phone and from my point of view. &lt;3
+            </p>
+          </div>
+          <div class="entry-body">
+            <h3 class="entry-title">Germany I explored</h3>
+            <p
+              class="entry-org"
+              data-de="Deutschland hat mich mit offenen Armen empfangen – und zeigt mir Ort für Ort seine Schönheit."
+            >
+Germany welcomed me with open arms, unfolding its beauty one
+              place at a time.
+            </p>
+            <p
+              class="entry-text"
+              data-de="Deutschland ist für mich wie eine stille, lebendige Geschichte, erzählt durch schlichte Architektur und winzige, klare Flüsse, in denen sich der Himmel zu spiegeln scheint. Jede Jahreszeit hat ihren eigenen Charakter, und jede Stadt klingt vertraut und doch ganz anders. Von Nordrhein-Westfalen über Kassel und Göttingen bis zu meiner Fährfahrt in Hamburg wurde jeder Halt zu einem Lichtblick in meiner Erinnerung. Durch die Hügel zu wandern, die Schönheit zu entdecken und einige Augenblicke mit dem Handy festzuhalten, fühlte sich an, als nähme ich kleine Wunder mit nach Hause."
+            >
+Germany feels like a quiet, living story, told through simple
+              architecture and tiny rivers so clear they seem to hold the sky
+              within them. Every season carries its own character, and every
+              city sings a familiar yet distinctly different melody. From the
+              NRW region to Kassel and Göttingen, and especially my ferry ride
+              in Hamburg, each stop became a little light in my memory.
+              Walking down the hills, watching the beauty unfold, and
+              capturing a few moments on my phone felt like gathering tiny
+              wonders to take home.
+            </p>
+          </div>
+        </div>
+        <div class="photo-strip">
+          <figure class="story-figure">
+            <button class="photo" type="button">
+              <img src="./img/treks/germany/0.webp" alt="Palace seen across the lawns of the hillside park in Kassel" loading="lazy" decoding="async" />
+            </button>
+            <figcaption>Kassel</figcaption>
+          </figure>
+          <figure class="story-figure">
+            <button class="photo" type="button">
+              <img src="./img/treks/germany/5.webp" alt="Swans and geese on the Alster in Hamburg" loading="lazy" decoding="async" />
+            </button>
+            <figcaption>Hamburg</figcaption>
+          </figure>
+          <figure class="story-figure">
+            <button class="photo" type="button">
+              <img src="./img/treks/germany/2.webp" alt="Stone cascades below the castle in Kassel" loading="lazy" decoding="async" />
+            </button>
+            <figcaption>Kassel</figcaption>
+          </figure>
+          <figure class="story-figure">
+            <button class="photo" type="button">
+              <img src="./img/treks/germany/4.webp" alt="Hamburg church and town hall towers across the water" loading="lazy" decoding="async" />
+            </button>
+            <figcaption>Hamburg</figcaption>
+          </figure>
+          <figure class="story-figure">
+            <button class="photo" type="button">
+              <img src="./img/treks/germany/8.webp" alt="Autumn trees around a yellow manor house" loading="lazy" decoding="async" />
+            </button>
+          </figure>
+          <figure class="story-figure">
+            <button class="photo" type="button">
+              <img src="./img/treks/germany/6.webp" alt="Old town street with half-timbered houses" loading="lazy" decoding="async" />
+            </button>
+          </figure>
+        </div>
+      </article>
     </section>
 
     <div
@@ -1745,25 +1685,17 @@
 
     <footer class="contact-section" id="contact">
       <div class="footer-inner">
-        <a class="footer-brand" href="#hero" aria-label="Mahima Dhakal — back to top">
-          <span>MD</span>
-        </a>
-        <div class="footer-actions" aria-label="Social links">
-          <a class="footer-icon-link" href="https://github.com/dhakalmahima188" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
-            <i class="fab fa-github" aria-hidden="true"></i>
-          </a>
-          <a class="footer-icon-link" href="https://www.linkedin.com/in/mahima-dhakal18/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
-            <i class="fab fa-linkedin" aria-hidden="true"></i>
-          </a>
-          <a class="footer-icon-link" href="https://instagram.com/__mahima.exe/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
-            <i class="fab fa-instagram" aria-hidden="true"></i>
-          </a>
-          <a class="footer-icon-link" href="https://facebook.com/mahima.dhakal.18" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
-            <i class="fab fa-facebook" aria-hidden="true"></i>
-          </a>
-          <a class="footer-icon-link" href="mailto:dhakalmahima18@gmail.com" aria-label="Email">
-            <i class="fas fa-envelope" aria-hidden="true"></i>
-          </a>
+        <h2 class="footer-title" data-de="Sag Hallo.">Say hello.</h2>
+        <a class="footer-email" href="mailto:dhakalmahima18@gmail.com">dhakalmahima18@gmail.com</a>
+        <div class="footer-base">
+          <p>Mahima Dhakal, <span data-de="Dortmund, Deutschland">Dortmund, Germany</span></p>
+          <ul class="footer-links">
+            <li><a href="./file/Mahima_Dhakal_CV_2027.pdf" target="_blank" rel="noopener noreferrer nofollow" data-de="Lebenslauf">CV</a></li>
+            <li><a href="https://github.com/dhakalmahima188" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+            <li><a href="https://www.linkedin.com/in/mahima-dhakal18/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+            <li><a href="https://instagram.com/__mahima.exe/" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+            <li><a href="https://facebook.com/mahima.dhakal.18" target="_blank" rel="noopener noreferrer">Facebook</a></li>
+          </ul>
         </div>
       </div>
     </footer>

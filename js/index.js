@@ -6,7 +6,6 @@ const menuToggle = document.querySelector(".menu-toggle");
 const languageToggle = document.getElementById("langToggle");
 const themeToggle = document.getElementById("themeToggle");
 const translatableNodes = document.querySelectorAll("[data-de]");
-const germanyHeroImage = document.querySelector(".germany-hero img");
 const heroName = document.querySelector(".hero-name");
 const reducedMotionPreference = window.matchMedia(
   "(prefers-reduced-motion: reduce)",
@@ -103,10 +102,6 @@ document.addEventListener("mousemove", (event) => {
   ][Math.floor(Math.random() * 6)];
   document.body.appendChild(sparkle);
   setTimeout(() => sparkle.remove(), 600);
-});
-
-germanyHeroImage.addEventListener("error", () => {
-  germanyHeroImage.style.display = "none";
 });
 
 translatableNodes.forEach((el) => {
@@ -323,8 +318,8 @@ document.addEventListener("visibilitychange", () => {
 updateAutoplayToggle();
 startSlideshow();
 
-const galleryImages = document.querySelectorAll(".trek-gallery-item img");
-const galleryItems = document.querySelectorAll(".trek-gallery-item");
+const galleryImages = document.querySelectorAll(".photo img");
+const galleryItems = document.querySelectorAll(".photo");
 const lightbox = document.getElementById("lightbox");
 const lightboxImg = document.getElementById("lightboxImg");
 const lightboxCaption = document.getElementById("lightboxCaption");
@@ -336,12 +331,6 @@ galleryItems.forEach((item, index) => {
   const image = item.querySelector("img");
   setAccessibleLabel(item, `Open image: ${image.alt}`);
   item.addEventListener("click", () => openLightbox(index));
-  item.addEventListener("keydown", (event) => {
-    if (event.key === "Enter" || event.key === " ") {
-      event.preventDefault();
-      openLightbox(index);
-    }
-  });
 });
 
 function openLightbox(i) {
@@ -425,50 +414,37 @@ document
   .querySelectorAll(".stat-number[data-target]")
   .forEach((el) => counterObserver.observe(el));
 
-let currentPoem = 0;
-const poemTrack = document.getElementById("poemTrack");
-const totalPoems = poemTrack.children.length;
-const poemCounter = document.getElementById("poemCounter");
+const poemTabs = [...document.querySelectorAll(".poem-tab")];
+const poemMore = document.querySelector(".poem-more");
 
-function goToPoem(n) {
-  currentPoem = n;
-  poemTrack.style.transform = `translateX(-${n * 100}%)`;
-  poemCounter.textContent = `${n + 1} / ${totalPoems}`;
-}
-function nextPoem() {
-  goToPoem((currentPoem + 1) % totalPoems);
-}
-function prevPoem() {
-  goToPoem((currentPoem - 1 + totalPoems) % totalPoems);
-}
-document
-  .querySelector(".poem-nav-btn[aria-label='Previous poem']")
-  .addEventListener("click", prevPoem);
-document
-  .querySelector(".poem-nav-btn[aria-label='Next poem']")
-  .addEventListener("click", nextPoem);
-
-let currentTrek = 0;
-const trekTrack = document.getElementById("trekTrack");
-const totalTreks = trekTrack ? trekTrack.children.length : 0;
-const trekCounter = document.getElementById("trekCounter");
-
-function goToTrek(n) {
-  if (!trekTrack || totalTreks === 0) return;
-  currentTrek = (n + totalTreks) % totalTreks;
-  trekTrack.style.transform = `translateX(-${currentTrek * 100}%)`;
-  if (trekCounter) trekCounter.textContent = `${currentTrek + 1} / ${totalTreks}`;
-}
-function nextTrek() {
-  goToTrek(currentTrek + 1);
-}
-function prevTrek() {
-  goToTrek(currentTrek - 1);
+function setPoemExpanded(expanded) {
+  document.querySelectorAll(".poem-rest").forEach((rest) => {
+    rest.hidden = !expanded;
+  });
+  poemMore.setAttribute("aria-expanded", String(expanded));
 }
 
-document
-  .querySelector(".trek-carousel-btn[aria-label='Previous travel story']")
-  .addEventListener("click", prevTrek);
-document
-  .querySelector(".trek-carousel-btn[aria-label='Next travel story']")
-  .addEventListener("click", nextTrek);
+function selectPoem(tab) {
+  poemTabs.forEach((item) => {
+    const selected = item === tab;
+    item.setAttribute("aria-selected", String(selected));
+    item.tabIndex = selected ? 0 : -1;
+    document.getElementById(item.getAttribute("aria-controls")).hidden = !selected;
+  });
+  setPoemExpanded(false);
+}
+
+poemTabs.forEach((tab, index) => {
+  tab.addEventListener("click", () => selectPoem(tab));
+  tab.addEventListener("keydown", (event) => {
+    const step = { ArrowRight: 1, ArrowLeft: -1 }[event.key];
+    if (!step) return;
+    event.preventDefault();
+    const next = poemTabs[(index + step + poemTabs.length) % poemTabs.length];
+    selectPoem(next);
+    next.focus();
+  });
+});
+poemMore.addEventListener("click", () => {
+  setPoemExpanded(poemMore.getAttribute("aria-expanded") !== "true");
+});
