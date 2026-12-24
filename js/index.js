@@ -182,16 +182,43 @@ communityTabs.forEach((tab, index) => {
   });
 });
 
-function updateNav() {
-  const heroBottom = heroSection.getBoundingClientRect().bottom;
-  const pastHero = heroBottom <= 80;
-  const inFooter = document.getElementById("contact").getBoundingClientRect().top < window.innerHeight;
-  const showNav = pastHero && !inFooter;
-  navbar.classList.toggle("hidden", !showNav);
-  navbar.classList.toggle("scrolled", showNav);
-  backToTop.classList.toggle("visible", window.scrollY > 400);
+const pageSections = [...document.querySelectorAll("section[id], footer[id]")];
+const navLinks = [...document.querySelectorAll(".nav-links a, .mobile-menu a")];
+// Sections without their own link highlight the closest related one.
+const navParent = {
+  education: "about",
+  awards: "community",
+  skills: "projects",
+  moments: "hobbies",
+};
+
+function sectionAt(y) {
+  return (
+    pageSections.findLast((section) => section.getBoundingClientRect().top <= y) ||
+    heroSection
+  );
 }
-window.addEventListener("scroll", updateNav);
+
+function updateNav() {
+  const underNav = sectionAt(28);
+  const atPageEnd =
+    window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+  const currentId = atPageEnd ? "contact" : sectionAt(window.innerHeight * 0.4).id;
+  const linkId = navParent[currentId] || currentId;
+
+  navbar.classList.toggle("at-top", underNav === heroSection);
+  navbar.style.setProperty("--nav-color", getComputedStyle(underNav).backgroundColor);
+  navLinks.forEach((link) => {
+    if (link.hash === `#${linkId}`) link.setAttribute("aria-current", "true");
+    else link.removeAttribute("aria-current");
+  });
+  const footerTop = document.getElementById("contact").getBoundingClientRect().top;
+  const inFooter = footerTop < window.innerHeight - 100;
+  backToTop.classList.toggle("visible", window.scrollY > 400 && !inFooter);
+}
+window.addEventListener("scroll", updateNav, { passive: true });
+window.addEventListener("resize", updateNav);
+themeToggle.addEventListener("click", updateNav);
 updateNav();
 
 function toggleMenu() {
@@ -342,11 +369,13 @@ function openLightbox(i) {
   lightbox.classList.add("active");
   document.body.style.overflow = "hidden";
   lightboxCloseButton.focus();
+  updateStoryTimer();
 }
 function closeLightbox() {
   lightbox.classList.remove("active");
   document.body.style.overflow = "";
   if (lightboxTrigger instanceof HTMLElement) lightboxTrigger.focus();
+  updateStoryTimer();
 }
 function lightboxNav(dir) {
   lightboxIndex =
@@ -448,3 +477,67 @@ poemTabs.forEach((tab, index) => {
 poemMore.addEventListener("click", () => {
   setPoemExpanded(poemMore.getAttribute("aria-expanded") !== "true");
 });
+
+const storySlider = document.querySelector(".story-slider");
+const storyTrack = document.querySelector(".story-track");
+const stories = [...storyTrack.children];
+const storyTabs = [...document.querySelectorAll(".story-tab")];
+const storyAutoplay = document.querySelector(".story-autoplay");
+const STORY_INTERVAL = 9000;
+let currentStory = 0;
+let storyAutoplayOn = !reducedMotion.matches;
+let storyInView = false;
+let storyTimer = null;
+
+function goToStory(n) {
+  currentStory = n;
+  storyTrack.style.transform = `translateX(-${n * 100}%)`;
+  stories.forEach((story, i) => {
+    story.inert = i !== n;
+  });
+  storyTabs.forEach((tab, i) => {
+    if (i === n) tab.setAttribute("aria-current", "true");
+    else tab.removeAttribute("aria-current");
+  });
+}
+
+// Restarts the countdown, or stops it while someone is reading or viewing a photo.
+function updateStoryTimer() {
+  clearInterval(storyTimer);
+  const busy =
+    storySlider.matches(":hover") ||
+    storySlider.matches(":focus-within") ||
+    lightbox.classList.contains("active");
+  if (!storyAutoplayOn || !storyInView || document.hidden || busy) return;
+  storyTimer = setInterval(
+    () => goToStory((currentStory + 1) % stories.length),
+    STORY_INTERVAL,
+  );
+}
+
+function setStoryAutoplay(on) {
+  storyAutoplayOn = on;
+  setAccessibleLabel(storyAutoplay, on ? "Pause slideshow" : "Play slideshow");
+  storyAutoplay.innerHTML = `<i class="fas fa-${on ? "pause" : "play"}" aria-hidden="true"></i>`;
+  updateStoryTimer();
+}
+
+storyTabs.forEach((tab, i) => {
+  tab.addEventListener("click", () => goToStory(i));
+});
+storyAutoplay.addEventListener("click", () => setStoryAutoplay(!storyAutoplayOn));
+["mouseenter", "mouseleave", "focusin"].forEach((type) => {
+  storySlider.addEventListener(type, updateStoryTimer);
+});
+storySlider.addEventListener("focusout", () => setTimeout(updateStoryTimer));
+// Touch screens have no hover, so touching a story stops the slideshow.
+storyTrack.addEventListener("touchstart", () => setStoryAutoplay(false), { passive: true });
+document.addEventListener("visibilitychange", updateStoryTimer);
+new IntersectionObserver(
+  ([entry]) => {
+    storyInView = entry.isIntersecting;
+    updateStoryTimer();
+  },
+  { rootMargin: "-35% 0px" },
+).observe(storySlider);
+setStoryAutoplay(storyAutoplayOn);

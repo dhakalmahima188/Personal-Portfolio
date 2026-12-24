@@ -118,60 +118,62 @@
     <link rel="stylesheet" href="./css/style.css" />
   </head>
   <body>
-    <nav id="navbar" class="hidden">
-      <a href="#hero" class="nav-logo">mahima<span>.</span></a>
+    <nav id="navbar" class="at-top" aria-label="Main">
+      <a href="#hero" class="nav-logo">Mahima Dhakal</a>
       <ul class="nav-links">
         <li><a href="#about" data-de="Über mich">About</a></li>
-        <li><a href="#education" data-de="Bildungsweg">Journey</a></li>
+        <li><a href="#experience" data-de="Erfahrung">Work</a></li>
         <li><a href="#community" data-de="Gemeinschaft">Community</a></li>
         <li><a href="#projects" data-de="Projekte">Projects</a></li>
-        <li><a href="#hobbies" data-de="Hobbys">Hobbies</a></li>
+        <li><a href="#hobbies" data-de="Abseits der Arbeit">Beyond work</a></li>
         <li><a href="#contact" data-de="Kontakt">Contact</a></li>
       </ul>
-      <button
-        class="menu-toggle"
-        type="button"
-        aria-label="Open menu"
-        aria-controls="mobileMenu"
-        aria-expanded="false"
-      >
-        <span></span><span></span><span></span>
-      </button>
+      <div class="nav-controls">
+        <button
+          class="lang-switch"
+          id="langToggle"
+          type="button"
+          aria-label="Switch to German"
+          aria-pressed="false"
+        >
+          <span class="lang-opt en active">EN</span>
+          <span class="lang-divider">/</span>
+          <span class="lang-opt de">DE</span>
+        </button>
+        <button
+          class="theme-toggle"
+          id="themeToggle"
+          type="button"
+          aria-label="Switch to dark mode"
+          aria-pressed="false"
+        >
+          <i class="fas fa-moon" aria-hidden="true"></i>
+        </button>
+        <button
+          class="menu-toggle"
+          type="button"
+          aria-label="Open menu"
+          aria-controls="mobileMenu"
+          aria-expanded="false"
+        >
+          <span></span><span></span><span></span>
+        </button>
+      </div>
     </nav>
 
     <div class="mobile-menu" id="mobileMenu">
       <a href="#about" data-de="Über mich">About</a>
-      <a href="#education" data-de="Bildungsweg">Journey</a>
+      <a href="#experience" data-de="Erfahrung">Work</a>
       <a href="#community" data-de="Gemeinschaft">Community</a>
       <a href="#projects" data-de="Projekte">Projects</a>
-      <a href="#hobbies" data-de="Notizen">Field Notes</a>
+      <a href="#hobbies" data-de="Abseits der Arbeit">Beyond work</a>
       <a href="#contact" data-de="Kontakt">Contact</a>
     </div>
 
     <section class="hero" id="hero">
       <div class="hero-content">
         <div class="hero-controls">
-          <button
-            class="lang-switch"
-            id="langToggle"
-            type="button"
-            aria-label="Switch to German"
-            aria-pressed="false"
-          >
-            <span class="lang-opt en active">EN</span>
-            <span class="lang-divider">/</span>
-            <span class="lang-opt de">DE</span>
-          </button>
-          <div class="hero-control-actions" aria-label="Theme and social links">
-          <button
-            class="theme-toggle"
-            id="themeToggle"
-            type="button"
-            aria-label="Switch to dark mode"
-            aria-pressed="false"
-          >
-            <i class="fas fa-moon" aria-hidden="true"></i>
-          </button>
+          <div class="hero-control-actions" aria-label="Social links">
           <a
             class="hero-social-link"
             href="https://github.com/dhakalmahima188"
@@ -1341,150 +1343,164 @@
         </div>
       </div>
 
-      <article class="story reveal">
-        <img class="story-cover story-cover-langtang" src="./img/treks/langtang/langtang-0.webp" alt="Snowy ridge above the Langtang valley floor" loading="lazy" decoding="async" />
-        <div class="entry">
-          <div class="entry-when">
-            <p>22–25 Jan 2026</p>
-            <p>~65 km <span data-de="Strecke">Trail</span></p>
-            <p>4,400 m, Kyanjin Ri</p>
-          </div>
-          <div class="entry-body">
-            <h3 class="entry-title">Langtang Valley Trek</h3>
-            <p class="entry-org">
-              Kathmandu → Syafru → Bamboo → Langtang Valley → Gompa → Kyanjin Ri
-            </p>
-            <p
-              class="entry-text"
-              data-de="Riskante Wege, doch jeder Schritt war auf seine Weise schön. Mit der besten Crew über die Jhalunge-Hängebrücken am Langtang Khola, während der Gipfel des Lirung in jedem Zeitraffer ein Stück näher rückte – jedes Mal auf magische Weise. Das alte Langtang Valley zu Fuß zu erkunden, war besonders bewegend: Die gesamte Siedlung wurde beim Erdbeben 2015 von einer gewaltigen Fels- und Eislawine zerstört. Heute ist sie wiederaufgebaut und schöner und stärker denn je. Langtang, du bist jede Mühe wert."
-            >
-Risky roads, yet each step carrying a different kind of beauty.
-              Crossing the Jhalunge suspension bridges over Langtang Khola
-              with the best crew, watching Lirung peak get closer with a
-              different kind of magic in every timelapse. Walking through Old
-              Langtang Valley ; the whole settlement destroyed by the massive
-              rock-ice avalanche during the 2015 earthquake, and seeing it
-              today, fully transitioned from "recovery mode," back, beautiful,
-              and better than ever. Langtang, you're worth the struggle.
-            </p>
-          </div>
+      <div class="story-slider reveal">
+        <div class="story-controls">
+          <button class="story-tab" type="button" aria-controls="story-langtang" aria-current="true">Langtang</button>
+          <button class="story-tab" type="button" aria-controls="story-germany" data-de="Deutschland">Germany</button>
+          <button class="story-autoplay" type="button"></button>
         </div>
-        <div class="photo-strip">
-          <figure class="story-figure">
-            <button class="photo photo-captioned" type="button">
-              <img src="./img/treks/langtang/langtang-11.webp" alt="Langtang Valley beneath the peaks" loading="lazy" decoding="async" />
-            </button>
-            <figcaption>Langtang Valley</figcaption>
-          </figure>
-          <figure class="story-figure">
-            <button class="photo photo-captioned" type="button">
-              <img src="./img/treks/langtang/langtang-3.webp" alt="The Langtang Khola with Lirung in the evening light" loading="lazy" decoding="async" />
-            </button>
-            <figcaption>Lirung &amp; Langtang Khola</figcaption>
-          </figure>
-          <figure class="story-figure">
-            <button class="photo photo-captioned" type="button">
-              <img src="./img/treks/langtang/langtang-10.webp" alt="Suspension bridge below a mountain ridge" loading="lazy" decoding="async" />
-            </button>
-            <figcaption>Kadoori</figcaption>
-          </figure>
-          <figure class="story-figure">
-            <button class="photo photo-captioned" type="button">
-              <img src="./img/treks/langtang/langtang-7.webp" alt="Rocky trail through the old Langtang Valley" loading="lazy" decoding="async" />
-            </button>
-            <figcaption>Old Langtang Valley</figcaption>
-          </figure>
-          <figure class="story-figure">
-            <button class="photo photo-captioned" type="button">
-              <img src="./img/treks/langtang/langtang-6.webp" alt="Colourful roofs of Kyanjin Gompa under snowy mountains" loading="lazy" decoding="async" />
-            </button>
-            <figcaption>Kyanjin Gompa, 3,870 m</figcaption>
-          </figure>
-          <figure class="story-figure">
-            <button class="photo photo-captioned" type="button">
-              <img src="./img/treks/langtang/langtang-2.webp" alt="Glacier lake above Kyanjin" loading="lazy" decoding="async" />
-            </button>
-            <figcaption>Kyanjin Glacier Lake</figcaption>
-          </figure>
-          <figure class="story-figure">
-            <button class="photo photo-captioned" type="button">
-              <img src="./img/treks/langtang/langtang-4.webp" alt="Prayer flags at the Lower Kyanjin Ri viewpoint" loading="lazy" decoding="async" />
-            </button>
-            <figcaption>Lower Kyanjin Ri, 4,400 m</figcaption>
-          </figure>
-        </div>
-      </article>
+        <div class="story-viewport">
+          <div class="story-track">
+            <article class="story" id="story-langtang">
+              <img class="story-cover story-cover-langtang" src="./img/treks/langtang/langtang-0.webp" alt="Snowy ridge above the Langtang valley floor" loading="lazy" decoding="async" />
+              <div class="entry">
+                <div class="entry-when">
+                  <p>22–25 Jan 2026</p>
+                  <p>~65 km <span data-de="Strecke">Trail</span></p>
+                  <p>4,400 m, Kyanjin Ri</p>
+                </div>
+                <div class="entry-body">
+                  <h3 class="entry-title">Langtang Valley Trek</h3>
+                  <p class="entry-org">
+                    Kathmandu → Syafru → Bamboo → Langtang Valley → Gompa → Kyanjin Ri
+                  </p>
+                  <p
+                    class="entry-text"
+                    data-de="Riskante Wege, doch jeder Schritt war auf seine Weise schön. Mit der besten Crew über die Jhalunge-Hängebrücken am Langtang Khola, während der Gipfel des Lirung in jedem Zeitraffer ein Stück näher rückte – jedes Mal auf magische Weise. Das alte Langtang Valley zu Fuß zu erkunden, war besonders bewegend: Die gesamte Siedlung wurde beim Erdbeben 2015 von einer gewaltigen Fels- und Eislawine zerstört. Heute ist sie wiederaufgebaut und schöner und stärker denn je. Langtang, du bist jede Mühe wert."
+                  >
+                    Risky roads, yet each step carrying a different kind of beauty.
+                    Crossing the Jhalunge suspension bridges over Langtang Khola
+                    with the best crew, watching Lirung peak get closer with a
+                    different kind of magic in every timelapse. Walking through Old
+                    Langtang Valley ; the whole settlement destroyed by the massive
+                    rock-ice avalanche during the 2015 earthquake, and seeing it
+                    today, fully transitioned from "recovery mode," back, beautiful,
+                    and better than ever. Langtang, you're worth the struggle.
+                  </p>
+                </div>
+              </div>
+              <div class="photo-strip">
+                <figure class="story-figure">
+                  <button class="photo photo-captioned" type="button">
+                    <img src="./img/treks/langtang/langtang-11.webp" alt="Langtang Valley beneath the peaks" loading="lazy" decoding="async" />
+                  </button>
+                  <figcaption>Langtang Valley</figcaption>
+                </figure>
+                <figure class="story-figure">
+                  <button class="photo photo-captioned" type="button">
+                    <img src="./img/treks/langtang/langtang-3.webp" alt="The Langtang Khola with Lirung in the evening light" loading="lazy" decoding="async" />
+                  </button>
+                  <figcaption>Lirung &amp; Langtang Khola</figcaption>
+                </figure>
+                <figure class="story-figure">
+                  <button class="photo photo-captioned" type="button">
+                    <img src="./img/treks/langtang/langtang-10.webp" alt="Suspension bridge below a mountain ridge" loading="lazy" decoding="async" />
+                  </button>
+                  <figcaption>Kadoori</figcaption>
+                </figure>
+                <figure class="story-figure">
+                  <button class="photo photo-captioned" type="button">
+                    <img src="./img/treks/langtang/langtang-7.webp" alt="Rocky trail through the old Langtang Valley" loading="lazy" decoding="async" />
+                  </button>
+                  <figcaption>Old Langtang Valley</figcaption>
+                </figure>
+                <figure class="story-figure">
+                  <button class="photo photo-captioned" type="button">
+                    <img src="./img/treks/langtang/langtang-6.webp" alt="Colourful roofs of Kyanjin Gompa under snowy mountains" loading="lazy" decoding="async" />
+                  </button>
+                  <figcaption>Kyanjin Gompa, 3,870 m</figcaption>
+                </figure>
+                <figure class="story-figure">
+                  <button class="photo photo-captioned" type="button">
+                    <img src="./img/treks/langtang/langtang-2.webp" alt="Glacier lake above Kyanjin" loading="lazy" decoding="async" />
+                  </button>
+                  <figcaption>Kyanjin Glacier Lake</figcaption>
+                </figure>
+                <figure class="story-figure">
+                  <button class="photo photo-captioned" type="button">
+                    <img src="./img/treks/langtang/langtang-4.webp" alt="Prayer flags at the Lower Kyanjin Ri viewpoint" loading="lazy" decoding="async" />
+                  </button>
+                  <figcaption>Lower Kyanjin Ri, 4,400 m</figcaption>
+                </figure>
+              </div>
+            </article>
+            <article class="story" id="story-germany" inert>
+              <img class="story-cover" src="./img/treks/germany/1.webp" alt="Yellow manor house between autumn trees" loading="lazy" decoding="async" />
+              <div class="entry">
+                <div class="entry-when">
+                  <p data-de="Deutschland – festgehalten mit meinem Handy und aus meiner Perspektive.">
+                    Germany, through my phone and from my point of view. &lt;3
+                  </p>
+                </div>
+                <div class="entry-body">
+                  <h3 class="entry-title">Germany I explored</h3>
+                  <p
+                    class="entry-org"
+                    data-de="Deutschland hat mich mit offenen Armen empfangen – und zeigt mir Ort für Ort seine Schönheit."
+                  >
+                    Germany welcomed me with open arms, unfolding its beauty one
+                    place at a time.
+                  </p>
+                  <p
+                    class="entry-text"
+                    data-de="Deutschland ist für mich wie eine stille, lebendige Geschichte, erzählt durch schlichte Architektur und winzige, klare Flüsse, in denen sich der Himmel zu spiegeln scheint. Jede Jahreszeit hat ihren eigenen Charakter, und jede Stadt klingt vertraut und doch ganz anders. Von Nordrhein-Westfalen über Kassel und Göttingen bis zu meiner Fährfahrt in Hamburg wurde jeder Halt zu einem Lichtblick in meiner Erinnerung. Durch die Hügel zu wandern, die Schönheit zu entdecken und einige Augenblicke mit dem Handy festzuhalten, fühlte sich an, als nähme ich kleine Wunder mit nach Hause."
+                  >
+                    Germany feels like a quiet, living story, told through simple
+                    architecture and tiny rivers so clear they seem to hold the sky
+                    within them. Every season carries its own character, and every
+                    city sings a familiar yet distinctly different melody. From the
+                    NRW region to Kassel and Göttingen, and especially my ferry ride
+                    in Hamburg, each stop became a little light in my memory.
+                    Walking down the hills, watching the beauty unfold, and
+                    capturing a few moments on my phone felt like gathering tiny
+                    wonders to take home.
+                  </p>
+                </div>
+              </div>
+              <div class="photo-strip">
+                <figure class="story-figure">
+                  <button class="photo" type="button">
+                    <img src="./img/treks/germany/0.webp" alt="Palace seen across the lawns of the hillside park in Kassel" loading="lazy" decoding="async" />
+                  </button>
+                  <figcaption>Kassel</figcaption>
+                </figure>
+                <figure class="story-figure">
+                  <button class="photo" type="button">
+                    <img src="./img/treks/germany/5.webp" alt="Swans and geese on the Alster in Hamburg" loading="lazy" decoding="async" />
+                  </button>
+                  <figcaption>Hamburg</figcaption>
+                </figure>
+                <figure class="story-figure">
+                  <button class="photo" type="button">
+                    <img src="./img/treks/germany/2.webp" alt="Stone cascades below the castle in Kassel" loading="lazy" decoding="async" />
+                  </button>
+                  <figcaption>Kassel</figcaption>
+                </figure>
+                <figure class="story-figure">
+                  <button class="photo" type="button">
+                    <img src="./img/treks/germany/4.webp" alt="Hamburg church and town hall towers across the water" loading="lazy" decoding="async" />
+                  </button>
+                  <figcaption>Hamburg</figcaption>
+                </figure>
+                <figure class="story-figure">
+                  <button class="photo" type="button">
+                    <img src="./img/treks/germany/8.webp" alt="Autumn trees around a yellow manor house" loading="lazy" decoding="async" />
+                  </button>
+                                    <figcaption>
+                                    Hohenheim University, Stuttgart
+                                    </figcaption>
 
-      <article class="story reveal">
-        <img class="story-cover " src="./img/treks/germany/1.webp" alt="Yellow manor house between autumn trees" loading="lazy" decoding="async" />
-        <div class="entry">
-          <div class="entry-when">
-            <p data-de="Deutschland – festgehalten mit meinem Handy und aus meiner Perspektive.">
-              Germany, through my phone and from my point of view. &lt;3
-            </p>
-          </div>
-          <div class="entry-body">
-            <h3 class="entry-title">Germany I explored</h3>
-            <p
-              class="entry-org"
-              data-de="Deutschland hat mich mit offenen Armen empfangen – und zeigt mir Ort für Ort seine Schönheit."
-            >
-Germany welcomed me with open arms, unfolding its beauty one
-              place at a time.
-            </p>
-            <p
-              class="entry-text"
-              data-de="Deutschland ist für mich wie eine stille, lebendige Geschichte, erzählt durch schlichte Architektur und winzige, klare Flüsse, in denen sich der Himmel zu spiegeln scheint. Jede Jahreszeit hat ihren eigenen Charakter, und jede Stadt klingt vertraut und doch ganz anders. Von Nordrhein-Westfalen über Kassel und Göttingen bis zu meiner Fährfahrt in Hamburg wurde jeder Halt zu einem Lichtblick in meiner Erinnerung. Durch die Hügel zu wandern, die Schönheit zu entdecken und einige Augenblicke mit dem Handy festzuhalten, fühlte sich an, als nähme ich kleine Wunder mit nach Hause."
-            >
-Germany feels like a quiet, living story, told through simple
-              architecture and tiny rivers so clear they seem to hold the sky
-              within them. Every season carries its own character, and every
-              city sings a familiar yet distinctly different melody. From the
-              NRW region to Kassel and Göttingen, and especially my ferry ride
-              in Hamburg, each stop became a little light in my memory.
-              Walking down the hills, watching the beauty unfold, and
-              capturing a few moments on my phone felt like gathering tiny
-              wonders to take home.
-            </p>
+                </figure>
+                <figure class="story-figure">
+                  <button class="photo" type="button">
+                    <img src="./img/treks/germany/6.webp" alt="Old town street with half-timbered houses" loading="lazy" decoding="async" />
+                  </button>
+                </figure>
+              </div>
+            </article>
           </div>
         </div>
-        <div class="photo-strip">
-          <figure class="story-figure">
-            <button class="photo" type="button">
-              <img src="./img/treks/germany/0.webp" alt="Palace seen across the lawns of the hillside park in Kassel" loading="lazy" decoding="async" />
-            </button>
-            <figcaption>Kassel</figcaption>
-          </figure>
-          <figure class="story-figure">
-            <button class="photo" type="button">
-              <img src="./img/treks/germany/5.webp" alt="Swans and geese on the Alster in Hamburg" loading="lazy" decoding="async" />
-            </button>
-            <figcaption>Hamburg</figcaption>
-          </figure>
-          <figure class="story-figure">
-            <button class="photo" type="button">
-              <img src="./img/treks/germany/2.webp" alt="Stone cascades below the castle in Kassel" loading="lazy" decoding="async" />
-            </button>
-            <figcaption>Kassel</figcaption>
-          </figure>
-          <figure class="story-figure">
-            <button class="photo" type="button">
-              <img src="./img/treks/germany/4.webp" alt="Hamburg church and town hall towers across the water" loading="lazy" decoding="async" />
-            </button>
-            <figcaption>Hamburg</figcaption>
-          </figure>
-          <figure class="story-figure">
-            <button class="photo" type="button">
-              <img src="./img/treks/germany/8.webp" alt="Autumn trees around a yellow manor house" loading="lazy" decoding="async" />
-            </button>
-          </figure>
-          <figure class="story-figure">
-            <button class="photo" type="button">
-              <img src="./img/treks/germany/6.webp" alt="Old town street with half-timbered houses" loading="lazy" decoding="async" />
-            </button>
-          </figure>
-        </div>
-      </article>
+      </div>
     </section>
 
     <div

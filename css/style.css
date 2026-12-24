@@ -37,7 +37,7 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 80px;
+  scroll-padding-top: 60px;
 }
 
 body {
@@ -93,72 +93,99 @@ nav {
   left: 0;
   right: 0;
   z-index: 1000;
-  padding: 0 clamp(1.5rem, 5vw, 4rem);
-  height: 72px;
   display: flex;
+  height: 60px;
   align-items: center;
-  justify-content: space-between;
-  background: color-mix(in srgb, var(--warm-white) 88%, transparent);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border-bottom: 1px solid var(--line);
-  transition: all 0.4s ease;
+  gap: 2rem;
+  padding: 0 max(clamp(1.25rem, 5vw, 4rem), (100% - 1100px) / 2);
+  /* --nav-color follows the section behind the bar (set in js/index.js) */
+  background: color-mix(in srgb, var(--nav-color, var(--warm-white)) 90%, transparent);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  transition: background-color 0.4s ease;
 }
 
-nav.hidden {
-  transform: translateY(-100%);
-  opacity: 0;
-  pointer-events: none;
+nav.at-top {
+  background: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
 }
 
-nav.scrolled {
-  box-shadow: 0 4px 30px rgba(85, 70, 83, 0.06);
+/* Lets a section start behind the bar, so nothing of the previous one shows */
+section[id],
+footer[id] {
+  scroll-margin-top: -60px;
 }
 
 .nav-logo {
+  margin-right: auto;
+  color: var(--plum-dark);
   font-family: var(--display);
-  font-size: 1.35rem;
-  font-weight: 500;
-  color: var(--plum);
+  font-size: 1.15rem;
   text-decoration: none;
-  letter-spacing: -0.02em;
+  white-space: nowrap;
+  transition: opacity 0.3s ease, visibility 0.3s;
 }
-.nav-logo span {
-  color: var(--rose);
+
+/* The hero already shows the name in full size */
+nav.at-top .nav-logo {
+  visibility: hidden;
+  opacity: 0;
 }
 
 .nav-links {
   display: flex;
-  gap: 1rem;
-  list-style: none;
+  gap: 1.6rem;
   align-items: center;
+  list-style: none;
 }
 
 .nav-links a {
-  font-size: 0.72rem;
-  font-weight: 400;
+  padding-bottom: 3px;
+  border-bottom: 1px solid transparent;
   color: var(--text-secondary);
+  font-size: 0.88rem;
   text-decoration: none;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  position: relative;
-  transition: color 0.3s ease;
+  white-space: nowrap;
+  transition: color 0.2s ease, border-color 0.2s ease;
 }
-.nav-links a::after {
-  content: "";
-  position: absolute;
-  bottom: -4px;
-  left: 0;
-  width: 0;
-  height: 1.5px;
-  background: var(--rose);
-  transition: width 0.3s ease;
+
+.nav-links a:hover,
+.nav-links a[aria-current] {
+  color: var(--plum-dark);
 }
-.nav-links a:hover {
-  color: var(--plum);
+
+.nav-links a[aria-current] {
+  border-color: currentColor;
 }
-.nav-links a:hover::after {
-  width: 100%;
+
+@media (max-width: 1000px) {
+  nav {
+    gap: 1.2rem;
+  }
+
+  .nav-links {
+    gap: 1.1rem;
+  }
+}
+
+.nav-controls {
+  display: flex;
+  gap: 0.6rem;
+  align-items: center;
+}
+
+.nav-controls .lang-switch {
+  margin: 0;
+  opacity: 1;
+  animation: none;
+  font-family: var(--sans);
+  font-size: 0.82rem;
+  font-style: normal;
+}
+
+.nav-controls .lang-opt:not(.active) {
+  opacity: 0.75;
 }
 
 .menu-toggle {
@@ -179,29 +206,32 @@ nav.scrolled {
 }
 
 .mobile-menu {
-  display: none;
   position: fixed;
-  top: 72px;
-  left: 0;
+  top: 60px;
   right: 0;
-  background: color-mix(in srgb, var(--warm-white) 97%, transparent);
-  backdrop-filter: blur(20px);
-  padding: 2rem;
-  flex-direction: column;
-  gap: 1.2rem;
+  left: 0;
   z-index: 999;
-  border-bottom: 1px solid var(--blush);
+  display: none;
+  flex-direction: column;
+  gap: 0.4rem;
+  padding: 1.25rem clamp(1.25rem, 5vw, 4rem) 2rem;
+  background: var(--warm-white);
 }
+
 .mobile-menu.active {
   display: flex;
 }
+
 .mobile-menu a {
-  font-size: 0.9rem;
+  padding: 0.4rem 0;
   color: var(--text-secondary);
+  font-family: var(--display);
+  font-size: 1.35rem;
   text-decoration: none;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  padding: 0.5rem 0;
+}
+
+.mobile-menu a[aria-current] {
+  color: var(--plum-dark);
 }
 
 .hero {
@@ -3523,10 +3553,6 @@ section.moments-section {
   }
 }
 
-nav {
-  height: 56px;
-}
-
 section.about-section {
   background: color-mix(in srgb, var(--warm-white) 60%, var(--palette-peach));
 }
@@ -3697,11 +3723,6 @@ section.about-section {
   --card-shadow: 0 18px 44px -18px rgba(20, 15, 28, 0.38);
   color-scheme: dark;
   scrollbar-color: #7d728f #342f3e;
-}
-
-:root[data-theme="dark"] nav,
-:root[data-theme="dark"] .mobile-menu {
-  border-bottom-color: transparent;
 }
 
 :root[data-theme="dark"] section {
@@ -4011,7 +4032,7 @@ section.about-section {
 
 /* Hobbies: poems on an open page, trips as photo stories */
 .poetry,
-.story {
+.story-slider {
   max-width: 1100px;
   margin: 0 auto;
   text-align: left;
@@ -4044,7 +4065,9 @@ section.about-section {
 }
 
 .poem-tab,
-.poem-more {
+.poem-more,
+.story-tab,
+.story-autoplay {
   padding: 0.2rem 0;
   border: 0;
   border-bottom: 1px solid transparent;
@@ -4055,13 +4078,16 @@ section.about-section {
   cursor: pointer;
 }
 
-.poem-tab[aria-selected="true"] {
+.poem-tab[aria-selected="true"],
+.story-tab[aria-current] {
   border-color: currentColor;
   color: var(--plum-dark);
 }
 
 .poem-tab:hover,
-.poem-more:hover {
+.poem-more:hover,
+.story-tab:hover,
+.story-autoplay:hover {
   color: var(--plum-dark);
 }
 
@@ -4087,8 +4113,36 @@ section.about-section {
   display: none;
 }
 
-.story {
+.story-slider {
   margin-top: clamp(5rem, 10vw, 8rem);
+}
+
+.story-controls {
+  display: flex;
+  gap: 1.6rem;
+  align-items: center;
+  margin-bottom: 1.4rem;
+}
+
+.story-autoplay {
+  min-width: 2rem;
+  margin-left: auto;
+  font-size: 0.8rem;
+}
+
+.story-viewport {
+  overflow: hidden;
+}
+
+.story-track {
+  display: flex;
+  align-items: flex-start;
+  transition: transform 0.8s ease;
+}
+
+.story {
+  flex: 0 0 100%;
+  min-width: 0;
 }
 
 .story-cover {
@@ -4154,6 +4208,8 @@ section.about-section {
 
 .poem-tab:focus-visible,
 .poem-more:focus-visible,
+.story-tab:focus-visible,
+.story-autoplay:focus-visible,
 .photo:focus-visible {
   outline: 2px solid var(--rose-gold);
   outline-offset: 3px;
