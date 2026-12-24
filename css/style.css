@@ -3601,25 +3601,6 @@ section.about-section {
   border-color: transparent;
 }
 
-:root[data-theme="dark"] .hero::before,
-:root[data-theme="dark"] .hero::after {
-  width: clamp(20rem, 44vw, 38rem);
-  height: clamp(20rem, 44vw, 38rem);
-  opacity: 0.6;
-}
-
-:root[data-theme="dark"] .hero::before {
-  top: -6%;
-  right: -6%;
-  background: radial-gradient(circle, var(--palette-peach), transparent 68%);
-}
-
-:root[data-theme="dark"] .hero::after {
-  right: 22%;
-  bottom: 0;
-  background: radial-gradient(circle, var(--palette-blue), transparent 68%);
-}
-
 /* Cards */
 :root[data-theme="dark"] .exp-row,
 :root[data-theme="dark"] .community-panel,
@@ -4451,5 +4432,49 @@ footer.contact-section {
 
   .tongue .tongue-note {
     grid-column: 1;
+  }
+}
+
+/* The first page's pale circles return in the footer */
+#contact {
+  position: relative;
+  isolation: isolate; /* keeps the circles behind the text, above the background */
+  overflow: clip;
+}
+
+#contact::before,
+#contact::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: var(--size);
+  height: var(--size);
+  border-radius: 50%;
+  background: var(--tint);
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+#contact::before {
+  --size: clamp(9rem, 17vw, 14rem);
+  --tint: var(--palette-peach);
+  top: 12%;
+  right: 8%;
+}
+
+#contact::after {
+  --size: clamp(7rem, 11vw, 9rem);
+  --tint: var(--palette-blue);
+  right: 27%;
+  bottom: 22%;
+}
+
+@media (max-width: 700px) {
+  #contact::before {
+    right: calc(var(--size) * -0.3);
+  }
+
+  #contact::after {
+    content: none;
   }
 }
