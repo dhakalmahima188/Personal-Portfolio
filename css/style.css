@@ -102,13 +102,14 @@ nav {
   background: color-mix(in srgb, var(--nav-color, var(--warm-white)) 90%, transparent);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
-  transition: background-color 0.4s ease;
+  transition: background-color 0.4s ease, opacity 0.3s ease, transform 0.3s ease,
+    visibility 0.3s;
 }
 
-nav.at-top {
-  background: transparent;
-  backdrop-filter: none;
-  -webkit-backdrop-filter: none;
+nav.hidden {
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(-100%);
 }
 
 /* Lets a section start behind the bar, so nothing of the previous one shows */
@@ -124,13 +125,6 @@ footer[id] {
   font-size: 1.15rem;
   text-decoration: none;
   white-space: nowrap;
-  transition: opacity 0.3s ease, visibility 0.3s;
-}
-
-/* The hero already shows the name in full size */
-nav.at-top .nav-logo {
-  visibility: hidden;
-  opacity: 0;
 }
 
 .nav-links {
@@ -167,25 +161,6 @@ nav.at-top .nav-logo {
   .nav-links {
     gap: 1.1rem;
   }
-}
-
-.nav-controls {
-  display: flex;
-  gap: 0.6rem;
-  align-items: center;
-}
-
-.nav-controls .lang-switch {
-  margin: 0;
-  opacity: 1;
-  animation: none;
-  font-family: var(--sans);
-  font-size: 0.82rem;
-  font-style: normal;
-}
-
-.nav-controls .lang-opt:not(.active) {
-  opacity: 0.75;
 }
 
 .menu-toggle {
@@ -4042,12 +4017,12 @@ section.about-section {
   display: grid;
   grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
   gap: clamp(2rem, 6vw, 5rem);
-  align-items: start;
 }
 
 .poetry-photo {
   display: block;
   width: 100%;
+  min-height: 32rem;
   aspect-ratio: 4 / 5;
   object-fit: cover;
 }
@@ -4055,6 +4030,27 @@ section.about-section {
 .poetry .entry-org,
 .story .entry-org {
   color: color-mix(in srgb, var(--rose-gold) 78%, var(--plum-dark));
+}
+
+/* The photo sets the height of the row; a longer poem scrolls beside it */
+.poetry-page {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  height: 0;
+  min-height: 100%;
+}
+
+.poem-scroll {
+  flex: 0 1 auto;
+  width: 100%;
+  min-height: 0;
+  padding-right: 1rem;
+  overflow-y: auto;
+}
+
+.poem-scroll::-webkit-scrollbar-track {
+  background: transparent;
 }
 
 .poem-tabs {
@@ -4066,6 +4062,7 @@ section.about-section {
 
 .poem-tab,
 .poem-more,
+.story-more,
 .story-tab,
 .story-autoplay {
   padding: 0.2rem 0;
@@ -4108,8 +4105,8 @@ section.about-section {
   font-size: 0.88rem;
 }
 
-.poem-more[aria-expanded="false"] .poem-more-close,
-.poem-more[aria-expanded="true"] .poem-more-open {
+:is(.poem-more, .story-more)[aria-expanded="false"] .poem-more-close,
+:is(.poem-more, .story-more)[aria-expanded="true"] .poem-more-open {
   display: none;
 }
 
@@ -4140,41 +4137,89 @@ section.about-section {
   transition: transform 0.8s ease;
 }
 
+/* The whole slider, buttons included, takes about 70% of the screen */
 .story {
+  display: grid;
   flex: 0 0 100%;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: clamp(1.5rem, 3.5vw, 3rem);
   min-width: 0;
+  height: calc(70vh - 3.4rem);
+  min-height: 28rem;
+  max-height: 40rem;
 }
 
 .story-cover {
   display: block;
   width: 100%;
-  aspect-ratio: 5 / 2;
-  margin-bottom: 2.5rem;
+  height: 100%;
+  min-height: 0;
   object-fit: cover;
 }
 
-.story-cover-langtang {
-  object-position: center 68%;
+.story-page {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1rem;
+  min-width: 0;
+  min-height: 0;
+}
+
+.story .entry {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 0.7rem;
+}
+
+.story .entry-body {
+  max-width: none;
+}
+
+.story .entry-text {
+  margin-top: 0.6rem;
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.story .entry-when {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.4rem;
+  padding-top: 0;
+  font-size: 0.82rem;
+}
+
+.story-more {
+  display: none;
 }
 
 .photo-strip {
   display: flex;
-  gap: 1rem;
-  margin-top: 2.5rem;
-  padding-bottom: 0.75rem;
+  flex: none;
+  gap: 0.75rem;
   overflow-x: auto;
   scroll-snap-type: x proximity;
+  scrollbar-width: none;
+}
+
+.photo-strip::-webkit-scrollbar {
+  display: none;
 }
 
 .story-figure {
-  flex: 0 0 clamp(13rem, 24vw, 17rem);
+  flex: 0 0 7.5rem;
+  min-width: 0;
   scroll-snap-align: start;
 }
 
 .story-figure figcaption {
-  margin-top: 0.6rem;
+  overflow: hidden;
+  margin-top: 0.35rem;
   color: var(--text-secondary);
-  font-size: 0.82rem;
+  font-size: 0.72rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .photo {
@@ -4208,6 +4253,7 @@ section.about-section {
 
 .poem-tab:focus-visible,
 .poem-more:focus-visible,
+.poem-scroll:focus-visible,
 .story-tab:focus-visible,
 .story-autoplay:focus-visible,
 .photo:focus-visible {
@@ -4279,12 +4325,66 @@ footer.contact-section {
   text-underline-offset: 4px;
 }
 
+/* Smaller screens: shorten the text so the slider keeps its height */
+@media (max-width: 1100px), (max-height: 780px) {
+  .story-page {
+    overflow-y: auto;
+  }
+
+  .story .entry-text:has(+ .story-more[aria-expanded="false"]) {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 4;
+  }
+
+  .story-more {
+    display: inline-block;
+    margin-top: 0.3rem;
+    border-color: currentColor;
+    font-size: 0.82rem;
+  }
+}
+
 @media (max-width: 700px) {
   .poetry {
     grid-template-columns: minmax(0, 1fr);
   }
 
+  .poetry-photo {
+    min-height: 0;
+  }
+
+  .poetry-page {
+    height: auto;
+    min-height: 0;
+  }
+
+  .poem-scroll {
+    max-height: 60vh;
+  }
+
+  .story {
+    display: block;
+    height: auto;
+    min-height: 0;
+    max-height: none;
+  }
+
   .story-cover {
-    aspect-ratio: 4 / 3;
+    height: 15vh;
+    margin-bottom: 1rem;
+  }
+
+  .story .entry {
+    margin-bottom: 1rem;
+  }
+
+  .story-page {
+    overflow: visible;
+  }
+
+  .story-figure {
+    flex-basis: 5.5rem;
   }
 }

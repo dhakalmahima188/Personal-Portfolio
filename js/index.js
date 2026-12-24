@@ -206,7 +206,9 @@ function updateNav() {
   const currentId = atPageEnd ? "contact" : sectionAt(window.innerHeight * 0.4).id;
   const linkId = navParent[currentId] || currentId;
 
-  navbar.classList.toggle("at-top", underNav === heroSection);
+  const inHero = underNav === heroSection;
+  navbar.classList.toggle("hidden", inHero);
+  if (inHero) closeMenu();
   navbar.style.setProperty("--nav-color", getComputedStyle(underNav).backgroundColor);
   navLinks.forEach((link) => {
     if (link.hash === `#${linkId}`) link.setAttribute("aria-current", "true");
@@ -445,12 +447,14 @@ document
 
 const poemTabs = [...document.querySelectorAll(".poem-tab")];
 const poemMore = document.querySelector(".poem-more");
+const poemScroll = document.querySelector(".poem-scroll");
 
 function setPoemExpanded(expanded) {
   document.querySelectorAll(".poem-rest").forEach((rest) => {
     rest.hidden = !expanded;
   });
   poemMore.setAttribute("aria-expanded", String(expanded));
+  if (!expanded) poemScroll.scrollTop = 0;
 }
 
 function selectPoem(tab) {
@@ -524,6 +528,12 @@ function setStoryAutoplay(on) {
 
 storyTabs.forEach((tab, i) => {
   tab.addEventListener("click", () => goToStory(i));
+});
+document.querySelectorAll(".story-more").forEach((button) => {
+  button.addEventListener("click", () => {
+    const expanded = button.getAttribute("aria-expanded") !== "true";
+    button.setAttribute("aria-expanded", String(expanded));
+  });
 });
 storyAutoplay.addEventListener("click", () => setStoryAutoplay(!storyAutoplayOn));
 ["mouseenter", "mouseleave", "focusin"].forEach((type) => {

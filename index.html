@@ -118,7 +118,7 @@
     <link rel="stylesheet" href="./css/style.css" />
   </head>
   <body>
-    <nav id="navbar" class="at-top" aria-label="Main">
+    <nav id="navbar" class="hidden" aria-label="Main">
       <a href="#hero" class="nav-logo">Mahima Dhakal</a>
       <ul class="nav-links">
         <li><a href="#about" data-de="Über mich">About</a></li>
@@ -128,37 +128,15 @@
         <li><a href="#hobbies" data-de="Abseits der Arbeit">Beyond work</a></li>
         <li><a href="#contact" data-de="Kontakt">Contact</a></li>
       </ul>
-      <div class="nav-controls">
-        <button
-          class="lang-switch"
-          id="langToggle"
-          type="button"
-          aria-label="Switch to German"
-          aria-pressed="false"
-        >
-          <span class="lang-opt en active">EN</span>
-          <span class="lang-divider">/</span>
-          <span class="lang-opt de">DE</span>
-        </button>
-        <button
-          class="theme-toggle"
-          id="themeToggle"
-          type="button"
-          aria-label="Switch to dark mode"
-          aria-pressed="false"
-        >
-          <i class="fas fa-moon" aria-hidden="true"></i>
-        </button>
-        <button
-          class="menu-toggle"
-          type="button"
-          aria-label="Open menu"
-          aria-controls="mobileMenu"
-          aria-expanded="false"
-        >
-          <span></span><span></span><span></span>
-        </button>
-      </div>
+      <button
+        class="menu-toggle"
+        type="button"
+        aria-label="Open menu"
+        aria-controls="mobileMenu"
+        aria-expanded="false"
+      >
+        <span></span><span></span><span></span>
+      </button>
     </nav>
 
     <div class="mobile-menu" id="mobileMenu">
@@ -173,7 +151,27 @@
     <section class="hero" id="hero">
       <div class="hero-content">
         <div class="hero-controls">
-          <div class="hero-control-actions" aria-label="Social links">
+          <button
+            class="lang-switch"
+            id="langToggle"
+            type="button"
+            aria-label="Switch to German"
+            aria-pressed="false"
+          >
+            <span class="lang-opt en active">EN</span>
+            <span class="lang-divider">/</span>
+            <span class="lang-opt de">DE</span>
+          </button>
+          <div class="hero-control-actions" aria-label="Theme and social links">
+          <button
+            class="theme-toggle"
+            id="themeToggle"
+            type="button"
+            aria-label="Switch to dark mode"
+            aria-pressed="false"
+          >
+            <i class="fas fa-moon" aria-hidden="true"></i>
+          </button>
           <a
             class="hero-social-link"
             href="https://github.com/dhakalmahima188"
@@ -1240,101 +1238,103 @@
             <button class="poem-tab" type="button" role="tab" id="poem-tab-2" aria-controls="poem-2" aria-selected="false" tabindex="-1">चिया</button>
             <button class="poem-tab" type="button" role="tab" id="poem-tab-3" aria-controls="poem-3" aria-selected="false" tabindex="-1">कठै बुडि औलो</button>
           </div>
-          <div class="poem" role="tabpanel" id="poem-1" aria-labelledby="poem-tab-1" lang="ne">
-            <p class="poem-verse">
-              म पनि हुँ गुलाफ<br />
-              तर<br />
-              तिमी जस्तो म बगैंचामा फुलेकी छैन<br />
-              नबुझ तिमी मेरो हक हैन<br />
-              तर पनि छु म जबर्जस्ती फकृन खोज्दै<br />
-              घरका भर्र्याङ् हरुमा<br />
-              सिमेन्टका गमलाहरुमा<br />
-              सायद यही मात्र म सुरक्षित छु।
-            </p>
-            <p class="poem-verse poem-rest" hidden>
-किन रचिएको हो मेरो अस्तित्व?<br />
-              सुगन्ध छर्कन तिम्रो आगन<br />
-              तर सुन्दरतामा अडकियो तिम्रो नयन<br />
-              त्यसैले त चुडालिदियौ<br />
-              मुन्टै बाट<br />
-              थाहा थियो तिमिलाइ<br />
-              च्यातिदिएपछि मेरो कुसुम<br />
-              स्विकार्ने छैन मलाइ यो मौसम<br />
-              बन्द हुनेछ्न बगैंचाका बार हरु<br />
-              जहाँ म फुल्नुपर्ने थियो।<br /><br />
-              म त फक्रेकी थिए<br />
-              तर<br />
-              यहाँ कोपिलामा पनि नजर लग्छ कठै<br />
-              बुझ्न नपाउदै वाटिकाको रुप<br />
-              चुडिन्छ उ ससँगै<br />
-              उस्को फकृने सपना पनि<br />
-              के नै गर्न सक्छु म<br />
-              न सक्छौ तिमी<br />
-              जुन दिन तिम्रो बगैंचाको पुष्प तोडिनेछ<br />
-              त्यहिदिन उठ्नेछन तिम्रा औजार<br />
-              यहाँ मेरो तरबारको त धार मेटाइयो<br />
-              तिमि छुरी लिएर न्याय खोज्न बेस्त हुनु।<br /><br />
-              यी कमजोर काडा हरुले<br />
-              जोगाउन सकिन म<br />
-              मलाई जस्तै च्यातिदिन सक्छन<br />
-              भाचिदिन सक्छन<br />
-              फ्याकिदिन सक्छन।<br />
-              बटुवाहरु यसै बदनाम छन,<br />
-              मालिहरु नै उखेल्न खोज्छन<br />
-              आफैले हुर्काएको बोट ।<br />
-              त्यसैले भन्दैछु<br />
-              नफुलाउ बगैंचामा तिम्रो गुलाफ<br />
-              थुनिदिनु अध्यारो कुनामा<br />
-              बिहानिको मधुर पवन र स्वर्ण किरण<br />
-              उस्को नसिब बाटै हटाइदेउ<br />
-              नत्र उखेलिदिनु जरैदेखि ।<br />
-              अनि फ्यकिदिनु<br />
-              त्यहि सक्किनेछ एक गुलाफको अस्तित्व<br />
-              ससँगै तिम्रो पनि।
-            </p>
-          </div>
-          <div class="poem" role="tabpanel" id="poem-2" aria-labelledby="poem-tab-2" lang="ne" hidden>
-            <p class="poem-verse">
-              एक कप<br />
-              मायाको चिया भित्र<br />
-              हलिदेउ न थोरै मिठास तिम्रो गुलियो प्रेमको!<br />
-              आनि गाढा चियापत्ती जस्तो रङ्ग<br />
-              चढ्ला कि कतै।।
-            </p>
-            <p class="poem-verse poem-rest" hidden>
-छुट्टाउने छु म<br />
-              प्रत्येक बधा,<br />
-              प्रत्येक पिडा,<br />
-              त्यो चियाछान्ने बनेर,<br />
-              खुसियाली मात्र झर्नेछ कपमा!!<br /><br />
-              सुरुप्प पारेर मन्दमुस्कानले,<br />
-              त्यो एक सुर्की प्रेमको<br />
-              सङै लगाउला नि हुन्न?
-            </p>
-          </div>
-          <div class="poem" role="tabpanel" id="poem-3" aria-labelledby="poem-tab-3" lang="ne" hidden>
-            <p class="poem-verse">
-              जसरी मौन छन आज, निलो किताबका ती चिल्ला पान्नाहरु,<br />
-              विवश रहयो त्यो बुडि औलो!<br />
-              निलो मसिमा लत्पताएर कठै, कत्ती लोभिला आँखाले थिचिक्क थिचेको
-              हो<br />
-              फेस्बुकका पृष्ठहरुमा, क्रोधले थिच्दै होला किबोर्ड अहिले<br />
-              "ए सरकार: किन चुप छौ: किन भ्रष्टाचार?"<br />
-              प्रत्यक पटक खबर आउदा, पल्टाइ पल्टाइ हेर्नु बुडि औलो!!<br />
-              हैन हैन:<br />
-              कतै होला पनि त्यहि बुडि औलो, खट्खटि चौध खरब नोट गन्दै<br />
-              कतै आज हो कि भोलि भन्दै।
-            </p>
-            <p class="poem-verse poem-rest" hidden>
-किन अब गुरु द्रोण नै चाहिएको हो कि?<br />
-              काटीदिन त्यो बुडि औलो<br />
-              अनि कलियुगका एक्लब्ब्यहरु पनि चुप लागेर हेर्छन<br />
-              महा-रमिता!!!!<br />
-              येहिबिच कतै बिध्रोहको कलम समात्दै गरेको बेला <br />
-              तपाइको बुडि औलाको एक थम्ब्स-अप<br />
-              फेरि मतपत्रमा होइन,<br />
-              यो कबितालाइ!!
-            </p>
+          <div class="poem-scroll" tabindex="0" role="group" aria-label="Poem">
+            <div class="poem" role="tabpanel" id="poem-1" aria-labelledby="poem-tab-1" lang="ne">
+              <p class="poem-verse">
+                म पनि हुँ गुलाफ<br />
+                तर<br />
+                तिमी जस्तो म बगैंचामा फुलेकी छैन<br />
+                नबुझ तिमी मेरो हक हैन<br />
+                तर पनि छु म जबर्जस्ती फकृन खोज्दै<br />
+                घरका भर्र्याङ् हरुमा<br />
+                सिमेन्टका गमलाहरुमा<br />
+                सायद यही मात्र म सुरक्षित छु।
+              </p>
+              <p class="poem-verse poem-rest" hidden>
+  किन रचिएको हो मेरो अस्तित्व?<br />
+                सुगन्ध छर्कन तिम्रो आगन<br />
+                तर सुन्दरतामा अडकियो तिम्रो नयन<br />
+                त्यसैले त चुडालिदियौ<br />
+                मुन्टै बाट<br />
+                थाहा थियो तिमिलाइ<br />
+                च्यातिदिएपछि मेरो कुसुम<br />
+                स्विकार्ने छैन मलाइ यो मौसम<br />
+                बन्द हुनेछ्न बगैंचाका बार हरु<br />
+                जहाँ म फुल्नुपर्ने थियो।<br /><br />
+                म त फक्रेकी थिए<br />
+                तर<br />
+                यहाँ कोपिलामा पनि नजर लग्छ कठै<br />
+                बुझ्न नपाउदै वाटिकाको रुप<br />
+                चुडिन्छ उ ससँगै<br />
+                उस्को फकृने सपना पनि<br />
+                के नै गर्न सक्छु म<br />
+                न सक्छौ तिमी<br />
+                जुन दिन तिम्रो बगैंचाको पुष्प तोडिनेछ<br />
+                त्यहिदिन उठ्नेछन तिम्रा औजार<br />
+                यहाँ मेरो तरबारको त धार मेटाइयो<br />
+                तिमि छुरी लिएर न्याय खोज्न बेस्त हुनु।<br /><br />
+                यी कमजोर काडा हरुले<br />
+                जोगाउन सकिन म<br />
+                मलाई जस्तै च्यातिदिन सक्छन<br />
+                भाचिदिन सक्छन<br />
+                फ्याकिदिन सक्छन।<br />
+                बटुवाहरु यसै बदनाम छन,<br />
+                मालिहरु नै उखेल्न खोज्छन<br />
+                आफैले हुर्काएको बोट ।<br />
+                त्यसैले भन्दैछु<br />
+                नफुलाउ बगैंचामा तिम्रो गुलाफ<br />
+                थुनिदिनु अध्यारो कुनामा<br />
+                बिहानिको मधुर पवन र स्वर्ण किरण<br />
+                उस्को नसिब बाटै हटाइदेउ<br />
+                नत्र उखेलिदिनु जरैदेखि ।<br />
+                अनि फ्यकिदिनु<br />
+                त्यहि सक्किनेछ एक गुलाफको अस्तित्व<br />
+                ससँगै तिम्रो पनि।
+              </p>
+            </div>
+            <div class="poem" role="tabpanel" id="poem-2" aria-labelledby="poem-tab-2" lang="ne" hidden>
+              <p class="poem-verse">
+                एक कप<br />
+                मायाको चिया भित्र<br />
+                हलिदेउ न थोरै मिठास तिम्रो गुलियो प्रेमको!<br />
+                आनि गाढा चियापत्ती जस्तो रङ्ग<br />
+                चढ्ला कि कतै।।
+              </p>
+              <p class="poem-verse poem-rest" hidden>
+  छुट्टाउने छु म<br />
+                प्रत्येक बधा,<br />
+                प्रत्येक पिडा,<br />
+                त्यो चियाछान्ने बनेर,<br />
+                खुसियाली मात्र झर्नेछ कपमा!!<br /><br />
+                सुरुप्प पारेर मन्दमुस्कानले,<br />
+                त्यो एक सुर्की प्रेमको<br />
+                सङै लगाउला नि हुन्न?
+              </p>
+            </div>
+            <div class="poem" role="tabpanel" id="poem-3" aria-labelledby="poem-tab-3" lang="ne" hidden>
+              <p class="poem-verse">
+                जसरी मौन छन आज, निलो किताबका ती चिल्ला पान्नाहरु,<br />
+                विवश रहयो त्यो बुडि औलो!<br />
+                निलो मसिमा लत्पताएर कठै, कत्ती लोभिला आँखाले थिचिक्क थिचेको
+                हो<br />
+                फेस्बुकका पृष्ठहरुमा, क्रोधले थिच्दै होला किबोर्ड अहिले<br />
+                "ए सरकार: किन चुप छौ: किन भ्रष्टाचार?"<br />
+                प्रत्यक पटक खबर आउदा, पल्टाइ पल्टाइ हेर्नु बुडि औलो!!<br />
+                हैन हैन:<br />
+                कतै होला पनि त्यहि बुडि औलो, खट्खटि चौध खरब नोट गन्दै<br />
+                कतै आज हो कि भोलि भन्दै।
+              </p>
+              <p class="poem-verse poem-rest" hidden>
+  किन अब गुरु द्रोण नै चाहिएको हो कि?<br />
+                काटीदिन त्यो बुडि औलो<br />
+                अनि कलियुगका एक्लब्ब्यहरु पनि चुप लागेर हेर्छन<br />
+                महा-रमिता!!!!<br />
+                येहिबिच कतै बिध्रोहको कलम समात्दै गरेको बेला <br />
+                तपाइको बुडि औलाको एक थम्ब्स-अप<br />
+                फेरि मतपत्रमा होइन,<br />
+                यो कबितालाइ!!
+              </p>
+            </div>
           </div>
           <button class="poem-more" type="button" aria-expanded="false">
             <span class="poem-more-open" data-de="Ganzes Gedicht lesen">Read the whole poem</span>
@@ -1353,6 +1353,7 @@
           <div class="story-track">
             <article class="story" id="story-langtang">
               <img class="story-cover story-cover-langtang" src="./img/treks/langtang/langtang-0.webp" alt="Snowy ridge above the Langtang valley floor" loading="lazy" decoding="async" />
+              <div class="story-page">
               <div class="entry">
                 <div class="entry-when">
                   <p>22–25 Jan 2026</p>
@@ -1377,6 +1378,10 @@
                     today, fully transitioned from "recovery mode," back, beautiful,
                     and better than ever. Langtang, you're worth the struggle.
                   </p>
+                  <button class="story-more" type="button" aria-expanded="false">
+                    <span class="poem-more-open" data-de="Weiterlesen">Read more</span>
+                    <span class="poem-more-close" data-de="Weniger anzeigen">Show less</span>
+                  </button>
                 </div>
               </div>
               <div class="photo-strip">
@@ -1423,9 +1428,11 @@
                   <figcaption>Lower Kyanjin Ri, 4,400 m</figcaption>
                 </figure>
               </div>
+              </div>
             </article>
             <article class="story" id="story-germany" inert>
               <img class="story-cover" src="./img/treks/germany/1.webp" alt="Yellow manor house between autumn trees" loading="lazy" decoding="async" />
+              <div class="story-page">
               <div class="entry">
                 <div class="entry-when">
                   <p data-de="Deutschland – festgehalten mit meinem Handy und aus meiner Perspektive.">
@@ -1455,6 +1462,10 @@
                     capturing a few moments on my phone felt like gathering tiny
                     wonders to take home.
                   </p>
+                  <button class="story-more" type="button" aria-expanded="false">
+                    <span class="poem-more-open" data-de="Weiterlesen">Read more</span>
+                    <span class="poem-more-close" data-de="Weniger anzeigen">Show less</span>
+                  </button>
                 </div>
               </div>
               <div class="photo-strip">
@@ -1487,7 +1498,7 @@
                     <img src="./img/treks/germany/8.webp" alt="Autumn trees around a yellow manor house" loading="lazy" decoding="async" />
                   </button>
                                     <figcaption>
-                                    Hohenheim University, Stuttgart
+                                    Hohenheim
                                     </figcaption>
 
                 </figure>
@@ -1495,7 +1506,9 @@
                   <button class="photo" type="button">
                     <img src="./img/treks/germany/6.webp" alt="Old town street with half-timbered houses" loading="lazy" decoding="async" />
                   </button>
+                  <figcaption>Dortmund</figcaption>
                 </figure>
+              </div>
               </div>
             </article>
           </div>
