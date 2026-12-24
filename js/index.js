@@ -3,8 +3,9 @@ const backToTop = document.getElementById("backToTop");
 const heroSection = document.getElementById("hero");
 const mobileMenu = document.getElementById("mobileMenu");
 const menuToggle = document.querySelector(".menu-toggle");
-const languageToggle = document.getElementById("langToggle");
-const themeToggle = document.getElementById("themeToggle");
+// Both switches appear twice: in the header and on the first page
+const languageToggles = document.querySelectorAll(".lang-switch");
+const themeToggles = document.querySelectorAll(".theme-toggle");
 const translatableNodes = document.querySelectorAll("[data-de]");
 const heroName = document.querySelector(".hero-name");
 const reducedMotionPreference = window.matchMedia(
@@ -56,11 +57,13 @@ function setAccessibleLabel(element, label) {
 function setTheme(theme, savePreference = true) {
   const isDark = theme === "dark";
   document.documentElement.dataset.theme = isDark ? "dark" : "light";
-  themeToggle.setAttribute("aria-pressed", String(isDark));
-  setAccessibleLabel(themeToggle, isDark ? "Switch to light mode" : "Switch to dark mode");
-  themeToggle.innerHTML = isDark
-    ? '<i class="fas fa-sun" aria-hidden="true"></i>'
-    : '<i class="fas fa-moon" aria-hidden="true"></i>';
+  themeToggles.forEach((toggle) => {
+    toggle.setAttribute("aria-pressed", String(isDark));
+    setAccessibleLabel(toggle, isDark ? "Switch to light mode" : "Switch to dark mode");
+    toggle.innerHTML = isDark
+      ? '<i class="fas fa-sun" aria-hidden="true"></i>'
+      : '<i class="fas fa-moon" aria-hidden="true"></i>';
+  });
 
   if (savePreference) {
     try {
@@ -72,9 +75,11 @@ function setTheme(theme, savePreference = true) {
 }
 
 setTheme(document.documentElement.dataset.theme === "dark" ? "dark" : "light", false);
-themeToggle.addEventListener("click", () => {
-  setTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark");
-});
+themeToggles.forEach((toggle) =>
+  toggle.addEventListener("click", () => {
+    setTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark");
+  }),
+);
 
 document
   .querySelectorAll("a[aria-label], button[aria-label]")
@@ -113,17 +118,12 @@ translatableNodes.forEach((el) => {
 function setLanguage(language) {
   const isGerman = language === "de";
   document.documentElement.lang = language;
-  languageToggle.setAttribute("aria-pressed", String(isGerman));
-  setAccessibleLabel(
-    languageToggle,
-    isGerman ? "Auf Englisch wechseln" : "Switch to German",
-  );
-  languageToggle
-    .querySelector(".lang-opt.en")
-    .classList.toggle("active", !isGerman);
-  languageToggle
-    .querySelector(".lang-opt.de")
-    .classList.toggle("active", isGerman);
+  languageToggles.forEach((toggle) => {
+    toggle.setAttribute("aria-pressed", String(isGerman));
+    setAccessibleLabel(toggle, isGerman ? "Auf Englisch wechseln" : "Switch to German");
+    toggle.querySelector(".lang-opt.en").classList.toggle("active", !isGerman);
+    toggle.querySelector(".lang-opt.de").classList.toggle("active", isGerman);
+  });
 
   translatableNodes.forEach((el) => {
     el.innerHTML = isGerman ? el.dataset.de : el.dataset.en;
@@ -143,9 +143,11 @@ try {
   console.error("Could not read the saved language preference.", error);
 }
 setLanguage(savedLanguage === "de" ? "de" : "en");
-languageToggle.addEventListener("click", () => {
-  setLanguage(document.documentElement.lang === "de" ? "en" : "de");
-});
+languageToggles.forEach((toggle) =>
+  toggle.addEventListener("click", () => {
+    setLanguage(document.documentElement.lang === "de" ? "en" : "de");
+  }),
+);
 
 const communityTabs = [...document.querySelectorAll(".community-tab")];
 
@@ -220,7 +222,7 @@ function updateNav() {
 }
 window.addEventListener("scroll", updateNav, { passive: true });
 window.addEventListener("resize", updateNav);
-themeToggle.addEventListener("click", updateNav);
+themeToggles.forEach((toggle) => toggle.addEventListener("click", updateNav));
 updateNav();
 
 function toggleMenu() {

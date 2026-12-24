@@ -171,7 +171,25 @@
     <section class="hero" id="hero">
       <div class="hero-content">
         <div class="hero-controls">
-          <div class="hero-control-actions" aria-label="Social links">
+          <button
+            class="lang-switch"
+            type="button"
+            aria-label="Switch to German"
+            aria-pressed="false"
+          >
+            <span class="lang-opt en active">EN</span>
+            <span class="lang-divider">/</span>
+            <span class="lang-opt de">DE</span>
+          </button>
+          <div class="hero-control-actions">
+          <button
+            class="theme-toggle"
+            type="button"
+            aria-label="Switch to dark mode"
+            aria-pressed="false"
+          >
+            <i class="fas fa-moon" aria-hidden="true"></i>
+          </button>
           <a
             class="hero-social-link"
             href="https://github.com/dhakalmahima188"
@@ -1354,9 +1372,9 @@
                 </div>
                 <div class="entry-body">
                   <h3 class="entry-title">Langtang Valley Trek</h3>
-                  <p class="entry-org">
+                  <!-- <p class="entry-org">
                     Kathmandu → Syafru → Bamboo → Langtang Valley → Gompa → Kyanjin Ri
-                  </p>
+                  </p> -->
                   <p
                     class="entry-text"
                     data-de="Riskante Wege, doch jeder Schritt war auf seine Weise schön. Mit der besten Crew über die Jhalunge-Hängebrücken am Langtang Khola, während der Gipfel des Lirung in jedem Zeitraffer ein Stück näher rückte – jedes Mal auf magische Weise. Das alte Langtang Valley zu Fuß zu erkunden, war besonders bewegend: Die gesamte Siedlung wurde beim Erdbeben 2015 von einer gewaltigen Fels- und Eislawine zerstört. Heute ist sie wiederaufgebaut und schöner und stärker denn je. Langtang, du bist jede Mühe wert."
@@ -1707,7 +1725,13 @@
         <a class="footer-email" href="mailto:dhakalmahima18@gmail.com">dhakalmahima18@gmail.com</a>
         <p class="footer-bye" data-de="Danke fürs Vorbeischauen, und bis bald!"><em lang="de">Danke</em> for visiting, <em lang="de">und bis bald!</em></p>
         <div class="footer-base">
-          <p>Mahima Dhakal, <span lang="de">Dortmund, Deutschland</span></p>
+          <a class="footer-name" href="#hero">
+            <span lang="ne">महिमा ढकाल, डोर्टमुन्ड, जर्मनी</span>
+            <span class="name-card">
+              <strong>Mahima Dhakal</strong>
+              <span data-de="Dortmund, Deutschland">Dortmund, Germany</span>
+            </span>
+          </a>
           <ul class="footer-links">
             <li><a href="./file/Mahima_Dhakal_CV_2027.pdf" target="_blank" rel="noopener noreferrer nofollow" data-de="Lebenslauf">CV</a></li>
             <li><a href="https://github.com/dhakalmahima188" target="_blank" rel="noopener noreferrer">GitHub</a></li>
