@@ -29,34 +29,6 @@
   color-scheme: light;
 }
 
-:root[data-theme="dark"] {
-  --palette-sand: #403c38;
-  --palette-peach: #4b3734;
-  --palette-blue: #303b45;
-  --palette-lavender: #3c3748;
-  --palette-mint: #30403a;
-  --palette-pink: #4b3539;
-  --blush: #49383d;
-  --blush-light: #221f24;
-  --lavender: #35313d;
-  --lavender-deep: #988ba5;
-  --plum: #ddc8d1;
-  --plum-dark: #f0e6e8;
-  --cream: #211e22;
-  --warm-white: #19171b;
-  --rose: #e5a08e;
-  --rose-gold: #d39a91;
-  --text-primary: #f2ecee;
-  --text-secondary: #c9c0c7;
-  --text-muted: #a59aa3;
-  --accent-glow: rgba(211, 154, 145, 0.14);
-  --gradient-wash: rgba(211, 154, 145, 0.045);
-  --border-soft: rgba(225, 204, 215, 0.13);
-  --line: rgba(225, 204, 215, 0.15);
-  color-scheme: dark;
-  scrollbar-color: #988ba5 #211e22;
-}
-
 * {
   margin: 0;
   padding: 0;
@@ -75,41 +47,6 @@ body {
   overflow-x: hidden;
   line-height: 1.7;
   transition: background-color 0.3s ease, color 0.3s ease;
-}
-
-:root[data-theme="dark"] .edu-dot,
-:root[data-theme="dark"] .community-tabs,
-:root[data-theme="dark"] .poem-nav-btn,
-:root[data-theme="dark"] .trek-carousel-btn,
-:root[data-theme="dark"] .carousel-btn {
-  background: var(--warm-white);
-}
-
-:root[data-theme="dark"] .edu-item:nth-child(odd) .edu-card,
-:root[data-theme="dark"] .edu-item:nth-child(even) .edu-card,
-:root[data-theme="dark"] .edu-card,
-:root[data-theme="dark"] .poetry-card,
-:root[data-theme="dark"] .trek-card {
-  background: var(--warm-white);
-  border-color: var(--line);
-}
-
-:root[data-theme="dark"] .award-hero {
-  background: color-mix(in srgb, var(--warm-white) 55%, var(--palette-lavender));
-  border-color: var(--line);
-}
-
-:root[data-theme="dark"] .community-tab.active {
-  background: #493943;
-  color: #f4edf0;
-}
-
-:root[data-theme="dark"] .community-tab:hover {
-  color: var(--plum-dark);
-}
-
-:root[data-theme="dark"] .trek-mini-body .trek-badge {
-  color: var(--plum-dark);
 }
 
 ::selection {
@@ -176,20 +113,6 @@ nav.hidden {
 
 nav.scrolled {
   box-shadow: 0 4px 30px rgba(85, 70, 83, 0.06);
-}
-
-:root[data-theme="dark"] nav {
-  background: color-mix(in srgb, var(--warm-white) 92%, transparent);
-  border-bottom-color: var(--line);
-}
-
-:root[data-theme="dark"] .mobile-menu {
-  background: color-mix(in srgb, var(--warm-white) 98%, transparent);
-  border-bottom-color: var(--line);
-}
-
-:root[data-theme="dark"] .edu-university-photo {
-  border-color: var(--warm-white);
 }
 
 .nav-logo {
@@ -977,11 +900,6 @@ section {
   transition: background-color 0.2s ease, color 0.2s ease;
 }
 
-:root[data-theme="dark"] .community-tab:not(.active) {
-  background: #221f24;
-  color: var(--text-secondary);
-}
-
 .community-tab:last-child {
   border-bottom: 0;
 }
@@ -994,11 +912,6 @@ section {
 .community-tab.active {
   background: var(--plum-dark);
   color: var(--warm-white);
-}
-
-:root[data-theme="dark"] .community-tab.active {
-  background: #493943;
-  color: #f4edf0;
 }
 
 .community-tab:focus-visible,
@@ -2563,14 +2476,6 @@ section.contact-section {
   background: var(--palette-mint);
 }
 
-:root[data-theme="dark"] section.skills-section {
-  background: var(--palette-blue);
-}
-
-:root[data-theme="dark"] section.contact-section {
-  background: var(--palette-mint);
-}
-
 .hero-cta .btn-primary-custom {
   background: var(--palette-lavender);
   color: var(--text-primary);
@@ -2617,10 +2522,6 @@ section.contact-section {
   padding: clamp(3rem, 7vh, 5rem) clamp(1.25rem, 5vw, 4rem);
   background: var(--warm-white);
   border: 0;
-}
-
-:root[data-theme="dark"] .hero {
-  background: color-mix(in srgb, var(--warm-white) 72%, var(--palette-sand));
 }
 
 .hero::before {
@@ -2723,10 +2624,6 @@ section.contact-section {
   background: rgba(163, 155, 185, 0.08);
 }
 
-:root[data-theme="dark"] .project-card:hover {
-  background: rgba(225, 204, 215, 0.055);
-}
-
 .projects-grid {
   display: block;
   max-width: 1100px;
@@ -2774,11 +2671,6 @@ section.contact-section {
   box-shadow: none;
   background: var(--project-surface, transparent);
   filter: brightness(0.97);
-}
-
-:root[data-theme="dark"] .project-card:hover {
-  background: var(--project-surface, transparent);
-  filter: brightness(1.08);
 }
 
 .project-card-featured {
@@ -2905,10 +2797,6 @@ section.contact-section {
   border-top: 1px solid rgba(85, 70, 83, 0.22);
 }
 
-:root[data-theme="dark"] .contact-section {
-  border-top-color: rgba(225, 204, 215, 0.1);
-}
-
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -2930,10 +2818,6 @@ section.contact-section {
 }
 
 .hero {
-  background: color-mix(in srgb, var(--warm-white) 72%, var(--palette-sand));
-}
-
-:root[data-theme="dark"] .hero {
   background: color-mix(in srgb, var(--warm-white) 72%, var(--palette-sand));
 }
 
@@ -3060,28 +2944,7 @@ section.contact-section {
   background: color-mix(in srgb, var(--warm-white) 35%, var(--palette-mint));
 }
 
-:root[data-theme="dark"] .edu-item:nth-child(4n + 1) .edu-card {
-  background: color-mix(in srgb, var(--warm-white) 35%, var(--palette-sand));
-}
-
-:root[data-theme="dark"] .edu-item:nth-child(4n + 2) .edu-card {
-  background: color-mix(in srgb, var(--warm-white) 35%, var(--palette-blue));
-}
-
-:root[data-theme="dark"] .edu-item:nth-child(4n + 3) .edu-card {
-  background: color-mix(in srgb, var(--warm-white) 35%, var(--palette-peach));
-}
-
-:root[data-theme="dark"] .edu-item:nth-child(4n) .edu-card {
-  background: color-mix(in srgb, var(--warm-white) 35%, var(--palette-mint));
-}
-
 .community-tab.active {
-  background: var(--palette-lavender);
-  color: var(--text-primary);
-}
-
-:root[data-theme="dark"] .community-tab.active {
   background: var(--palette-lavender);
   color: var(--text-primary);
 }
@@ -3289,21 +3152,8 @@ section.contact-section {
   --palette-pink: #efd0d0;
 }
 
-:root[data-theme="dark"] {
-  --palette-sand: #403c38;
-  --palette-peach: #4b3734;
-  --palette-blue: #303b45;
-  --palette-lavender: #3c3748;
-  --palette-mint: #30403a;
-  --palette-pink: #4b3539;
-}
-
 .hero {
   background: color-mix(in srgb, var(--warm-white) 55%, var(--palette-sand));
-}
-
-:root[data-theme="dark"] .hero {
-  background: color-mix(in srgb, var(--warm-white) 38%, var(--palette-sand));
 }
 
 .hero::before {
@@ -3321,11 +3171,6 @@ section.contact-section {
   width: clamp(7rem, 12vw, 10rem);
   height: clamp(7rem, 12vw, 10rem);
   opacity: 0.45;
-}
-
-:root[data-theme="dark"] .hero::before,
-:root[data-theme="dark"] .hero::after {
-  opacity: 0.18;
 }
 
 .hero-name-first {
@@ -3447,37 +3292,6 @@ section.moments-section {
   background: color-mix(in srgb, var(--warm-white) 48%, var(--palette-pink));
 }
 
-:root[data-theme="dark"] section.about-section,
-:root[data-theme="dark"] section.experience-section,
-:root[data-theme="dark"] section.projects-section {
-  background: color-mix(in srgb, var(--warm-white) 28%, var(--palette-sand));
-}
-
-:root[data-theme="dark"] section.education-section {
-  background: color-mix(in srgb, var(--warm-white) 28%, var(--palette-blue));
-}
-
-:root[data-theme="dark"] section.community-section,
-:root[data-theme="dark"] section.contact-section {
-  background: color-mix(in srgb, var(--warm-white) 28%, var(--palette-mint));
-}
-
-:root[data-theme="dark"] section.awards-section {
-  background: color-mix(in srgb, var(--warm-white) 28%, var(--palette-peach));
-}
-
-:root[data-theme="dark"] section.skills-section {
-  background: color-mix(in srgb, var(--warm-white) 28%, var(--palette-blue));
-}
-
-:root[data-theme="dark"] section.hobbies-section {
-  background: color-mix(in srgb, var(--warm-white) 28%, var(--palette-lavender));
-}
-
-:root[data-theme="dark"] section.moments-section {
-  background: color-mix(in srgb, var(--warm-white) 28%, var(--palette-pink));
-}
-
 .section-label {
   color: var(--rose-gold);
 }
@@ -3562,11 +3376,6 @@ section.moments-section {
 .project-card:hover {
   background: var(--project-surface, transparent);
   filter: brightness(0.97);
-}
-
-:root[data-theme="dark"] .project-card:hover {
-  background: var(--project-surface, transparent);
-  filter: brightness(1.08);
 }
 
 @media (max-width: 700px) {
@@ -3722,10 +3531,6 @@ section.about-section {
   background: color-mix(in srgb, var(--warm-white) 60%, var(--palette-peach));
 }
 
-:root[data-theme="dark"] section.about-section {
-  background: color-mix(in srgb, var(--warm-white) 35%, var(--palette-peach));
-}
-
 .exp-row.current {
   background: color-mix(in srgb, var(--warm-white) 50%, var(--palette-pink));
 }
@@ -3743,15 +3548,6 @@ section.about-section {
 .exp-row.current + .exp-row.current,
 .exp-row.current:has(+ .exp-row.current) {
   background: color-mix(in srgb, var(--warm-white) 50%, var(--palette-pink));
-}
-
-:root[data-theme="dark"] .exp-row.current {
-  background: color-mix(in srgb, var(--warm-white) 40%, var(--palette-pink));
-}
-
-:root[data-theme="dark"] {
-  --line: rgba(225, 204, 215, 0.09);
-  --border-soft: rgba(225, 204, 215, 0.08);
 }
 
 .community-tabs,
@@ -3818,8 +3614,7 @@ section.about-section {
   left: 1.75rem;
 }
 
-.award-hero,
-:root[data-theme="dark"] .award-hero {
+.award-hero {
   background: color-mix(in srgb, var(--warm-white) 48%, var(--palette-mint));
   border: 0;
 }
@@ -3832,21 +3627,12 @@ section.about-section {
   background: color-mix(in srgb, var(--warm-white) 50%, var(--palette-blue));
 }
 
-:root[data-theme="dark"] .experience-uxcam {
-  background: color-mix(in srgb, var(--warm-white) 40%, var(--palette-blue));
-}
-
 .poetry-card {
   background: color-mix(in srgb, var(--warm-white) 58%, var(--palette-lavender));
 }
 
 .poetry-reader {
   background: color-mix(in srgb, var(--warm-white) 48%, var(--palette-pink));
-}
-
-:root[data-theme="dark"] .poetry-card,
-:root[data-theme="dark"] .poetry-reader {
-  background: color-mix(in srgb, var(--warm-white) 35%, var(--palette-lavender));
 }
 
 @media (min-width: 901px) {
@@ -3933,59 +3719,6 @@ footer.contact-section {
   color: var(--rose-gold);
 }
 
-:root[data-theme="dark"] {
-  --palette-sand: #554e49;
-  --palette-peach: #594743;
-  --palette-blue: #46515b;
-  --palette-lavender: #514b5c;
-  --palette-mint: #46564f;
-  --palette-pink: #59474a;
-  --blush: #57474b;
-  --blush-light: #312d31;
-  --lavender: #47424f;
-  --lavender-deep: #c0b3c7;
-  --plum: #d7bec9;
-  --plum-dark: #e2d3da;
-  --cream: #302c2f;
-  --warm-white: #292629;
-  --rose: #e5a08e;
-  --rose-gold: #e2aaa0;
-  --text-primary: #ded3d8;
-  --text-secondary: #bdb1b8;
-  --text-muted: #9f929a;
-  --accent-glow: rgba(211, 154, 145, 0.16);
-  --gradient-wash: rgba(211, 154, 145, 0.07);
-  --border-soft: rgba(239, 222, 229, 0.07);
-  --line: rgba(239, 222, 229, 0.1);
-  color-scheme: dark;
-  scrollbar-color: #b3a6b4 #292629;
-}
-
-:root[data-theme="dark"] section {
-  border-color: transparent;
-}
-
-:root[data-theme="dark"] .exp-row,
-:root[data-theme="dark"] .community-panel,
-:root[data-theme="dark"] .project-card,
-:root[data-theme="dark"] .edu-card,
-:root[data-theme="dark"] .poetry-card,
-:root[data-theme="dark"] .poetry-reader,
-:root[data-theme="dark"] .trek-card,
-:root[data-theme="dark"] .award-hero,
-:root[data-theme="dark"] .experience-uxcam {
-  border-color: transparent;
-  box-shadow: 0 12px 34px rgba(14, 12, 15, 0.1);
-}
-
-:root[data-theme="dark"] .project-card {
-  border-radius: 0;
-}
-
-:root[data-theme="dark"] .footer-contact {
-  border-color: transparent;
-}
-
 .footer-icon-link:hover {
   opacity: 0.65;
   transform: translateY(-2px);
@@ -4047,4 +3780,175 @@ footer.contact-section {
   .footer-actions {
     gap: 0.1rem;
   }
+}
+
+/* ==========================================================================
+   Dark theme. Sections and cards keep the light theme's colour pattern (they
+   are built from the same --palette-* variables); only the shades change here.
+   All dark-mode rules live in this section.
+   ========================================================================== */
+:root[data-theme="dark"] {
+  --palette-sand: #675c58;
+  --palette-peach: #6e514e;
+  --palette-blue: #465c78;
+  --palette-lavender: #5d5280;
+  --palette-mint: #456663;
+  --palette-pink: #70506a;
+  --blush: #5b4a5a;
+  --blush-light: #3f394b;
+  --lavender: #544c66;
+  --lavender-deep: #c3b6da;
+  --plum: #e2cfdd;
+  --plum-dark: #f3e9ef;
+  --cream: #3a3445;
+  --warm-white: #342f3e;
+  --rose: #f3b5a6;
+  --rose-gold: #f0bcae;
+  --text-primary: #efe6ed;
+  --text-secondary: #d5cad7;
+  --text-muted: #c6bac9;
+  --accent-glow: rgba(195, 182, 218, 0.14);
+  --gradient-wash: rgba(240, 188, 174, 0.07);
+  --border-soft: transparent;
+  --line: rgba(239, 226, 240, 0.07);
+  --card-shadow: 0 18px 44px -18px rgba(20, 15, 28, 0.38);
+  color-scheme: dark;
+  scrollbar-color: #7d728f #342f3e;
+}
+
+:root[data-theme="dark"] nav,
+:root[data-theme="dark"] .mobile-menu {
+  border-bottom-color: transparent;
+}
+
+:root[data-theme="dark"] section {
+  border-color: transparent;
+}
+
+:root[data-theme="dark"] .hero::before,
+:root[data-theme="dark"] .hero::after {
+  width: clamp(20rem, 44vw, 38rem);
+  height: clamp(20rem, 44vw, 38rem);
+  opacity: 0.6;
+}
+
+:root[data-theme="dark"] .hero::before {
+  top: -6%;
+  right: -6%;
+  background: radial-gradient(circle, var(--palette-peach), transparent 68%);
+}
+
+:root[data-theme="dark"] .hero::after {
+  right: 22%;
+  bottom: 0;
+  background: radial-gradient(circle, var(--palette-blue), transparent 68%);
+}
+
+/* Cards */
+:root[data-theme="dark"] .exp-row,
+:root[data-theme="dark"] .community-panel,
+:root[data-theme="dark"] .project-card,
+:root[data-theme="dark"] .edu-card,
+:root[data-theme="dark"] .poetry-card,
+:root[data-theme="dark"] .trek-card,
+:root[data-theme="dark"] .award-hero {
+  border: 0;
+  border-radius: 18px;
+  box-shadow: var(--card-shadow);
+}
+
+:root[data-theme="dark"] .exp-row.current {
+  box-shadow: none;
+}
+
+:root[data-theme="dark"] .exp-row.current:has(+ .exp-row.current) {
+  border-radius: 18px 18px 0 0;
+}
+
+:root[data-theme="dark"] .exp-row.current + .exp-row.current {
+  border-radius: 0 0 18px 18px;
+}
+
+:root[data-theme="dark"] .project-card {
+  margin-block: 0.9rem;
+}
+
+:root[data-theme="dark"] .project-card:hover {
+  filter: brightness(1.06);
+}
+
+:root[data-theme="dark"] .project-archive-label {
+  border-color: transparent;
+}
+
+/* Images: rounded, no outlines */
+:root[data-theme="dark"] .about-image-wrap::before {
+  border: 0;
+  border-radius: 24px;
+  background: linear-gradient(145deg, var(--palette-pink), var(--palette-lavender));
+  opacity: 0.6;
+}
+
+:root[data-theme="dark"] .about-image,
+:root[data-theme="dark"] .moments-carousel {
+  border-radius: 20px;
+}
+
+:root[data-theme="dark"] .edu-university-photo,
+:root[data-theme="dark"] .trek-gallery-item {
+  border: 0;
+  border-radius: 12px;
+}
+
+/* Lines fade out at both ends */
+:root[data-theme="dark"] .edu-timeline::before,
+:root[data-theme="dark"] .section-header.center .section-label::after {
+  background: linear-gradient(90deg, transparent, var(--lavender-deep), transparent);
+  opacity: 0.45;
+}
+
+/* Tabs, pills and controls */
+:root[data-theme="dark"] .community-tabs {
+  border-radius: 18px;
+  background: color-mix(in srgb, var(--warm-white) 70%, var(--palette-lavender));
+  box-shadow: var(--card-shadow);
+}
+
+:root[data-theme="dark"] .community-tab {
+  border-color: transparent;
+}
+
+:root[data-theme="dark"] .edu-dot,
+:root[data-theme="dark"] .poem-nav-btn,
+:root[data-theme="dark"] .trek-carousel-btn,
+:root[data-theme="dark"] .carousel-btn {
+  border-color: transparent;
+  background: var(--palette-lavender);
+  color: var(--plum-dark);
+}
+
+:root[data-theme="dark"] .poem-nav-btn:hover,
+:root[data-theme="dark"] .trek-carousel-btn:hover,
+:root[data-theme="dark"] .carousel-btn:hover {
+  background: color-mix(in srgb, var(--palette-lavender) 82%, var(--lavender-deep));
+}
+
+:root[data-theme="dark"] .carousel-dot:not(.active) {
+  background: color-mix(in srgb, var(--palette-lavender) 65%, var(--lavender-deep));
+}
+
+:root[data-theme="dark"] .trek-mini-body .trek-badge {
+  color: var(--plum-dark);
+}
+
+:root[data-theme="dark"] footer.contact-section {
+  border-top-color: transparent;
+}
+
+:root[data-theme="dark"] .footer-contact {
+  border-color: transparent;
+}
+
+:root[data-theme="dark"] .footer-icon-link[href*="linkedin.com"] {
+  color: #afc4dd;
 }
