@@ -4157,6 +4157,11 @@ section.about-section {
   object-fit: cover;
 }
 
+/* Keeps the Hamburg spires in view when the photo is cropped wide on phones */
+#story-germany .story-cover {
+  object-position: center 30%;
+}
+
 .story-page {
   display: flex;
   flex-direction: column;
@@ -4244,6 +4249,14 @@ section.about-section {
   height: 100%;
   object-fit: cover;
   object-position: center 60%;
+}
+
+.photo img[src*="hohenzollern"] {
+  object-position: center 82%;
+}
+
+.photo img[src*="koln"] {
+  object-position: center 40%;
 }
 
 /* These photos have a caption printed along the bottom; the tile crops it and
