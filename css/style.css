@@ -3661,7 +3661,7 @@ section.about-section {
   text-transform: uppercase;
 }
 
-.hero-coordinates span {
+.hero-coordinates span[aria-hidden] {
   padding-inline: 0.2rem;
   color: var(--rose-gold);
 }
@@ -4295,6 +4295,11 @@ footer.contact-section {
   font-weight: 400;
   letter-spacing: -0.03em;
   line-height: 1.05;
+}
+
+.footer-bye {
+  margin-top: 1.25rem;
+  color: var(--text-secondary);
 }
 
 .footer-email {
