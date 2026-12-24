@@ -2705,7 +2705,7 @@ section.contact-section {
   margin-block: 0.5rem;
   padding: 2.75rem 6rem 2.75rem 6rem;
   border: 0;
-  border-radius: 8px;
+  border-radius: 0;
   background: var(--project-surface, transparent);
   box-shadow: none;
   transition: background-color 0.2s ease;
@@ -3764,7 +3764,7 @@ section.about-section {
 .project-card {
   margin-block: 0;
   padding: 2rem 5.5rem 2rem 5rem;
-  border-radius: 8px;
+  border-radius: 0;
 }
 
 .project-card:nth-child(3n + 1) {
@@ -3945,7 +3945,7 @@ footer.contact-section {
 }
 
 :root[data-theme="dark"] .project-card {
-  border-radius: 18px;
+  border-radius: 0;
 }
 
 :root[data-theme="dark"] .footer-contact {
