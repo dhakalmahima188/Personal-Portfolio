@@ -4194,23 +4194,27 @@ section.about-section {
   display: none;
 }
 
+/* Fills the space under the text and shows every photo: eight cells, with the
+   first tile (and the fourth in a set of six) two cells wide */
 .photo-strip {
-  display: flex;
-  flex: none;
+  display: grid;
+  flex: 1 1 0;
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 0.75rem;
-  overflow-x: auto;
-  scroll-snap-type: x proximity;
-  scrollbar-width: none;
-}
-
-.photo-strip::-webkit-scrollbar {
-  display: none;
+  min-height: 14rem;
 }
 
 .story-figure {
-  flex: 0 0 7.5rem;
+  display: flex;
+  flex-direction: column;
   min-width: 0;
-  scroll-snap-align: start;
+  min-height: 0;
+}
+
+.story-figure:first-child,
+.story-figure:nth-child(4):nth-last-child(3) {
+  grid-column: span 2;
 }
 
 .story-figure figcaption {
@@ -4224,8 +4228,11 @@ section.about-section {
 
 .photo {
   display: block;
+  flex: 1 1 0;
   width: 100%;
+  min-height: 0;
   padding: 0;
+  overflow: hidden;
   border: 0;
   background: none;
   cursor: zoom-in;
@@ -4234,21 +4241,15 @@ section.about-section {
 .photo img {
   display: block;
   width: 100%;
-  aspect-ratio: 4 / 5;
+  height: 100%;
   object-fit: cover;
+  object-position: center 60%;
 }
 
-/* These photos have a caption printed along the bottom; the strip crops it and
+/* These photos have a caption printed along the bottom; the tile crops it and
    shows it as text instead. The lightbox still opens the full picture. */
-.photo-captioned {
-  overflow: hidden;
-  aspect-ratio: 4 / 5;
-}
-
 .photo-captioned img {
   height: 116%;
-  aspect-ratio: auto;
-  object-position: center top;
 }
 
 .poem-tab:focus-visible,
@@ -4326,16 +4327,20 @@ footer.contact-section {
 }
 
 /* Smaller screens: shorten the text so the slider keeps its height */
-@media (max-width: 1100px), (max-height: 780px) {
+@media (max-width: 1100px), (max-height: 860px) {
   .story-page {
     overflow-y: auto;
+  }
+
+  .photo-strip {
+    min-height: 11.5rem;
   }
 
   .story .entry-text:has(+ .story-more[aria-expanded="false"]) {
     display: -webkit-box;
     overflow: hidden;
     -webkit-box-orient: vertical;
-    -webkit-line-clamp: 4;
+    -webkit-line-clamp: 3;
   }
 
   .story-more {
@@ -4384,7 +4389,26 @@ footer.contact-section {
     overflow: visible;
   }
 
+  .photo-strip {
+    display: flex;
+    flex: none;
+    min-height: 0;
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+  }
+
+  .photo-strip::-webkit-scrollbar {
+    display: none;
+  }
+
   .story-figure {
-    flex-basis: 5.5rem;
+    flex: 0 0 5.5rem;
+    scroll-snap-align: start;
+  }
+
+  .photo {
+    flex: none;
+    aspect-ratio: 4 / 5;
   }
 }
