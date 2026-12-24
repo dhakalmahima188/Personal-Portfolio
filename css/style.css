@@ -260,11 +260,8 @@ footer[id] {
   margin-bottom: clamp(1.8rem, 4vh, 3rem);
 }
 
-.hero-content > .hero-controls > .lang-switch {
-  margin: 0;
-}
-
 .hero-control-actions {
+  margin-left: -9px; /* lines the first icon up with the text below */
   display: flex;
   align-items: center;
   gap: 0.35rem;
@@ -407,10 +404,13 @@ footer[id] {
   letter-spacing: 0.05em;
   color: var(--text-secondary);
   cursor: pointer;
-  margin: 0 auto 2rem;
-  opacity: 0;
-  animation: rise-in 1s ease 0.9s forwards;
+  white-space: nowrap;
 }
+
+.lang-switch:hover .lang-opt {
+  opacity: 1;
+}
+
 .lang-switch:focus-visible,
 .trek-gallery-item:focus-visible {
   outline: 2px solid var(--plum);
@@ -422,7 +422,7 @@ footer[id] {
 }
 
 .lang-opt {
-  opacity: 0.35;
+  opacity: 0.6;
   padding-bottom: 2px;
   border-bottom: 1px solid transparent;
   transition: opacity 0.3s ease, border-color 0.3s ease;
